@@ -51,5 +51,5 @@ Every entry in `godot/data/named_npcs.json` carries:
 - Default path: `user://twb_save_slot_0.json` (Slot 1). Additional slots: `user://twb_save_slot_1.json`, `user://twb_save_slot_2.json`.
 - Schema version: `4` with explicit `migrate_save_data(data, from_version)` pipeline (`v0 -> v1 -> v2 -> v3 -> v4`).
 - Existing Slot 0 files stay in place. The first v4 overwrite copies a pre-v4 file to `user://twb_save_slot_N.pre_v4_backup.json`.
-- Settings panel exposes mobile-sized Save/Load buttons per slot.
+- Settings panel exposes mobile-sized Save/Load buttons per slot, plus Rename and a two-tap Delete. Delete removes the slot JSON and keeps any `*.pre_v4_backup.json` file.
 - Persists: player transform, camera mode, background, coins, inventory, discoveries, Atlas unlocks, journal, Reset clues/stance, current territory, in-game clock & weather, HUD control layout offsets, graphics/audio settings, and all 7 territories' civilisation sim states.

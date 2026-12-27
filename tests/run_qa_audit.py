@@ -285,8 +285,8 @@ for a in acts:
         act_issues.append(f"{a.get('id')}.bad_district")
     if a.get("territory_id") not in expected_terrs:
         act_issues.append(f"{a.get('id')}.bad_territory")
-record("QA-14", "life_activities.json defines 5 professions & 18 valid non-combat activities",
-       acts_doc.get("non_combat_only") is True and len(profs) == 5 and len(acts) >= 10 and len(act_issues) == 0,
+record("QA-14", "life_activities.json defines 5 professions & 21 valid non-combat activities",
+       acts_doc.get("non_combat_only") is True and len(profs) == 5 and len(acts) >= 21 and len(act_issues) == 0,
        f"professions={len(profs)}, activities={len(acts)}, issues={act_issues}")
 
 # QA-15 (M2): interior_builder.gd implements all 8 distinct landmark interiors + warm light + portals
@@ -531,6 +531,29 @@ with open(os.path.join(GODOT, "scripts/interface/dialogue_panel.gd"), "r", encod
     dlg_src = f.read()
 record("QA-29", "Weather effects couple into CivilisationSim and NPC rumour dialogue",
        "apply_weather_effects" in civ_src_m4 and "get_civic_rumour_note" in civ_src_m4 and "get_civic_rumour_note" in dlg_src)
+
+# QA-30: additional authored branches, civic errands, slot rename/delete, CI workflow
+named_branch_ids = []
+for n in parsed.get("named_npcs.json", {}).get("npcs", []):
+    for b in n.get("dialogue_profile", {}).get("branches", []):
+        named_branch_ids.append(b.get("id"))
+new_acts = {a.get("id") for a in acts}
+with open(os.path.join(GODOT, "scripts/save/save_manager.gd"), "r", encoding="utf-8") as f:
+    save_src_m4b = f.read()
+ci_path = os.path.join(ROOT, ".github/workflows/qa.yml")
+ci_ok = os.path.isfile(ci_path)
+if ci_ok:
+    with open(ci_path, "r", encoding="utf-8") as f:
+        ci_txt = f.read()
+    ci_ok = "Godot_v4.4.1-stable_linux.x86_64" in ci_txt and "tests/run_qa_audit.py" in ci_txt and "godot_headless_verify.gd" in ci_txt
+record("QA-30", "M4 dialogue/errands expand, slot rename/delete exist, CI workflow present; NPC counts unchanged",
+       {"branch_charter_gap", "branch_foundation_survey", "branch_bronze_weights"}.issubset(set(named_branch_ids))
+       and {"act_m4_charter_blank_index", "act_m4_foundation_trace", "act_m4_dual_weight_slip"}.issubset(new_acts)
+       and "func rename_slot(" in save_src_m4b and "func delete_slot(" in save_src_m4b
+       and "Rename" in act_src and "Confirm delete Slot" in act_src
+       and named_count == 30 and regional_count == 12
+       and ci_ok,
+       f"branches={len(named_branch_ids)}, activities={len(acts)}, ci_ok={ci_ok}")
 
 passed = sum(1 for _, _, ok, _ in results if ok)
 total = len(results)

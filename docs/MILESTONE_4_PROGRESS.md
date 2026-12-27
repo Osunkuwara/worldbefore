@@ -1,7 +1,7 @@
 # MILESTONE 4 PROGRESS — THE WORLD BEFORE
 **Updated:** 2026-12-27 (UTC)  
 **Baseline:** Milestone 3 complete (headless-verified on the original ARM64 host).  
-**Milestone 4 status:** In progress. Previous M4 hooks were re-verified on Godot 4.4.1 x86_64 headless; this batch activates multi-slot saves, GLB collision, and weather-linked civic rumours.
+**Milestone 4 status:** In progress. Latest batch adds more NPC branches/errands, save-slot rename/delete, and a GitHub Actions QA workflow.
 
 ## Previously landed (re-verified this session)
 1. **GLB overrides** — optional PackedScene replacement with procedural fallback (`architectural_grammar_engine.gd`, commented First City registrations).
@@ -41,7 +41,21 @@
 ## Protected decisions
 Offline-first, non-combat, honest labelling, Android-first: unchanged. Named NPC counts remain 30 First City + 12 regional.
 
+## Completed in the follow-up batch
+1. Authored branches for `npc_02` Marcus Valen, `npc_04` Hana Takahashi, and `npc_07` Amina Yusuf, each with two follow-ups.
+2. Three non-combat civic errands (`act_m4_charter_blank_index`, `act_m4_foundation_trace`, `act_m4_dual_weight_slip`). Activity count is now 21. NPC counts remain 30 + 12.
+3. Rumour/work replies react modestly to relationship tier, civic trust, and low food supply.
+4. Settings can rename a slot label and delete a slot after a confirm tap. Delete removes the slot JSON only; `*.pre_v4_backup.json` is kept.
+5. `.github/workflows/qa.yml` runs Python QA, Godot 4.4.1 import, headless verification, and main-scene boot.
+
+## Follow-up verification (this session)
+- `python3 tests/run_qa_audit.py` — **30 / 30 PASSED**
+- Godot 4.4.1 import — **EXIT 0**
+- Headless suite — **31 / 31 PASSED, 0 failed**
+- Main-scene boot — **EXIT 0**
+- GitHub Actions result is pending until the pull request workflow runs.
+
 ## Next
 - Author GLB landmarks and enable the commented overrides (needs art assets + import check).
 - Android export prep and hardware playtest.
-- Optional: slot delete/rename, if requested.
+- GPU/touch QA of rename/delete controls.

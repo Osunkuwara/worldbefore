@@ -27,6 +27,8 @@ func _ready() -> void:
 	hud.request_load.connect(_on_load_requested)
 	hud.request_save_slot.connect(_on_save_slot_requested)
 	hud.request_load_slot.connect(_on_load_slot_requested)
+	hud.request_rename_slot.connect(_on_rename_slot_requested)
+	hud.request_delete_slot.connect(_on_delete_slot_requested)
 	hud.request_trigger_event.connect(func(eid: String): CivilisationSim.trigger_event(eid))
 	hud.request_background_change.connect(func(bg: String): InventorySystem.apply_background(bg))
 	player.interact_requested.connect(_on_interact)
@@ -272,4 +274,12 @@ func _on_load_slot_requested(slot_index: int) -> void:
 	if data.is_empty():
 		return
 	_apply_loaded_world_state(data)
+
+
+func _on_rename_slot_requested(slot_index: int, new_label: String) -> void:
+	SaveManager.rename_slot(slot_index, new_label)
+
+
+func _on_delete_slot_requested(slot_index: int) -> void:
+	SaveManager.delete_slot(slot_index)
 

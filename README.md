@@ -16,12 +16,15 @@
 - GLB override collision with procedural fallback when a model is missing.
 - Hourly weather nudges harvest/soil/water; NPC rumours mention civic and weather conditions.
 - Named NPC counts unchanged: 30 First City + 12 regional.
+- Additional branches for Marcus Valen, Hana Takahashi, and Amina Yusuf, plus 3 civic errands (21 activities).
+- Save slots can be renamed or deleted from Settings; delete keeps the pre-v4 backup file.
+- GitHub Actions workflow `.github/workflows/qa.yml` runs the Python audit and Godot 4.4.1 headless checks.
 
 ## Verification Commands
 ```bash
 ./tools/godot/godot --headless --path godot --import --quit
-python3 tests/run_qa_audit.py                                                   # 29 / 29 PASSED
-./tools/godot/godot --headless --path godot --script ../tests/godot_headless_verify.gd --quit  # 29 / 29 PASSED
+python3 tests/run_qa_audit.py                                                   # 30 / 30 PASSED
+./tools/godot/godot --headless --path godot --script ../tests/godot_headless_verify.gd --quit  # 31 / 31 PASSED
 ./tools/godot/godot --headless --path godot --quit                              # EXIT 0
 ```
 
