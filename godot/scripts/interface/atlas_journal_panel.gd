@@ -43,7 +43,7 @@ func _build_ui() -> void:
 	header.add_child(title)
 	var close_btn := Button.new()
 	close_btn.text = "Close"
-	close_btn.custom_minimum_size = Vector2(76, 36)
+	close_btn.custom_minimum_size = Vector2(88, 44)
 	close_btn.pressed.connect(close_panel)
 	header.add_child(close_btn)
 
@@ -75,8 +75,11 @@ func _build_ui() -> void:
 	var myst_tab := VBoxContainer.new()
 	myst_tab.name = "Reset Mystery (Optional)"
 	myst_tab.add_theme_constant_override("separation", 8)
+	myst_tab.clip_contents = true
 	var myst_scroll := ScrollContainer.new()
 	myst_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	myst_scroll.clip_contents = true
+	myst_scroll.custom_minimum_size = Vector2(0, 160)
 	_mystery_view = RichTextLabel.new()
 	_mystery_view.fit_content = true
 	_mystery_view.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -162,7 +165,7 @@ func refresh_all() -> void:
 		var b := Button.new()
 		b.text = str(choice[1])
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.custom_minimum_size = Vector2(0, 36)
+		b.custom_minimum_size = Vector2(0, 44)
 		b.pressed.connect(func():
 			ResetMysterySystem.set_preferred_interpretation(iid)
 			refresh_all()

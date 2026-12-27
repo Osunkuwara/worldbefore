@@ -24,7 +24,7 @@
 - [x] T-017 Upgrade `SaveManager` to schema `v3` (`v0->v1->v2->v3` migration) & pass QA (26/26 Py, 25/25 Godot, 0 errors/warnings)
 
 ## Pending / Next Approved Candidates
-- [ ] T-018 Android APK export prep (manage disk headroom on `localhost`, install JDK/Android SDK/Godot 4.4.1 templates)
+- [x] T-018 Android APK export prep (JDK 17, Android SDK 34, Godot 4.4.1 templates; signed debug APK built; physical install still pending)
 - [ ] T-019 Physical Android hardware playtest (low-end & mid-range FPS, thermals, audio, touch layout)
 - [ ] T-020 Interactive GPU visual & audio QA pass on procedural PBR textures and synthesized loops
 - [ ] T-021 Authored Blender/Krita PBR GLB landmarks & regional hero interiors (Milestone 4+)

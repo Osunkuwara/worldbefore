@@ -1,6 +1,6 @@
 # AGENT_STATE — THE WORLD BEFORE
 **Last Updated:** 2026-12-27 (UTC)  
-**Active Milestone:** Milestone 4 in progress — multi-slot save v4, GLB override collision, weather-linked civic rumours (headless-verified on Linux x86_64)  
+**Active Milestone:** Milestone 4 in progress — Android debug export prepared; physical device playtest still pending  
 **Repository:** `worldbefore` (feature branch for this batch)  
 **Engine Used This Session:** `Godot 4.4.1.stable.official.49a5bc7b6` (Linux `x86_64`) at `tools/godot/godot` (gitignored)  
 **Disk Headroom:** ample on this host; M3 binary assets remain **502.5 KB**. QA GLB fixture is **776 bytes**.
@@ -18,11 +18,10 @@
 ## Milestone 4 verification (this session)
 - Previous M4 tree on Godot 4.4.1 x86_64: import EXIT 0, Python QA 26/26, headless 25/25.
 - After this batch: Python QA 29/29, headless 29/29.
-- Android SDK still absent (`Unable to open Android 'build-tools' directory` during import; import still EXIT 0).
+- Android debug APK exported with official Godot 4.4.1, OpenJDK 17, and Android SDK 34. `apksigner verify` passed. No INTERNET permission. APK and debug keystore are not committed.
 
 ## Pending / Not Yet Verified
-- Android APK export (Android SDK / JDK / Godot 4.4.1 export templates not installed).
-- Physical Android device testing (low-end & mid-range hardware, real audio/touch/FPS).
+- Physical Android device testing (install, launch, low-end & mid-range hardware, real audio/touch/FPS).
 - Interactive GPU visual playtest of procedural PBR textures, lighting, audio, and the new save-slot buttons.
 - Authored landmark GLB models (overrides remain commented out; collision path tested with a QA cube only).
 - Real player-device upgrade of an existing on-disk save (headless used a synthetic v3 Slot 0 file).

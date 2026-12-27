@@ -55,7 +55,7 @@ func _build_ui() -> void:
 
 	var close_btn := Button.new()
 	close_btn.text = "Close"
-	close_btn.custom_minimum_size = Vector2(76, 36)
+	close_btn.custom_minimum_size = Vector2(88, 44)
 	close_btn.pressed.connect(close_panel)
 	header.add_child(close_btn)
 
@@ -226,7 +226,7 @@ func _refresh_view() -> void:
 		var oid: String = str(opt.get("id", "lore"))
 		var btn := Button.new()
 		btn.text = str(opt.get("label", oid))
-		btn.custom_minimum_size = Vector2(0, 40)
+		btn.custom_minimum_size = Vector2(0, 44)
 		btn.pressed.connect(func(): select_topic(oid))
 		_choices_box.add_child(btn)
 
@@ -237,7 +237,7 @@ func _refresh_view() -> void:
 			var aid: String = str(act.get("id", ""))
 			var status: String = LifeActivitiesSystem.get_status(aid)
 			var abtn := Button.new()
-			abtn.custom_minimum_size = Vector2(0, 40)
+			abtn.custom_minimum_size = Vector2(0, 44)
 			if status == "available":
 				abtn.text = "Accept Task: %s (+%d CM, +%d XP)" % [str(act.get("title", aid)), int(act.get("coin_reward", 0)), int(act.get("skill_xp", 0))]
 				abtn.pressed.connect(func():
@@ -264,7 +264,7 @@ func _refresh_view() -> void:
 	if str(d.get("district_id", "")) == "merchant_quarter":
 		var mbtn := Button.new()
 		mbtn.text = "Open Maritime Exchange Marketplace"
-		mbtn.custom_minimum_size = Vector2(0, 40)
+		mbtn.custom_minimum_size = Vector2(0, 44)
 		mbtn.pressed.connect(func():
 			close_panel()
 			open_market_requested.emit()

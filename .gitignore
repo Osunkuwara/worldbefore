@@ -6,3 +6,10 @@ __pycache__/
 tools/godot/
 .DS_Store
 *.tmp
+build/
+*.apk
+*.aab
+*.ap_
+*.keystore
+*.jks
+android/
