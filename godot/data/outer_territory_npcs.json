@@ -1,0 +1,934 @@
+{
+  "schema_version": 1,
+  "count": 12,
+  "npcs": [
+    {
+      "id": "rnpc_mr_01",
+      "name": "Nassir Mwinyi",
+      "occupation": "Harbour Customs Pilot",
+      "district_id": "outer_maritime_republics",
+      "territory_id": "maritime_republics",
+      "cultural_origin": "Swahili Coastal Republics",
+      "architectural_affinity": "swahili_coastal",
+      "home": "Pilot Residence",
+      "workplace": "Coral Customs & Sounding House",
+      "spawn_offset": {
+        "x": -4.5,
+        "z": 3.5
+      },
+      "schedule": [
+        {
+          "hour_start": 0,
+          "hour_end": 6,
+          "activity": "Rest at Pilot Residence",
+          "location": "Pilot Residence"
+        },
+        {
+          "hour_start": 6,
+          "hour_end": 12,
+          "activity": "Sounding ledger inspection",
+          "location": "Coral Customs & Sounding House"
+        },
+        {
+          "hour_start": 12,
+          "hour_end": 18,
+          "activity": "Reef tide charting at harbour plaza",
+          "location": "Mina Al-Bahar Plaza"
+        },
+        {
+          "hour_start": 18,
+          "hour_end": 24,
+          "activity": "Evening tea at Navigators Courtyard",
+          "location": "Navigators Courtyard"
+        }
+      ],
+      "relationships": [
+        {
+          "npc_id": "rnpc_mr_02",
+          "relation": "harbour_partner",
+          "trust": 78
+        }
+      ],
+      "family": "Sister: Halima; Nephew: Baraka",
+      "interests": [
+        "monsoon_winds",
+        "reef_soundings",
+        "salt_trade"
+      ],
+      "economic_status": "Comfortable Maritime Guild",
+      "knowledge": [
+        "monsoon_schedule",
+        "sea_salt_arbitrage",
+        "harbour_depth_shift"
+      ],
+      "goals": [
+        "Keep the outer reef markers reliable for autumn spice dhows."
+      ],
+      "dialogue_profile": {
+        "greeting": "Salt and steady winds in Mina Al-Bahar. Bring millet or iron from the highlands and the factors will smile.",
+        "tone": "warm_practical",
+        "topics": [
+          "monsoon_schedule",
+          "sea_salt_arbitrage",
+          "harbour_depth_shift"
+        ],
+        "attitude": 1,
+        "mystery_stance": [
+          "great_discontinuity"
+        ]
+      },
+      "current_activity": "Sounding ledger inspection"
+    },
+    {
+      "id": "rnpc_mr_02",
+      "name": "Safiya Al-Zahrani",
+      "occupation": "Spice Factor & Broker",
+      "district_id": "outer_maritime_republics",
+      "territory_id": "maritime_republics",
+      "cultural_origin": "Indian Ocean Merchant Lineage",
+      "architectural_affinity": "persian",
+      "home": "Navigators Courtyard",
+      "workplace": "Spice Arcade",
+      "spawn_offset": {
+        "x": 5.2,
+        "z": 2.8
+      },
+      "schedule": [
+        {
+          "hour_start": 0,
+          "hour_end": 7,
+          "activity": "Rest at Navigators Courtyard",
+          "location": "Navigators Courtyard"
+        },
+        {
+          "hour_start": 7,
+          "hour_end": 13,
+          "activity": "Grading cardamom crates",
+          "location": "Spice Arcade"
+        },
+        {
+          "hour_start": 13,
+          "hour_end": 19,
+          "activity": "Negotiating inland caravan manifests",
+          "location": "Mina Al-Bahar Plaza"
+        },
+        {
+          "hour_start": 19,
+          "hour_end": 24,
+          "activity": "Balancing silver weights",
+          "location": "Navigators Courtyard"
+        }
+      ],
+      "relationships": [
+        {
+          "npc_id": "rnpc_mr_01",
+          "relation": "harbour_partner",
+          "trust": 78
+        }
+      ],
+      "family": "Husband: Tariq; Daughter: Aisha",
+      "interests": [
+        "cardamom_grading",
+        "bead_glasswork",
+        "market_poetry"
+      ],
+      "economic_status": "Prosperous Broker",
+      "knowledge": [
+        "spice_prices",
+        "glass_bead_origins",
+        "inland_tariffs"
+      ],
+      "goals": [
+        "Expand reliable sea-salt shipments toward the Sacred stepwells."
+      ],
+      "dialogue_profile": {
+        "greeting": "Fresh cardamom sells cheap at the quay—carry a sack north to Aurelia Forum if you want fair profit.",
+        "tone": "crisp_generous",
+        "topics": [
+          "spice_prices",
+          "glass_bead_origins",
+          "inland_tariffs"
+        ],
+        "attitude": 1,
+        "mystery_stance": [
+          "lost_continuum"
+        ]
+      },
+      "current_activity": "Grading cardamom crates"
+    },
+    {
+      "id": "rnpc_ic_01",
+      "name": "Cassian Bellini",
+      "occupation": "Civic Assay Magistrate",
+      "district_id": "outer_imperial_cities",
+      "territory_id": "imperial_cities",
+      "cultural_origin": "Mediterranean Forum Guild",
+      "architectural_affinity": "classical",
+      "home": "Senators House",
+      "workplace": "Basilica of Weights & Charters",
+      "spawn_offset": {
+        "x": -4.8,
+        "z": 3.0
+      },
+      "schedule": [
+        {
+          "hour_start": 0,
+          "hour_end": 6,
+          "activity": "Rest at Senators House",
+          "location": "Senators House"
+        },
+        {
+          "hour_start": 6,
+          "hour_end": 12,
+          "activity": "Auditing brass scales",
+          "location": "Basilica of Weights & Charters"
+        },
+        {
+          "hour_start": 12,
+          "hour_end": 18,
+          "activity": "Inspecting olive-oil amphorae",
+          "location": "Aurelia Forum Plaza"
+        },
+        {
+          "hour_start": 18,
+          "hour_end": 24,
+          "activity": "Reading civic charters",
+          "location": "Senators House"
+        }
+      ],
+      "relationships": [
+        {
+          "npc_id": "rnpc_ic_02",
+          "relation": "colleague",
+          "trust": 74
+        }
+      ],
+      "family": "Partner: Livia; Son: Marco",
+      "interests": [
+        "metrology",
+        "roman_inspired_law",
+        "mosaic_restoration"
+      ],
+      "economic_status": "Upper Civic",
+      "knowledge": [
+        "brass_standards",
+        "pre_compact_charters",
+        "olive_oil_surplus"
+      ],
+      "goals": [
+        "Standardise forum weights with the Great Exchange caravanserais."
+      ],
+      "dialogue_profile": {
+        "greeting": "Measure twice, sign once. Aurelia's brass scales stay honest even when distant harvests turn lean.",
+        "tone": "measured_courteous",
+        "topics": [
+          "brass_standards",
+          "pre_compact_charters",
+          "olive_oil_surplus"
+        ],
+        "attitude": 0,
+        "mystery_stance": [
+          "deliberate_erasure"
+        ]
+      },
+      "current_activity": "Auditing brass scales"
+    },
+    {
+      "id": "rnpc_ic_02",
+      "name": "Elena Papadopoulos",
+      "occupation": "Optician & Vellum Conservator",
+      "district_id": "outer_imperial_cities",
+      "territory_id": "imperial_cities",
+      "cultural_origin": "Eastern Mediterranean Artisan House",
+      "architectural_affinity": "byzantine",
+      "home": "Senators House",
+      "workplace": "Lens Workshop",
+      "spawn_offset": {
+        "x": 5.0,
+        "z": 3.4
+      },
+      "schedule": [
+        {
+          "hour_start": 0,
+          "hour_end": 7,
+          "activity": "Rest at Senators House",
+          "location": "Senators House"
+        },
+        {
+          "hour_start": 7,
+          "hour_end": 13,
+          "activity": "Grinding survey lenses",
+          "location": "Lens Workshop"
+        },
+        {
+          "hour_start": 13,
+          "hour_end": 19,
+          "activity": "Cataloguing vellum folios",
+          "location": "Civic Obelisk Hall"
+        },
+        {
+          "hour_start": 19,
+          "hour_end": 24,
+          "activity": "Polishing brass frames",
+          "location": "Lens Workshop"
+        }
+      ],
+      "relationships": [
+        {
+          "npc_id": "rnpc_ic_01",
+          "relation": "colleague",
+          "trust": 74
+        }
+      ],
+      "family": "Brother: Nikos",
+      "interests": [
+        "optics",
+        "vellum_binding",
+        "gold_leaf_mosaics"
+      ],
+      "economic_status": "Skilled Artisan",
+      "knowledge": [
+        "lens_grinding",
+        "indigo_demand",
+        "palimpsest_margins"
+      ],
+      "goals": [
+        "Send ground glass lenses west to Tepalco astronomers."
+      ],
+      "dialogue_profile": {
+        "greeting": "Good light reveals what scraped vellum hides. If you carry indigo or cacao, our guild buys briskly.",
+        "tone": "observant_dry",
+        "topics": [
+          "lens_grinding",
+          "indigo_demand",
+          "palimpsest_margins"
+        ],
+        "attitude": 1,
+        "mystery_stance": [
+          "deliberate_erasure",
+          "lost_continuum"
+        ]
+      },
+      "current_activity": "Grinding survey lenses"
+    },
+    {
+      "id": "rnpc_ge_01",
+      "name": "Farhad Shirazi",
+      "occupation": "Caravan Astronomer",
+      "district_id": "outer_great_exchange",
+      "territory_id": "great_exchange",
+      "cultural_origin": "Silk Road Oasis Scholar",
+      "architectural_affinity": "persian",
+      "home": "Drover Lodge",
+      "workplace": "Domed Observatory & Caravan Ledger",
+      "spawn_offset": {
+        "x": -4.6,
+        "z": 3.2
+      },
+      "schedule": [
+        {
+          "hour_start": 0,
+          "hour_end": 6,
+          "activity": "Horizon altitude sighting",
+          "location": "Domed Observatory & Caravan Ledger"
+        },
+        {
+          "hour_start": 6,
+          "hour_end": 12,
+          "activity": "Resting after night watch",
+          "location": "Drover Lodge"
+        },
+        {
+          "hour_start": 12,
+          "hour_end": 18,
+          "activity": "Checking astrolabe rings",
+          "location": "Astrolabe Gallery"
+        },
+        {
+          "hour_start": 18,
+          "hour_end": 24,
+          "activity": "Entering star tables",
+          "location": "Domed Observatory & Caravan Ledger"
+        }
+      ],
+      "relationships": [
+        {
+          "npc_id": "rnpc_ge_02",
+          "relation": "guild_ally",
+          "trust": 81
+        }
+      ],
+      "family": "Wife: Yasmin; Son: Darius",
+      "interests": [
+        "brass_astrolabes",
+        "celestial_drift",
+        "oasis_hydrology"
+      ],
+      "economic_status": "Respected Scholar",
+      "knowledge": [
+        "khor_star_table",
+        "silk_route_days",
+        "sealed_north_trail"
+      ],
+      "goals": [
+        "Reconcile Khor's transit tables with the southern solstice markers."
+      ],
+      "dialogue_profile": {
+        "greeting": "Between desert dust and turquoise tile, the stars stay patient. Only our old calendars seem to disagree.",
+        "tone": "reflective_warm",
+        "topics": [
+          "khor_star_table",
+          "silk_route_days",
+          "sealed_north_trail"
+        ],
+        "attitude": 1,
+        "mystery_stance": [
+          "lost_continuum"
+        ]
+      },
+      "current_activity": "Checking astrolabe rings"
+    },
+    {
+      "id": "rnpc_ge_02",
+      "name": "Gulnar Karimova",
+      "occupation": "Silk & Paper Caravan Master",
+      "district_id": "outer_great_exchange",
+      "territory_id": "great_exchange",
+      "cultural_origin": "Central Asian Trade Confederation",
+      "architectural_affinity": "byzantine",
+      "home": "Drover Lodge",
+      "workplace": "Silk Vault",
+      "spawn_offset": {
+        "x": 5.0,
+        "z": 2.9
+      },
+      "schedule": [
+        {
+          "hour_start": 0,
+          "hour_end": 6,
+          "activity": "Rest at Drover Lodge",
+          "location": "Drover Lodge"
+        },
+        {
+          "hour_start": 6,
+          "hour_end": 12,
+          "activity": "Inspecting rag-paper bales",
+          "location": "Paper Mill Court"
+        },
+        {
+          "hour_start": 12,
+          "hour_end": 18,
+          "activity": "Weighing silk & lapis lots",
+          "location": "Silk Vault"
+        },
+        {
+          "hour_start": 18,
+          "hour_end": 24,
+          "activity": "Briefing caravan scouts",
+          "location": "Caravanserai Khor Plaza"
+        }
+      ],
+      "relationships": [
+        {
+          "npc_id": "rnpc_ge_01",
+          "relation": "guild_ally",
+          "trust": 81
+        }
+      ],
+      "family": "Sister: Nigora",
+      "interests": [
+        "lapis_trade",
+        "water_stops",
+        "multilingual_ledgers"
+      ],
+      "economic_status": "Prosperous Caravan Master",
+      "knowledge": [
+        "caravan_ripples",
+        "silk_arbitrage",
+        "iron_tool_shortage"
+      ],
+      "goals": [
+        "Keep the southern pass supplied when coastal salt caravans slow down."
+      ],
+      "dialogue_profile": {
+        "greeting": "Silk and lapis leave Khor at oasis rates—salt, olive oil, and sturdy iron tools fetch a handsome margin here.",
+        "tone": "brisk_kind",
+        "topics": [
+          "caravan_ripples",
+          "silk_arbitrage",
+          "iron_tool_shortage"
+        ],
+        "attitude": 1,
+        "mystery_stance": [
+          "great_discontinuity"
+        ]
+      },
+      "current_activity": "Weighing silk & lapis lots"
+    },
+    {
+      "id": "rnpc_st_01",
+      "name": "Ananya Deshmukh",
+      "occupation": "Chief Botanical Archivist",
+      "district_id": "outer_sacred_territories",
+      "territory_id": "sacred_territories",
+      "cultural_origin": "Stepwell Monastic College",
+      "architectural_affinity": "indian",
+      "home": "Pilgrim Rest",
+      "workplace": "Monastic Herbarium & Reading Hall",
+      "spawn_offset": {
+        "x": -4.4,
+        "z": 3.4
+      },
+      "schedule": [
+        {
+          "hour_start": 0,
+          "hour_end": 6,
+          "activity": "Dawn meditation at Stepwell",
+          "location": "Stepwell Pavilion"
+        },
+        {
+          "hour_start": 6,
+          "hour_end": 12,
+          "activity": "Pressing herbal specimens",
+          "location": "Monastic Herbarium & Reading Hall"
+        },
+        {
+          "hour_start": 12,
+          "hour_end": 18,
+          "activity": "Logging cotton dye formulas",
+          "location": "Indigo Dye House"
+        },
+        {
+          "hour_start": 18,
+          "hour_end": 24,
+          "activity": "Study in Timber Cloister",
+          "location": "Timber Cloister"
+        }
+      ],
+      "relationships": [
+        {
+          "npc_id": "rnpc_st_02",
+          "relation": "fellow_steward",
+          "trust": 84
+        }
+      ],
+      "family": "Parents: Rajesh and Meera",
+      "interests": [
+        "medicinal_flora",
+        "indigo_chemistry",
+        "water_architecture"
+      ],
+      "economic_status": "Monastic Stipend",
+      "knowledge": [
+        "botanical_exchanges",
+        "monsoon_tonics",
+        "stepwell_silt_strata"
+      ],
+      "goals": [
+        "Document highland millet and coastal spice cultivars alongside local tonics."
+      ],
+      "dialogue_profile": {
+        "greeting": "Listen to the rain along the stepwell. Good soil knowledge binds distant territories tighter than treaties.",
+        "tone": "calm_scholarly",
+        "topics": [
+          "botanical_exchanges",
+          "monsoon_tonics",
+          "stepwell_silt_strata"
+        ],
+        "attitude": 2,
+        "mystery_stance": [
+          "great_discontinuity",
+          "lost_continuum"
+        ]
+      },
+      "current_activity": "Pressing herbal specimens"
+    },
+    {
+      "id": "rnpc_st_02",
+      "name": "Wei-Lin Zhou",
+      "occupation": "Joinery & Cloister Steward",
+      "district_id": "outer_sacred_territories",
+      "territory_id": "sacred_territories",
+      "cultural_origin": "Eastern Timber Guild Exchange",
+      "architectural_affinity": "east_asian",
+      "home": "Pilgrim Rest",
+      "workplace": "Timber Cloister",
+      "spawn_offset": {
+        "x": 5.1,
+        "z": 3.0
+      },
+      "schedule": [
+        {
+          "hour_start": 0,
+          "hour_end": 6,
+          "activity": "Rest at Pilgrim Rest",
+          "location": "Pilgrim Rest"
+        },
+        {
+          "hour_start": 6,
+          "hour_end": 12,
+          "activity": "Checking roof mortises",
+          "location": "Timber Cloister"
+        },
+        {
+          "hour_start": 12,
+          "hour_end": 18,
+          "activity": "Inspecting woven cotton bales",
+          "location": "Weavers Hall"
+        },
+        {
+          "hour_start": 18,
+          "hour_end": 24,
+          "activity": "Lantern upkeep on stepwell",
+          "location": "Stepwell Pavilion"
+        }
+      ],
+      "relationships": [
+        {
+          "npc_id": "rnpc_st_01",
+          "relation": "fellow_steward",
+          "trust": 84
+        }
+      ],
+      "family": "Sister: Mei-Ling",
+      "interests": [
+        "bracket_joinery",
+        "incense_woods",
+        "acoustic_courtyards"
+      ],
+      "economic_status": "Master Craftsperson",
+      "knowledge": [
+        "roof_geometry",
+        "sandalwood_preservation",
+        "lapis_inlay"
+      ],
+      "goals": [
+        "Keep the cloister eaves weatherproof through heavy monsoon seasons."
+      ],
+      "dialogue_profile": {
+        "greeting": "No iron nails hold these eaves—only honest timber joints and patience. Lapis and brass scales are always welcome here.",
+        "tone": "quiet_warm",
+        "topics": [
+          "roof_geometry",
+          "sandalwood_preservation",
+          "lapis_inlay"
+        ],
+        "attitude": 1,
+        "mystery_stance": [
+          "deliberate_erasure"
+        ]
+      },
+      "current_activity": "Checking roof mortises"
+    },
+    {
+      "id": "rnpc_ar_01",
+      "name": "Itzel Cuauhtemoc",
+      "occupation": "Solar Calendar Keeper",
+      "district_id": "outer_ancestral_republics",
+      "territory_id": "ancestral_republics",
+      "cultural_origin": "Highland Ceremonial Republics",
+      "architectural_affinity": "mesoamerican",
+      "home": "Terrace Steward Home",
+      "workplace": "Stepped Solar Calendar Chamber",
+      "spawn_offset": {
+        "x": -4.6,
+        "z": 3.0
+      },
+      "schedule": [
+        {
+          "hour_start": 0,
+          "hour_end": 6,
+          "activity": "Pre-dawn horizon marker check",
+          "location": "Solstice Platform"
+        },
+        {
+          "hour_start": 6,
+          "hour_end": 12,
+          "activity": "Logging maize planting counts",
+          "location": "Stepped Solar Calendar Chamber"
+        },
+        {
+          "hour_start": 12,
+          "hour_end": 18,
+          "activity": "Receiving cacao tallies",
+          "location": "Cacao Granary"
+        },
+        {
+          "hour_start": 18,
+          "hour_end": 24,
+          "activity": "Evening community recount",
+          "location": "Tepalco Plaza"
+        }
+      ],
+      "relationships": [
+        {
+          "npc_id": "rnpc_ar_02",
+          "relation": "workshop_partner",
+          "trust": 79
+        }
+      ],
+      "family": "Partner: Tlaloc; Daughter: Xochitl",
+      "interests": [
+        "solar_alignments",
+        "maize_genetics",
+        "stone_terraces"
+      ],
+      "economic_status": "Civic Steward",
+      "knowledge": [
+        "solstice_offsets",
+        "cacao_pricing",
+        "cochineal_harvests"
+      ],
+      "goals": [
+        "Compare Tepalco's sunrise shadow angles with Great Exchange star tables."
+      ],
+      "dialogue_profile": {
+        "greeting": "The plaza holds steady while clouds drift over the peaks. Share lenses or paper and we can compare skies.",
+        "tone": "steady_curious",
+        "topics": [
+          "solstice_offsets",
+          "cacao_pricing",
+          "cochineal_harvests"
+        ],
+        "attitude": 1,
+        "mystery_stance": [
+          "lost_continuum"
+        ]
+      },
+      "current_activity": "Logging maize planting counts"
+    },
+    {
+      "id": "rnpc_ar_02",
+      "name": "Mateo Ixtlil",
+      "occupation": "Obsidian Toolmaker & Dyer",
+      "district_id": "outer_ancestral_republics",
+      "territory_id": "ancestral_republics",
+      "cultural_origin": "Valley Guild Confederation",
+      "architectural_affinity": "mesoamerican",
+      "home": "Terrace Steward Home",
+      "workplace": "Obsidian Bench",
+      "spawn_offset": {
+        "x": 4.9,
+        "z": 3.5
+      },
+      "schedule": [
+        {
+          "hour_start": 0,
+          "hour_end": 7,
+          "activity": "Rest at Terrace Steward Home",
+          "location": "Terrace Steward Home"
+        },
+        {
+          "hour_start": 7,
+          "hour_end": 13,
+          "activity": "Knapping precision chisels",
+          "location": "Obsidian Bench"
+        },
+        {
+          "hour_start": 13,
+          "hour_end": 19,
+          "activity": "Checking cochineal drying trays",
+          "location": "Cochineal Press"
+        },
+        {
+          "hour_start": 19,
+          "hour_end": 24,
+          "activity": "Packing trade crates",
+          "location": "Cacao Granary"
+        }
+      ],
+      "relationships": [
+        {
+          "npc_id": "rnpc_ar_01",
+          "relation": "workshop_partner",
+          "trust": 79
+        }
+      ],
+      "family": "Brother: Diego",
+      "interests": [
+        "volcanic_glass",
+        "cochineal_crimson",
+        "cacao_roasting"
+      ],
+      "economic_status": "Independent Craftsperson",
+      "knowledge": [
+        "obsidian_edges",
+        "dye_fastness",
+        "maritime_freight"
+      ],
+      "goals": [
+        "Trade crimson cochineal lots for brass astrolabes and highland iron."
+      ],
+      "dialogue_profile": {
+        "greeting": "Obsidian cuts cleaner than steel for fine carving, yet good iron hinges still win our coin at the plaza.",
+        "tone": "frank_friendly",
+        "topics": [
+          "obsidian_edges",
+          "dye_fastness",
+          "maritime_freight"
+        ],
+        "attitude": 1,
+        "mystery_stance": [
+          "great_discontinuity"
+        ]
+      },
+      "current_activity": "Knapping precision chisels"
+    },
+    {
+      "id": "rnpc_st7_01",
+      "name": "Soraia Benali",
+      "occupation": "Field Strata Surveyor",
+      "district_id": "outer_sealed_territories",
+      "territory_id": "sealed_territories",
+      "cultural_origin": "Joint Archive Survey Corps",
+      "architectural_affinity": "african_monumental",
+      "home": "Surveyors Quarters",
+      "workplace": "Sealed Survey Vault & Cylinder Room",
+      "spawn_offset": {
+        "x": -4.2,
+        "z": 3.2
+      },
+      "schedule": [
+        {
+          "hour_start": 0,
+          "hour_end": 7,
+          "activity": "Rest at Surveyors Quarters",
+          "location": "Surveyors Quarters"
+        },
+        {
+          "hour_start": 7,
+          "hour_end": 13,
+          "activity": "Cataloguing brass survey marks",
+          "location": "Sealed Survey Vault & Cylinder Room"
+        },
+        {
+          "hour_start": 13,
+          "hour_end": 19,
+          "activity": "Sighting Zero Meridian Cairn",
+          "location": "Zero Meridian Cairn"
+        },
+        {
+          "hour_start": 19,
+          "hour_end": 24,
+          "activity": "Transcribing strata notes",
+          "location": "Instrument Dome"
+        }
+      ],
+      "relationships": [
+        {
+          "npc_id": "rnpc_st7_02",
+          "relation": "survey_partner",
+          "trust": 86
+        }
+      ],
+      "family": "Sister: Nadia (lives in First City)",
+      "interests": [
+        "geodetic_marks",
+        "acoustic_wax_cylinders",
+        "honest_preservation"
+      ],
+      "economic_status": "Research Stipend",
+      "knowledge": [
+        "station_seven_null_seal",
+        "unrecorded_layer",
+        "supply_line_gaps"
+      ],
+      "goals": [
+        "Record every intact brass marker without damaging the sealed masonry."
+      ],
+      "dialogue_profile": {
+        "greeting": "Quiet out here, isn't it? Leave the wax seals untouched until we measure them—answers are optional, care is not.",
+        "tone": "composed_thoughtful",
+        "topics": [
+          "station_seven_null_seal",
+          "unrecorded_layer",
+          "supply_line_gaps"
+        ],
+        "attitude": 0,
+        "mystery_stance": [
+          "great_discontinuity",
+          "deliberate_erasure",
+          "lost_continuum"
+        ]
+      },
+      "current_activity": "Cataloguing brass survey marks"
+    },
+    {
+      "id": "rnpc_st7_02",
+      "name": "Kofi Mensah",
+      "occupation": "Wax Cylinder Conservator",
+      "district_id": "outer_sealed_territories",
+      "territory_id": "sealed_territories",
+      "cultural_origin": "Terraced Kingdoms Archive Guild",
+      "architectural_affinity": "byzantine",
+      "home": "Surveyors Quarters",
+      "workplace": "Wax Archive Shed",
+      "spawn_offset": {
+        "x": 4.8,
+        "z": 3.3
+      },
+      "schedule": [
+        {
+          "hour_start": 0,
+          "hour_end": 7,
+          "activity": "Rest at Surveyors Quarters",
+          "location": "Surveyors Quarters"
+        },
+        {
+          "hour_start": 7,
+          "hour_end": 13,
+          "activity": "Sealing dry-salt cases",
+          "location": "Strata Depot"
+        },
+        {
+          "hour_start": 13,
+          "hour_end": 19,
+          "activity": "Preserving wax cylinders",
+          "location": "Wax Archive Shed"
+        },
+        {
+          "hour_start": 19,
+          "hour_end": 24,
+          "activity": "Checking supply rations",
+          "location": "Surveyors Quarters"
+        }
+      ],
+      "relationships": [
+        {
+          "npc_id": "rnpc_st7_01",
+          "relation": "survey_partner",
+          "trust": 86
+        }
+      ],
+      "family": "Parents: Yaw and Abena",
+      "interests": [
+        "salt_preservation",
+        "archival_paper",
+        "tea_brewing"
+      ],
+      "economic_status": "Research Stipend",
+      "knowledge": [
+        "cylinder_preservation",
+        "tea_shortage",
+        "caravan_intervals"
+      ],
+      "goals": [
+        "Keep the camp stocked with herbal tonics, terrace tea, and dry rag paper."
+      ],
+      "dialogue_profile": {
+        "greeting": "If you packed terrace tea or dried fish from the coast, you just made our winter inventory ten times easier.",
+        "tone": "gentle_dry",
+        "topics": [
+          "cylinder_preservation",
+          "tea_shortage",
+          "caravan_intervals"
+        ],
+        "attitude": 1,
+        "mystery_stance": [
+          "deliberate_erasure"
+        ]
+      },
+      "current_activity": "Preserving wax cylinders"
+    }
+  ]
+}

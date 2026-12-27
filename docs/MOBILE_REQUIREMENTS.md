@@ -1,0 +1,30 @@
+# MOBILE REQUIREMENTS — THE WORLD BEFORE
+**Primary Platform:** Android (ARM64 `arm64-v8a` + compatibility `armeabi-v7a`)  
+**Orientation:** Landscape (sensor landscape locked)  
+**Minimum Target Assumption (Unverified on Hardware):** Android 9.0+ (API 28+), 3 GB RAM floor, OpenGL ES 3.0 fallback.
+
+## 1. Renderer & Scalability Presets
+| Preset | Renderer / Scale | Shadows | Crowd Tier | Simulation Cadence | Fog & Weather |
+|---|---|---|---|---|---|
+| `low` | 0.65× resolution scale | Off / blob | 25% | Battery-saver (slower distant ticks) | Simplified haze |
+| `medium` (default) | 0.85× resolution scale | Soft single-cascade directional | 60% | Standard hourly | Full atmospheric tint |
+| `high` | 1.00× resolution scale | Crisp directional + richer distance | 100% | Detailed hourly | Full mist/rain/dust |
+
+## 2. Touch Controls & Ergonomics
+All HUD controls are implemented in `godot/scripts/interface/mobile_touch_hud.gd`:
+- **Left Virtual Joystick:** Repositionable movement thumbstick (normalised X/Z input).
+- **Right Camera Look Pad:** Touch-drag look controller supporting both 1st- and 3rd-person orbit smoothly.
+- **Primary Action Cluster:** Sprint (toggle/hold), Jump, Contextual Interact (appears/highlights when facing NPC, door, merchant, signpost, or Reset clue).
+- **Utility Bar:** Camera Toggle (1st/3rd), Inventory, Atlas/Journal, World Map, Pause/Settings.
+- **Layout Customisation:** Pause/Settings includes a **Control Offset Slider / Reposition Mode** so players can shift left/right touch clusters to fit phone/tablet thumb reach, saved locally via `SaveManager`.
+- **No HUD Clutter:** Secondary panels (Map, Inventory, Market, Atlas, Journal, Mystery, Dialogue, Settings) open as clean modal drawers and close in one tap.
+
+## 3. Offline, Battery & Storage Constraints
+- **Zero Network Permission:** Android export preset disables `INTERNET` permission entirely for v1.0 offline guarantee.
+- **Local Save Footprint:** Single compact JSON save file (< 250 KB expected in M1) under `user://`.
+- **No Mandatory Downloads:** All core scenes, scripts, and JSON registries ship inside the APK/AAB package.
+- **Pause/Background Safety:** Auto-save hook triggers on `NOTIFICATION_APPLICATION_PAUSED` and `NOTIFICATION_WM_CLOSE_REQUEST`.
+
+## 4. Verification Disclaimer (Mandatory Honest Reporting)
+- **Not Yet Verified:** APK compilation, installation, thermal throttling, battery drain, Vulkan vs. GLES3 driver bugs, touch latency, and 30/60 FPS targets have **not** been tested on physical Android hardware.
+- **Current Host Constraint:** `localhost` has ~4.8 GB free disk space and no Java JDK, Android SDK, or Godot Android export templates installed.

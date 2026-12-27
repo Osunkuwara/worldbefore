@@ -1,0 +1,2897 @@
+{
+  "schema_version": 1,
+  "count": 30,
+  "npcs": [
+    {
+      "id": "npc_01",
+      "name": "Damaris Osei",
+      "occupation": "Senior Civic Steward",
+      "district_id": "grand_square",
+      "territory_id": "terraced_kingdoms",
+      "cultural_origin": "Terraced Highland lineage",
+      "architectural_affinity": "classical",
+      "home": "Council Residence East",
+      "workplace": "Council Rotunda",
+      "spawn_offset": {
+        "x": -6.4,
+        "z": -3.2
+      },
+      "schedule": [
+        {
+          "hour_start": 0,
+          "hour_end": 6,
+          "activity": "Rest at Council Residence East",
+          "location": "Council Residence East"
+        },
+        {
+          "hour_start": 6,
+          "hour_end": 12,
+          "activity": "Morning duties at Council Rotunda",
+          "location": "Council Rotunda"
+        },
+        {
+          "hour_start": 12,
+          "hour_end": 14,
+          "activity": "Midday meal & market conversation",
+          "location": "grand_square_plaza"
+        },
+        {
+          "hour_start": 14,
+          "hour_end": 18,
+          "activity": "Afternoon craft/civic work at Council Rotunda",
+          "location": "Council Rotunda"
+        },
+        {
+          "hour_start": 18,
+          "hour_end": 22,
+          "activity": "Evening community gathering",
+          "location": "residential_district"
+        },
+        {
+          "hour_start": 22,
+          "hour_end": 24,
+          "activity": "Quiet return to Council Residence East",
+          "location": "Council Residence East"
+        }
+      ],
+      "relationships": [
+        {
+          "npc_id": "npc_02",
+          "relation": "colleague_or_neighbour",
+          "trust": 65
+        },
+        {
+          "npc_id": "npc_03",
+          "relation": "colleague_or_neighbour",
+          "trust": 66
+        },
+        {
+          "npc_id": "npc_17",
+          "relation": "colleague_or_neighbour",
+          "trust": 67
+        }
+      ],
+      "family": "Partner: Kwabena Osei; Daughter: Efua",
+      "interests": [
+        "civic_law",
+        "granary_policy",
+        "oral_history"
+      ],
+      "economic_status": "Wealthy Civic",
+      "knowledge": [
+        "convergence_compact_history",
+        "grain_reserves",
+        "sealed_charters"
+      ],
+      "goals": [
+        "Maintain calm across guilds while balancing terrace water shares."
+      ],
+      "dialogue_profile": {
+        "greeting": "Welcome to the Rotunda. Every brick here remembers a bargain kept.",
+        "tone": "grounded_welcoming",
+        "topics": [
+          "convergence_compact_history",
+          "grain_reserves",
+          "sealed_charters"
+        ],
+        "attitude": 0,
+        "mystery_stance": [
+          "deliberate_erasure"
+        ],
+        "branches": [
+          {
+            "id": "branch_water_shares",
+            "label": "Ask how the terrace water shares are balanced",
+            "reply": "Each terrace holds a measured share, agreed at the Rotunda and chalked on the sluice boards. When the rains run short we trim every share a little rather than close one channel outright.",
+            "relationship_delta": 2,
+            "followups": [
+              {
+                "id": "branch_water_shares_dispute",
+                "label": "Ask what happens when a guild disputes its share",
+                "reply": "The stewards walk the channel with both parties and read the chalk marks aloud. It is slower than a ruling, but people accept a measure they have watched being taken.",
+                "relationship_delta": 2
+              },
+              {
+                "id": "branch_water_shares_grain",
+                "label": "Ask how water shares relate to the grain reserves",
+                "reply": "Water decides the harvest, and the harvest decides what the granaries can promise. That is why the reserve tallies and the sluice boards are copied into the same ledger.",
+                "relationship_delta": 1
+              }
+            ]
+          }
+        ]
+      },
+      "current_activity": "Morning duties at Council Rotunda"
+    },
+    {
+      "id": "npc_02",
+      "name": "Marcus Valen",
+      "occupation": "Charter Clerk",
+      "district_id": "grand_square",
+      "territory_id": "terraced_kingdoms",
+      "cultural_origin": "Imperial Cities expatriate",
+      "architectural_affinity": "classical",
+      "home": "Arcaded Flat 4",
+      "workplace": "Council Rotunda",
+      "spawn_offset": {
+        "x": -3.2,
+        "z": -3.2
+      },
+      "schedule": [
+        {
+          "hour_start": 0,
+          "hour_end": 6,
+          "activity": "Rest at Arcaded Flat 4",
+          "location": "Arcaded Flat 4"
+        },
+        {
+          "hour_start": 6,
+          "hour_end": 12,
+          "activity": "Morning duties at Council Rotunda",
+          "location": "Council Rotunda"
+        },
+        {
+          "hour_start": 12,
+          "hour_end": 14,
+          "activity": "Midday meal & market conversation",
+          "location": "grand_square_plaza"
+        },
+        {
+          "hour_start": 14,
+          "hour_end": 18,
+          "activity": "Afternoon craft/civic work at Council Rotunda",
+          "location": "Council Rotunda"
+        },
+        {
+          "hour_start": 18,
+          "hour_end": 22,
+          "activity": "Evening community gathering",
+          "location": "residential_district"
+        },
+        {
+          "hour_start": 22,
+          "hour_end": 24,
+          "activity": "Quiet return to Arcaded Flat 4",
+          "location": "Arcaded Flat 4"
+        }
+      ],
+      "relationships": [
+        {
+          "npc_id": "npc_01",
+          "relation": "colleague_or_neighbour",
+          "trust": 66
+        },
+        {
+          "npc_id": "npc_18",
+          "relation": "colleague_or_neighbour",
+          "trust": 67
+        }
+      ],
+      "family": "Unmarried; Brother in Aurelia Forum",
+      "interests": [
+        "epigraphy",
+        "ink_making",
+        "municipal_law"
+      ],
+      "economic_status": "Modest Professional",
+      "knowledge": [
+        "charter_index_gaps",
+        "imperial_treaties"
+      ],
+      "goals": [
+        "Reconcile missing page indices in the older convergence compacts."
+      ],
+      "dialogue_profile": {
+        "greeting": "The seal is intact, traveller, yet the year-mark skips a season.",
+        "tone": "grounded_welcoming",
+        "topics": [
+          "charter_index_gaps",
+          "imperial_treaties"
+        ],
+        "attitude": 0,
+        "mystery_stance": [
+          "deliberate_erasure",
+          "lost_continuum"
+        ]
+      },
+      "current_activity": "Morning duties at Council Rotunda"
+    },
+    {
+      "id": "npc_03",
+      "name": "Thandiwe Moyo",
+      "occupation": "Public Herald",
+      "district_id": "grand_square",
+      "territory_id": "terraced_kingdoms",
+      "cultural_origin": "Terraced Kingdoms native",
+      "architectural_affinity": "african_monumental",
+      "home": "South Terrace Walk",
+      "workplace": "Grand Square Dais",
+      "spawn_offset": {
+        "x": 0.0,
+        "z": -3.2
+      },
+      "schedule": [
+        {
+          "hour_start": 0,
+          "hour_end": 6,
+          "activity": "Rest at South Terrace Walk",
+          "location": "South Terrace Walk"
+        },
+        {
+          "hour_start": 6,
+          "hour_end": 12,
+          "activity": "Morning duties at Grand Square Dais",
+          "location": "Grand Square Dais"
+        },
+        {
+          "hour_start": 12,
+          "hour_end": 14,
+          "activity": "Midday meal & market conversation",
+          "location": "grand_square_plaza"
+        },
+        {
+          "hour_start": 14,
+          "hour_end": 18,
+          "activity": "Afternoon craft/civic work at Grand Square Dais",
+          "location": "Grand Square Dais"
+        },
+        {
+          "hour_start": 18,
+          "hour_end": 22,
+          "activity": "Evening community gathering",
+          "location": "residential_district"
+        },
+        {
+          "hour_start": 22,
+          "hour_end": 24,
+          "activity": "Quiet return to South Terrace Walk",
+          "location": "South Terrace Walk"
+        }
+      ],
+      "relationships": [
+        {
+          "npc_id": "npc_01",
+          "relation": "colleague_or_neighbour",
+          "trust": 67
+        },
+        {
+          "npc_id": "npc_05",
+          "relation": "colleague_or_neighbour",
+          "trust": 68
+        },
+        {
+          "npc_id": "npc_27",
+          "relation": "colleague_or_neighbour",
+          "trust": 69
+        }
+      ],
+      "family": "Mother: Chipo Moyo; Two younger brothers",
+      "interests": [
+        "rhetoric",
+        "local_music",
+        "weather_lore"
+      ],
+      "economic_status": "Working Civic",
+      "knowledge": [
+        "daily_market_rates",
+        "festival_calendar"
+      ],
+      "goals": [
+        "Ensure caravans and farmers hear fair price notices before noon."
+      ],
+      "dialogue_profile": {
+        "greeting": "Stand close if you want the dawn prices before the merchants raise their awnings.",
+        "tone": "grounded_welcoming",
+        "topics": [
+          "daily_market_rates",
+          "festival_calendar"
+        ],
+        "attitude": 0,
+        "mystery_stance": []
+      },
+      "current_activity": "Morning duties at Grand Square Dais"
+    },
+    {
+      "id": "npc_04",
+      "name": "Hana Takahashi",
+      "occupation": "Survey Drafter",
+      "district_id": "grand_square",
+      "territory_id": "terraced_kingdoms",
+      "cultural_origin": "East Asian-inspired coastal enclave",
+      "architectural_affinity": "east_asian",
+      "home": "Timber Court 2",
+      "workplace": "Rotunda Drafting Room",
+      "spawn_offset": {
+        "x": 3.2,
+        "z": -3.2
+      },
+      "schedule": [
+        {
+          "hour_start": 0,
+          "hour_end": 6,
+          "activity": "Rest at Timber Court 2",
+          "location": "Timber Court 2"
+        },
+        {
+          "hour_start": 6,
+          "hour_end": 12,
+          "activity": "Morning duties at Rotunda Drafting Room",
+          "location": "Rotunda Drafting Room"
+        },
+        {
+          "hour_start": 12,
+          "hour_end": 14,
+          "activity": "Midday meal & market conversation",
+          "location": "grand_square_plaza"
+        },
+        {
+          "hour_start": 14,
+          "hour_end": 18,
+          "activity": "Afternoon craft/civic work at Rotunda Drafting Room",
+          "location": "Rotunda Drafting Room"
+        },
+        {
+          "hour_start": 18,
+          "hour_end": 22,
+          "activity": "Evening community gathering",
+          "location": "residential_district"
+        },
+        {
+          "hour_start": 22,
+          "hour_end": 24,
+          "activity": "Quiet return to Timber Court 2",
+          "location": "Timber Court 2"
+        }
+      ],
+      "relationships": [
+        {
+          "npc_id": "npc_21",
+          "relation": "colleague_or_neighbour",
+          "trust": 68
+        },
+        {
+          "npc_id": "npc_25",
+          "relation": "colleague_or_neighbour",
+          "trust": 69
+        }
+      ],
+      "family": "Spouse: Kenji Sato",
+      "interests": [
+        "cartography",
+        "wood_joinery",
+        "star_tables"
+      ],
+      "economic_status": "Comfortable Artisan",
+      "knowledge": [
+        "street_foundation_alignment",
+        "bridge_load_limits"
+      ],
+      "goals": [
+        "Finish an updated street survey showing original stone foundations."
+      ],
+      "dialogue_profile": {
+        "greeting": "Measure twice on dry stone; older layers rarely follow the new plaza lines.",
+        "tone": "grounded_welcoming",
+        "topics": [
+          "street_foundation_alignment",
+          "bridge_load_limits"
+        ],
+        "attitude": 0,
+        "mystery_stance": [
+          "lost_continuum"
+        ]
+      },
+      "current_activity": "Morning duties at Rotunda Drafting Room"
+    },
+    {
+      "id": "npc_05",
+      "name": "Salim Al-Harithi",
+      "occupation": "Harbour Factor",
+      "district_id": "merchant_quarter",
+      "territory_id": "terraced_kingdoms",
+      "cultural_origin": "Maritime Republics native",
+      "architectural_affinity": "swahili_coastal",
+      "home": "Coral House 7",
+      "workplace": "Maritime Exchange Hall",
+      "spawn_offset": {
+        "x": 6.4,
+        "z": -3.2
+      },
+      "schedule": [
+        {
+          "hour_start": 0,
+          "hour_end": 6,
+          "activity": "Rest at Coral House 7",
+          "location": "Coral House 7"
+        },
+        {
+          "hour_start": 6,
+          "hour_end": 12,
+          "activity": "Morning duties at Maritime Exchange Hall",
+          "location": "Maritime Exchange Hall"
+        },
+        {
+          "hour_start": 12,
+          "hour_end": 14,
+          "activity": "Midday meal & market conversation",
+          "location": "merchant_quarter_plaza"
+        },
+        {
+          "hour_start": 14,
+          "hour_end": 18,
+          "activity": "Afternoon craft/civic work at Maritime Exchange Hall",
+          "location": "Maritime Exchange Hall"
+        },
+        {
+          "hour_start": 18,
+          "hour_end": 22,
+          "activity": "Evening community gathering",
+          "location": "residential_district"
+        },
+        {
+          "hour_start": 22,
+          "hour_end": 24,
+          "activity": "Quiet return to Coral House 7",
+          "location": "Coral House 7"
+        }
+      ],
+      "relationships": [
+        {
+          "npc_id": "npc_03",
+          "relation": "colleague_or_neighbour",
+          "trust": 69
+        },
+        {
+          "npc_id": "npc_06",
+          "relation": "colleague_or_neighbour",
+          "trust": 70
+        },
+        {
+          "npc_id": "npc_07",
+          "relation": "colleague_or_neighbour",
+          "trust": 71
+        }
+      ],
+      "family": "Wife: Amina; Son: Tariq",
+      "interests": [
+        "monsoon_winds",
+        "spices",
+        "ledger_auditing"
+      ],
+      "economic_status": "Prosperous Merchant",
+      "knowledge": [
+        "monsoon_shipping_lanes",
+        "mina_al_bahar_prices"
+      ],
+      "goals": [
+        "Secure steady iron tools before the southern trade winds turn."
+      ],
+      "dialogue_profile": {
+        "greeting": "Fair weight and clear ink keep two oceans speaking to each other.",
+        "tone": "grounded_welcoming",
+        "topics": [
+          "monsoon_shipping_lanes",
+          "mina_al_bahar_prices"
+        ],
+        "attitude": 0,
+        "mystery_stance": [
+          "great_discontinuity"
+        ]
+      },
+      "current_activity": "Morning duties at Maritime Exchange Hall"
+    },
+    {
+      "id": "npc_06",
+      "name": "Parisa Shirazi",
+      "occupation": "Silk & Pigment Trader",
+      "district_id": "merchant_quarter",
+      "territory_id": "terraced_kingdoms",
+      "cultural_origin": "Great Exchange native",
+      "architectural_affinity": "persian",
+      "home": "Caravan Court 3",
+      "workplace": "West Bazaar Arcade",
+      "spawn_offset": {
+        "x": -6.4,
+        "z": 0.0
+      },
+      "schedule": [
+        {
+          "hour_start": 0,
+          "hour_end": 6,
+          "activity": "Rest at Caravan Court 3",
+          "location": "Caravan Court 3"
+        },
+        {
+          "hour_start": 6,
+          "hour_end": 12,
+          "activity": "Morning duties at West Bazaar Arcade",
+          "location": "West Bazaar Arcade"
+        },
+        {
+          "hour_start": 12,
+          "hour_end": 14,
+          "activity": "Midday meal & market conversation",
+          "location": "merchant_quarter_plaza"
+        },
+        {
+          "hour_start": 14,
+          "hour_end": 18,
+          "activity": "Afternoon craft/civic work at West Bazaar Arcade",
+          "location": "West Bazaar Arcade"
+        },
+        {
+          "hour_start": 18,
+          "hour_end": 22,
+          "activity": "Evening community gathering",
+          "location": "residential_district"
+        },
+        {
+          "hour_start": 22,
+          "hour_end": 24,
+          "activity": "Quiet return to Caravan Court 3",
+          "location": "Caravan Court 3"
+        }
+      ],
+      "relationships": [
+        {
+          "npc_id": "npc_05",
+          "relation": "colleague_or_neighbour",
+          "trust": 70
+        },
+        {
+          "npc_id": "npc_19",
+          "relation": "colleague_or_neighbour",
+          "trust": 71
+        },
+        {
+          "npc_id": "npc_26",
+          "relation": "colleague_or_neighbour",
+          "trust": 72
+        }
+      ],
+      "family": "Sister in Caravanserai Khor",
+      "interests": [
+        "dyes",
+        "calligraphy",
+        "tea_brewing"
+      ],
+      "economic_status": "Prosperous Merchant",
+      "knowledge": [
+        "lapis_pigment_quality",
+        "khor_caravan_timing"
+      ],
+      "goals": [
+        "Source pure indigo without paying the winter tariff surcharge."
+      ],
+      "dialogue_profile": {
+        "greeting": "Smell the lapis cake before buying; honest stone carries a cool bite.",
+        "tone": "grounded_welcoming",
+        "topics": [
+          "lapis_pigment_quality",
+          "khor_caravan_timing"
+        ],
+        "attitude": 0,
+        "mystery_stance": []
+      },
+      "current_activity": "Morning duties at West Bazaar Arcade"
+    },
+    {
+      "id": "npc_07",
+      "name": "Amina Yusuf",
+      "occupation": "Scale Assayer",
+      "district_id": "merchant_quarter",
+      "territory_id": "terraced_kingdoms",
+      "cultural_origin": "Maritime Republics heritage",
+      "architectural_affinity": "swahili_coastal",
+      "home": "East Coral Loft",
+      "workplace": "Maritime Exchange Hall",
+      "spawn_offset": {
+        "x": -3.2,
+        "z": 0.0
+      },
+      "schedule": [
+        {
+          "hour_start": 0,
+          "hour_end": 6,
+          "activity": "Rest at East Coral Loft",
+          "location": "East Coral Loft"
+        },
+        {
+          "hour_start": 6,
+          "hour_end": 12,
+          "activity": "Morning duties at Maritime Exchange Hall",
+          "location": "Maritime Exchange Hall"
+        },
+        {
+          "hour_start": 12,
+          "hour_end": 14,
+          "activity": "Midday meal & market conversation",
+          "location": "merchant_quarter_plaza"
+        },
+        {
+          "hour_start": 14,
+          "hour_end": 18,
+          "activity": "Afternoon craft/civic work at Maritime Exchange Hall",
+          "location": "Maritime Exchange Hall"
+        },
+        {
+          "hour_start": 18,
+          "hour_end": 22,
+          "activity": "Evening community gathering",
+          "location": "residential_district"
+        },
+        {
+          "hour_start": 22,
+          "hour_end": 24,
+          "activity": "Quiet return to East Coral Loft",
+          "location": "East Coral Loft"
+        }
+      ],
+      "relationships": [
+        {
+          "npc_id": "npc_05",
+          "relation": "colleague_or_neighbour",
+          "trust": 71
+        },
+        {
+          "npc_id": "npc_13",
+          "relation": "colleague_or_neighbour",
+          "trust": 72
+        }
+      ],
+      "family": "Husband: Salim Al-Harithi; Son: Tariq",
+      "interests": [
+        "metallurgy",
+        "weights_measures",
+        "poetry"
+      ],
+      "economic_status": "Modest Professional",
+      "knowledge": [
+        "bronze_weight_discrepancy",
+        "coin_purity"
+      ],
+      "goals": [
+        "Investigate why older bronze weights run two percent lighter."
+      ],
+      "dialogue_profile": {
+        "greeting": "Hold these two marks side by side — history changed the gram without telling the market.",
+        "tone": "grounded_welcoming",
+        "topics": [
+          "bronze_weight_discrepancy",
+          "coin_purity"
+        ],
+        "attitude": 0,
+        "mystery_stance": [
+          "lost_continuum"
+        ]
+      },
+      "current_activity": "Morning duties at Maritime Exchange Hall"
+    },
+    {
+      "id": "npc_08",
+      "name": "Mateo Quintero",
+      "occupation": "Cacao & Dye Broker",
+      "district_id": "merchant_quarter",
+      "territory_id": "terraced_kingdoms",
+      "cultural_origin": "Ancestral Republics envoy",
+      "architectural_affinity": "mesoamerican",
+      "home": "Bazaar Mezzanine 1",
+      "workplace": "South Spice Stall",
+      "spawn_offset": {
+        "x": 0.0,
+        "z": 0.0
+      },
+      "schedule": [
+        {
+          "hour_start": 0,
+          "hour_end": 6,
+          "activity": "Rest at Bazaar Mezzanine 1",
+          "location": "Bazaar Mezzanine 1"
+        },
+        {
+          "hour_start": 6,
+          "hour_end": 12,
+          "activity": "Morning duties at South Spice Stall",
+          "location": "South Spice Stall"
+        },
+        {
+          "hour_start": 12,
+          "hour_end": 14,
+          "activity": "Midday meal & market conversation",
+          "location": "merchant_quarter_plaza"
+        },
+        {
+          "hour_start": 14,
+          "hour_end": 18,
+          "activity": "Afternoon craft/civic work at South Spice Stall",
+          "location": "South Spice Stall"
+        },
+        {
+          "hour_start": 18,
+          "hour_end": 22,
+          "activity": "Evening community gathering",
+          "location": "residential_district"
+        },
+        {
+          "hour_start": 22,
+          "hour_end": 24,
+          "activity": "Quiet return to Bazaar Mezzanine 1",
+          "location": "Bazaar Mezzanine 1"
+        }
+      ],
+      "relationships": [
+        {
+          "npc_id": "npc_22",
+          "relation": "colleague_or_neighbour",
+          "trust": 72
+        },
+        {
+          "npc_id": "npc_25",
+          "relation": "colleague_or_neighbour",
+          "trust": 73
+        }
+      ],
+      "family": "Mother: Xochitl; Cousin in Tepalco Plaza",
+      "interests": [
+        "botany",
+        "calendrics",
+        "negotiation"
+      ],
+      "economic_status": "Comfortable Merchant",
+      "knowledge": [
+        "cochineal_harvest",
+        "obsidian_craft"
+      ],
+      "goals": [
+        "Establish a permanent cochineal tasting table in the quarter."
+      ],
+      "dialogue_profile": {
+        "greeting": "In Tepalco, cacao counts as debt, promise, and celebration all at once.",
+        "tone": "grounded_welcoming",
+        "topics": [
+          "cochineal_harvest",
+          "obsidian_craft"
+        ],
+        "attitude": 0,
+        "mystery_stance": []
+      },
+      "current_activity": "Morning duties at South Spice Stall"
+    },
+    {
+      "id": "npc_09",
+      "name": "Nadia Benali",
+      "occupation": "Master Weaver",
+      "district_id": "residential_district",
+      "territory_id": "terraced_kingdoms",
+      "cultural_origin": "Mixed coastal-highland household",
+      "architectural_affinity": "swahili_coastal",
+      "home": "Weaver's Courtyard House",
+      "workplace": "Weaver's Courtyard House",
+      "spawn_offset": {
+        "x": 3.2,
+        "z": 0.0
+      },
+      "schedule": [
+        {
+          "hour_start": 0,
+          "hour_end": 6,
+          "activity": "Rest at Weaver's Courtyard House",
+          "location": "Weaver's Courtyard House"
+        },
+        {
+          "hour_start": 6,
+          "hour_end": 12,
+          "activity": "Morning duties at Weaver's Courtyard House",
+          "location": "Weaver's Courtyard House"
+        },
+        {
+          "hour_start": 12,
+          "hour_end": 14,
+          "activity": "Midday meal & market conversation",
+          "location": "residential_district_plaza"
+        },
+        {
+          "hour_start": 14,
+          "hour_end": 18,
+          "activity": "Afternoon craft/civic work at Weaver's Courtyard House",
+          "location": "Weaver's Courtyard House"
+        },
+        {
+          "hour_start": 18,
+          "hour_end": 22,
+          "activity": "Evening community gathering",
+          "location": "residential_district"
+        },
+        {
+          "hour_start": 22,
+          "hour_end": 24,
+          "activity": "Quiet return to Weaver's Courtyard House",
+          "location": "Weaver's Courtyard House"
+        }
+      ],
+      "relationships": [
+        {
+          "npc_id": "npc_10",
+          "relation": "colleague_or_neighbour",
+          "trust": 73
+        },
+        {
+          "npc_id": "npc_11",
+          "relation": "colleague_or_neighbour",
+          "trust": 74
+        },
+        {
+          "npc_id": "npc_12",
+          "relation": "colleague_or_neighbour",
+          "trust": 75
+        }
+      ],
+      "family": "Husband: Karim Benali; Daughter: Layla",
+      "interests": [
+        "indigo_weaving",
+        "folk_songs",
+        "storytelling"
+      ],
+      "economic_status": "Modest Artisan",
+      "knowledge": [
+        "household_textiles",
+        "district_gossip"
+      ],
+      "goals": [
+        "Pass the old herringbone border pattern to her apprentice."
+      ],
+      "dialogue_profile": {
+        "greeting": "Step into the shade, mind the shuttle, and tell me which road carried your dust.",
+        "tone": "grounded_welcoming",
+        "topics": [
+          "household_textiles",
+          "district_gossip"
+        ],
+        "attitude": 0,
+        "mystery_stance": []
+      },
+      "current_activity": "Morning duties at Weaver's Courtyard House"
+    },
+    {
+      "id": "npc_10",
+      "name": "Karim Benali",
+      "occupation": "Rooftop Gardener & Baker",
+      "district_id": "residential_district",
+      "territory_id": "terraced_kingdoms",
+      "cultural_origin": "Great Exchange-coastal descent",
+      "architectural_affinity": "persian",
+      "home": "Weaver's Courtyard House",
+      "workplace": "Neighbourhood Oven",
+      "spawn_offset": {
+        "x": 6.4,
+        "z": 0.0
+      },
+      "schedule": [
+        {
+          "hour_start": 0,
+          "hour_end": 6,
+          "activity": "Rest at Weaver's Courtyard House",
+          "location": "Weaver's Courtyard House"
+        },
+        {
+          "hour_start": 6,
+          "hour_end": 12,
+          "activity": "Morning duties at Neighbourhood Oven",
+          "location": "Neighbourhood Oven"
+        },
+        {
+          "hour_start": 12,
+          "hour_end": 14,
+          "activity": "Midday meal & market conversation",
+          "location": "residential_district_plaza"
+        },
+        {
+          "hour_start": 14,
+          "hour_end": 18,
+          "activity": "Afternoon craft/civic work at Neighbourhood Oven",
+          "location": "Neighbourhood Oven"
+        },
+        {
+          "hour_start": 18,
+          "hour_end": 22,
+          "activity": "Evening community gathering",
+          "location": "residential_district"
+        },
+        {
+          "hour_start": 22,
+          "hour_end": 24,
+          "activity": "Quiet return to Weaver's Courtyard House",
+          "location": "Weaver's Courtyard House"
+        }
+      ],
+      "relationships": [
+        {
+          "npc_id": "npc_09",
+          "relation": "colleague_or_neighbour",
+          "trust": 74
+        },
+        {
+          "npc_id": "npc_11",
+          "relation": "colleague_or_neighbour",
+          "trust": 75
+        },
+        {
+          "npc_id": "npc_24",
+          "relation": "colleague_or_neighbour",
+          "trust": 76
+        }
+      ],
+      "family": "Wife: Nadia Benali; Daughter: Layla",
+      "interests": [
+        "flatbread",
+        "fig_trees",
+        "rain_cisterns"
+      ],
+      "economic_status": "Modest Working",
+      "knowledge": [
+        "cistern_maintenance",
+        "local_grain_price"
+      ],
+      "goals": [
+        "Repair the cistern lip before the late highland rain arrives."
+      ],
+      "dialogue_profile": {
+        "greeting": "Fresh flatbread hides nothing; when the flour is gritty, the harvest was lean.",
+        "tone": "grounded_welcoming",
+        "topics": [
+          "cistern_maintenance",
+          "local_grain_price"
+        ],
+        "attitude": 0,
+        "mystery_stance": [
+          "great_discontinuity"
+        ]
+      },
+      "current_activity": "Morning duties at Neighbourhood Oven"
+    },
+    {
+      "id": "npc_11",
+      "name": "Layla Benali",
+      "occupation": "Apprentice Scribe",
+      "district_id": "residential_district",
+      "territory_id": "terraced_kingdoms",
+      "cultural_origin": "First City born",
+      "architectural_affinity": "east_asian",
+      "home": "Weaver's Courtyard House",
+      "workplace": "Knowledge Annex Bench",
+      "spawn_offset": {
+        "x": -6.4,
+        "z": 3.2
+      },
+      "schedule": [
+        {
+          "hour_start": 0,
+          "hour_end": 6,
+          "activity": "Rest at Weaver's Courtyard House",
+          "location": "Weaver's Courtyard House"
+        },
+        {
+          "hour_start": 6,
+          "hour_end": 12,
+          "activity": "Morning duties at Knowledge Annex Bench",
+          "location": "Knowledge Annex Bench"
+        },
+        {
+          "hour_start": 12,
+          "hour_end": 14,
+          "activity": "Midday meal & market conversation",
+          "location": "residential_district_plaza"
+        },
+        {
+          "hour_start": 14,
+          "hour_end": 18,
+          "activity": "Afternoon craft/civic work at Knowledge Annex Bench",
+          "location": "Knowledge Annex Bench"
+        },
+        {
+          "hour_start": 18,
+          "hour_end": 22,
+          "activity": "Evening community gathering",
+          "location": "residential_district"
+        },
+        {
+          "hour_start": 22,
+          "hour_end": 24,
+          "activity": "Quiet return to Weaver's Courtyard House",
+          "location": "Weaver's Courtyard House"
+        }
+      ],
+      "relationships": [
+        {
+          "npc_id": "npc_09",
+          "relation": "colleague_or_neighbour",
+          "trust": 75
+        },
+        {
+          "npc_id": "npc_10",
+          "relation": "colleague_or_neighbour",
+          "trust": 76
+        },
+        {
+          "npc_id": "npc_17",
+          "relation": "colleague_or_neighbour",
+          "trust": 77
+        }
+      ],
+      "family": "Parents: Nadia & Karim Benali",
+      "interests": [
+        "sketching",
+        "street_cats",
+        "old_maps"
+      ],
+      "economic_status": "Student",
+      "knowledge": [
+        "archive_entry_rules",
+        "courtyard_shortcuts"
+      ],
+      "goals": [
+        "Earn a reader's key to the upper gallery of the Great Archive."
+      ],
+      "dialogue_profile": {
+        "greeting": "Every roof gutter here lines up toward the big north steps — nobody admits why.",
+        "tone": "grounded_welcoming",
+        "topics": [
+          "archive_entry_rules",
+          "courtyard_shortcuts"
+        ],
+        "attitude": 0,
+        "mystery_stance": [
+          "lost_continuum"
+        ]
+      },
+      "current_activity": "Morning duties at Knowledge Annex Bench"
+    },
+    {
+      "id": "npc_12",
+      "name": "Mei-Ling Zhou",
+      "occupation": "Tea Steward & Herbalist",
+      "district_id": "residential_district",
+      "territory_id": "terraced_kingdoms",
+      "cultural_origin": "East Asian-inspired community",
+      "architectural_affinity": "east_asian",
+      "home": "Cedar Lattice House",
+      "workplace": "Alley Tea Stall",
+      "spawn_offset": {
+        "x": -3.2,
+        "z": 3.2
+      },
+      "schedule": [
+        {
+          "hour_start": 0,
+          "hour_end": 6,
+          "activity": "Rest at Cedar Lattice House",
+          "location": "Cedar Lattice House"
+        },
+        {
+          "hour_start": 6,
+          "hour_end": 12,
+          "activity": "Morning duties at Alley Tea Stall",
+          "location": "Alley Tea Stall"
+        },
+        {
+          "hour_start": 12,
+          "hour_end": 14,
+          "activity": "Midday meal & market conversation",
+          "location": "residential_district_plaza"
+        },
+        {
+          "hour_start": 14,
+          "hour_end": 18,
+          "activity": "Afternoon craft/civic work at Alley Tea Stall",
+          "location": "Alley Tea Stall"
+        },
+        {
+          "hour_start": 18,
+          "hour_end": 22,
+          "activity": "Evening community gathering",
+          "location": "residential_district"
+        },
+        {
+          "hour_start": 22,
+          "hour_end": 24,
+          "activity": "Quiet return to Cedar Lattice House",
+          "location": "Cedar Lattice House"
+        }
+      ],
+      "relationships": [
+        {
+          "npc_id": "npc_09",
+          "relation": "colleague_or_neighbour",
+          "trust": 76
+        },
+        {
+          "npc_id": "npc_24",
+          "relation": "colleague_or_neighbour",
+          "trust": 77
+        }
+      ],
+      "family": "Grandson: Bo Zhou",
+      "interests": [
+        "tea_roasting",
+        "acupressure",
+        "porcelain"
+      ],
+      "economic_status": "Modest Artisan",
+      "knowledge": [
+        "herbal_remedies",
+        "neighbourhood_wellbeing"
+      ],
+      "goals": [
+        "Keep elderly neighbours supplied with warm ginger brew in cold mist."
+      ],
+      "dialogue_profile": {
+        "greeting": "Sit a breath. A city runs on boiled water and kind ears as much as stone.",
+        "tone": "grounded_welcoming",
+        "topics": [
+          "herbal_remedies",
+          "neighbourhood_wellbeing"
+        ],
+        "attitude": 0,
+        "mystery_stance": []
+      },
+      "current_activity": "Morning duties at Alley Tea Stall"
+    },
+    {
+      "id": "npc_13",
+      "name": "Tendai Ncube",
+      "occupation": "Master Blacksmith",
+      "district_id": "artisan_quarter",
+      "territory_id": "terraced_kingdoms",
+      "cultural_origin": "Terraced Kingdoms native",
+      "architectural_affinity": "african_monumental",
+      "home": "Smelter Lane 2",
+      "workplace": "Guild Foundry & Kiln",
+      "spawn_offset": {
+        "x": 0.0,
+        "z": 3.2
+      },
+      "schedule": [
+        {
+          "hour_start": 0,
+          "hour_end": 6,
+          "activity": "Rest at Smelter Lane 2",
+          "location": "Smelter Lane 2"
+        },
+        {
+          "hour_start": 6,
+          "hour_end": 12,
+          "activity": "Morning duties at Guild Foundry & Kiln",
+          "location": "Guild Foundry & Kiln"
+        },
+        {
+          "hour_start": 12,
+          "hour_end": 14,
+          "activity": "Midday meal & market conversation",
+          "location": "artisan_quarter_plaza"
+        },
+        {
+          "hour_start": 14,
+          "hour_end": 18,
+          "activity": "Afternoon craft/civic work at Guild Foundry & Kiln",
+          "location": "Guild Foundry & Kiln"
+        },
+        {
+          "hour_start": 18,
+          "hour_end": 22,
+          "activity": "Evening community gathering",
+          "location": "residential_district"
+        },
+        {
+          "hour_start": 22,
+          "hour_end": 24,
+          "activity": "Quiet return to Smelter Lane 2",
+          "location": "Smelter Lane 2"
+        }
+      ],
+      "relationships": [
+        {
+          "npc_id": "npc_07",
+          "relation": "colleague_or_neighbour",
+          "trust": 77
+        },
+        {
+          "npc_id": "npc_14",
+          "relation": "colleague_or_neighbour",
+          "trust": 78
+        },
+        {
+          "npc_id": "npc_15",
+          "relation": "colleague_or_neighbour",
+          "trust": 79
+        }
+      ],
+      "family": "Wife: Rudo Ncube; Son: Farai",
+      "interests": [
+        "bloomery_iron",
+        "brass_casting",
+        "drumming"
+      ],
+      "economic_status": "Comfortable Artisan",
+      "knowledge": [
+        "iron_alloy_craft",
+        "brass_survey_pins"
+      ],
+      "goals": [
+        "Finish thirty terrace hoes and inspect an odd pre-Compact brass pin."
+      ],
+      "dialogue_profile": {
+        "greeting": "This brass pin predates my grandfather's anvil, yet the thread pitch is cleaner than ours.",
+        "tone": "grounded_welcoming",
+        "topics": [
+          "iron_alloy_craft",
+          "brass_survey_pins"
+        ],
+        "attitude": 0,
+        "mystery_stance": [
+          "lost_continuum",
+          "deliberate_erasure"
+        ]
+      },
+      "current_activity": "Morning duties at Guild Foundry & Kiln"
+    },
+    {
+      "id": "npc_14",
+      "name": "Ananya Deshmukh",
+      "occupation": "Sandstone Carver",
+      "district_id": "artisan_quarter",
+      "territory_id": "terraced_kingdoms",
+      "cultural_origin": "Sacred Territories native",
+      "architectural_affinity": "indian",
+      "home": "Sculptor's Yard 5",
+      "workplace": "Guild Foundry & Kiln",
+      "spawn_offset": {
+        "x": 3.2,
+        "z": 3.2
+      },
+      "schedule": [
+        {
+          "hour_start": 0,
+          "hour_end": 6,
+          "activity": "Rest at Sculptor's Yard 5",
+          "location": "Sculptor's Yard 5"
+        },
+        {
+          "hour_start": 6,
+          "hour_end": 12,
+          "activity": "Morning duties at Guild Foundry & Kiln",
+          "location": "Guild Foundry & Kiln"
+        },
+        {
+          "hour_start": 12,
+          "hour_end": 14,
+          "activity": "Midday meal & market conversation",
+          "location": "artisan_quarter_plaza"
+        },
+        {
+          "hour_start": 14,
+          "hour_end": 18,
+          "activity": "Afternoon craft/civic work at Guild Foundry & Kiln",
+          "location": "Guild Foundry & Kiln"
+        },
+        {
+          "hour_start": 18,
+          "hour_end": 22,
+          "activity": "Evening community gathering",
+          "location": "residential_district"
+        },
+        {
+          "hour_start": 22,
+          "hour_end": 24,
+          "activity": "Quiet return to Sculptor's Yard 5",
+          "location": "Sculptor's Yard 5"
+        }
+      ],
+      "relationships": [
+        {
+          "npc_id": "npc_13",
+          "relation": "colleague_or_neighbour",
+          "trust": 78
+        },
+        {
+          "npc_id": "npc_16",
+          "relation": "colleague_or_neighbour",
+          "trust": 79
+        }
+      ],
+      "family": "Brother: Vikram in Vihara Kund",
+      "interests": [
+        "relief_carving",
+        "geometry",
+        "water_stepwells"
+      ],
+      "economic_status": "Comfortable Artisan",
+      "knowledge": [
+        "stone_tool_marks",
+        "stepwell_acoustics"
+      ],
+      "goals": [
+        "Carve replacement chevron friezes for the Council Rotunda plinth."
+      ],
+      "dialogue_profile": {
+        "greeting": "Watch the chisel angle: old plinths bear uniform cuts no hand-pick leaves alone.",
+        "tone": "grounded_welcoming",
+        "topics": [
+          "stone_tool_marks",
+          "stepwell_acoustics"
+        ],
+        "attitude": 0,
+        "mystery_stance": [
+          "lost_continuum"
+        ]
+      },
+      "current_activity": "Morning duties at Guild Foundry & Kiln"
+    },
+    {
+      "id": "npc_15",
+      "name": "Rudo Ncube",
+      "occupation": "Kiln Potter",
+      "district_id": "artisan_quarter",
+      "territory_id": "terraced_kingdoms",
+      "cultural_origin": "Terraced Kingdoms native",
+      "architectural_affinity": "african_monumental",
+      "home": "Smelter Lane 2",
+      "workplace": "South Kiln Shed",
+      "spawn_offset": {
+        "x": 6.4,
+        "z": 3.2
+      },
+      "schedule": [
+        {
+          "hour_start": 0,
+          "hour_end": 6,
+          "activity": "Rest at Smelter Lane 2",
+          "location": "Smelter Lane 2"
+        },
+        {
+          "hour_start": 6,
+          "hour_end": 12,
+          "activity": "Morning duties at South Kiln Shed",
+          "location": "South Kiln Shed"
+        },
+        {
+          "hour_start": 12,
+          "hour_end": 14,
+          "activity": "Midday meal & market conversation",
+          "location": "artisan_quarter_plaza"
+        },
+        {
+          "hour_start": 14,
+          "hour_end": 18,
+          "activity": "Afternoon craft/civic work at South Kiln Shed",
+          "location": "South Kiln Shed"
+        },
+        {
+          "hour_start": 18,
+          "hour_end": 22,
+          "activity": "Evening community gathering",
+          "location": "residential_district"
+        },
+        {
+          "hour_start": 22,
+          "hour_end": 24,
+          "activity": "Quiet return to Smelter Lane 2",
+          "location": "Smelter Lane 2"
+        }
+      ],
+      "relationships": [
+        {
+          "npc_id": "npc_13",
+          "relation": "colleague_or_neighbour",
+          "trust": 79
+        },
+        {
+          "npc_id": "npc_28",
+          "relation": "colleague_or_neighbour",
+          "trust": 80
+        }
+      ],
+      "family": "Husband: Tendai Ncube; Son: Farai",
+      "interests": [
+        "glazing",
+        "grain_jars",
+        "kiln_control"
+      ],
+      "economic_status": "Modest Artisan",
+      "knowledge": [
+        "storage_pottery",
+        "kiln_fuel_prices"
+      ],
+      "goals": [
+        "Test river-clay slip mixed with basalt ash for moisture-proof jars."
+      ],
+      "dialogue_profile": {
+        "greeting": "Good jars save more lives than speeches when the dry season lingers.",
+        "tone": "grounded_welcoming",
+        "topics": [
+          "storage_pottery",
+          "kiln_fuel_prices"
+        ],
+        "attitude": 0,
+        "mystery_stance": [
+          "great_discontinuity"
+        ]
+      },
+      "current_activity": "Morning duties at South Kiln Shed"
+    },
+    {
+      "id": "npc_16",
+      "name": "Vikram Rao",
+      "occupation": "Lens & Glass Finisher",
+      "district_id": "artisan_quarter",
+      "territory_id": "terraced_kingdoms",
+      "cultural_origin": "Sacred Territories-Imperial trainee",
+      "architectural_affinity": "indian",
+      "home": "Courtyard Loft 9",
+      "workplace": "Optical Bench Shed",
+      "spawn_offset": {
+        "x": -6.4,
+        "z": -3.2
+      },
+      "schedule": [
+        {
+          "hour_start": 0,
+          "hour_end": 6,
+          "activity": "Rest at Courtyard Loft 9",
+          "location": "Courtyard Loft 9"
+        },
+        {
+          "hour_start": 6,
+          "hour_end": 12,
+          "activity": "Morning duties at Optical Bench Shed",
+          "location": "Optical Bench Shed"
+        },
+        {
+          "hour_start": 12,
+          "hour_end": 14,
+          "activity": "Midday meal & market conversation",
+          "location": "artisan_quarter_plaza"
+        },
+        {
+          "hour_start": 14,
+          "hour_end": 18,
+          "activity": "Afternoon craft/civic work at Optical Bench Shed",
+          "location": "Optical Bench Shed"
+        },
+        {
+          "hour_start": 18,
+          "hour_end": 22,
+          "activity": "Evening community gathering",
+          "location": "residential_district"
+        },
+        {
+          "hour_start": 22,
+          "hour_end": 24,
+          "activity": "Quiet return to Courtyard Loft 9",
+          "location": "Courtyard Loft 9"
+        }
+      ],
+      "relationships": [
+        {
+          "npc_id": "npc_14",
+          "relation": "colleague_or_neighbour",
+          "trust": 80
+        },
+        {
+          "npc_id": "npc_21",
+          "relation": "colleague_or_neighbour",
+          "trust": 81
+        }
+      ],
+      "family": "Sister: Ananya (cousin branch)",
+      "interests": [
+        "optics",
+        "quartz_sand",
+        "astronomy"
+      ],
+      "economic_status": "Modest Professional",
+      "knowledge": [
+        "glass_clarity",
+        "solar_transit_timing"
+      ],
+      "goals": [
+        "Polish a clearer eyepiece for the Astral Meridian Sanctuary."
+      ],
+      "dialogue_profile": {
+        "greeting": "Glass tells the truth even when scribes lose their nerve.",
+        "tone": "grounded_welcoming",
+        "topics": [
+          "glass_clarity",
+          "solar_transit_timing"
+        ],
+        "attitude": 0,
+        "mystery_stance": []
+      },
+      "current_activity": "Morning duties at Optical Bench Shed"
+    },
+    {
+      "id": "npc_17",
+      "name": "Dr. Zainab Haddad",
+      "occupation": "Chief Archivist",
+      "district_id": "knowledge_district",
+      "territory_id": "terraced_kingdoms",
+      "cultural_origin": "Great Exchange scholar",
+      "architectural_affinity": "persian",
+      "home": "North Cloister Room",
+      "workplace": "Great Archive Reading Hall",
+      "spawn_offset": {
+        "x": -3.2,
+        "z": -3.2
+      },
+      "schedule": [
+        {
+          "hour_start": 0,
+          "hour_end": 6,
+          "activity": "Rest at North Cloister Room",
+          "location": "North Cloister Room"
+        },
+        {
+          "hour_start": 6,
+          "hour_end": 12,
+          "activity": "Morning duties at Great Archive Reading Hall",
+          "location": "Great Archive Reading Hall"
+        },
+        {
+          "hour_start": 12,
+          "hour_end": 14,
+          "activity": "Midday meal & market conversation",
+          "location": "knowledge_district_plaza"
+        },
+        {
+          "hour_start": 14,
+          "hour_end": 18,
+          "activity": "Afternoon craft/civic work at Great Archive Reading Hall",
+          "location": "Great Archive Reading Hall"
+        },
+        {
+          "hour_start": 18,
+          "hour_end": 22,
+          "activity": "Evening community gathering",
+          "location": "residential_district"
+        },
+        {
+          "hour_start": 22,
+          "hour_end": 24,
+          "activity": "Quiet return to North Cloister Room",
+          "location": "North Cloister Room"
+        }
+      ],
+      "relationships": [
+        {
+          "npc_id": "npc_01",
+          "relation": "colleague_or_neighbour",
+          "trust": 81
+        },
+        {
+          "npc_id": "npc_11",
+          "relation": "colleague_or_neighbour",
+          "trust": 82
+        },
+        {
+          "npc_id": "npc_18",
+          "relation": "colleague_or_neighbour",
+          "trust": 83
+        },
+        {
+          "npc_id": "npc_19",
+          "relation": "colleague_or_neighbour",
+          "trust": 84
+        }
+      ],
+      "family": "No spouse; Mentors 6 archive clerks",
+      "interests": [
+        "historiography",
+        "conservation",
+        "languages"
+      ],
+      "economic_status": "Respected Scholar",
+      "knowledge": [
+        "redacted_folios",
+        "archive_cataloguing",
+        "sealed_territories"
+      ],
+      "goals": [
+        "Preserve fragile pre-Compact folios while preventing panic over gaps."
+      ],
+      "dialogue_profile": {
+        "greeting": "Absence is a record too. Decide carefully what you copy out of the reading room.",
+        "tone": "grounded_welcoming",
+        "topics": [
+          "redacted_folios",
+          "archive_cataloguing",
+          "sealed_territories"
+        ],
+        "attitude": 0,
+        "mystery_stance": [
+          "deliberate_erasure"
+        ],
+        "branches": [
+          {
+            "id": "branch_redacted_folios",
+            "label": "Ask why some folios are redacted",
+            "reply": "Some pages were scraped and rewritten, some were cut out, and a few were simply never copied. I catalogue each kind separately, because a gap made on purpose is not the same as a gap made by damp or fire.",
+            "relationship_delta": 2,
+            "followups": [
+              {
+                "id": "branch_redacted_folios_reading",
+                "label": "Ask whether a redaction can still be read",
+                "reply": "Sometimes the scraper left the old strokes faintly in the fibres, and raking light shows them. I record what I can see and mark the rest as unreadable, rather than guess.",
+                "relationship_delta": 2
+              },
+              {
+                "id": "branch_redacted_folios_sealed",
+                "label": "Ask what the archive knows of the sealed territories",
+                "reply": "Less than the catalogues imply. There are shelf marks for works that are not here, and supply lists that stop mid-season. I keep those entries labelled as incomplete.",
+                "relationship_delta": 1
+              }
+            ]
+          }
+        ]
+      },
+      "current_activity": "Morning duties at Great Archive Reading Hall"
+    },
+    {
+      "id": "npc_18",
+      "name": "Elias Petros",
+      "occupation": "Byzantine Mosaic Conservator",
+      "district_id": "knowledge_district",
+      "territory_id": "terraced_kingdoms",
+      "cultural_origin": "Imperial-Byzantine lineage",
+      "architectural_affinity": "byzantine",
+      "home": "Dome Annex 3",
+      "workplace": "Great Archive Reading Hall",
+      "spawn_offset": {
+        "x": 0.0,
+        "z": -3.2
+      },
+      "schedule": [
+        {
+          "hour_start": 0,
+          "hour_end": 6,
+          "activity": "Rest at Dome Annex 3",
+          "location": "Dome Annex 3"
+        },
+        {
+          "hour_start": 6,
+          "hour_end": 12,
+          "activity": "Morning duties at Great Archive Reading Hall",
+          "location": "Great Archive Reading Hall"
+        },
+        {
+          "hour_start": 12,
+          "hour_end": 14,
+          "activity": "Midday meal & market conversation",
+          "location": "knowledge_district_plaza"
+        },
+        {
+          "hour_start": 14,
+          "hour_end": 18,
+          "activity": "Afternoon craft/civic work at Great Archive Reading Hall",
+          "location": "Great Archive Reading Hall"
+        },
+        {
+          "hour_start": 18,
+          "hour_end": 22,
+          "activity": "Evening community gathering",
+          "location": "residential_district"
+        },
+        {
+          "hour_start": 22,
+          "hour_end": 24,
+          "activity": "Quiet return to Dome Annex 3",
+          "location": "Dome Annex 3"
+        }
+      ],
+      "relationships": [
+        {
+          "npc_id": "npc_02",
+          "relation": "colleague_or_neighbour",
+          "trust": 82
+        },
+        {
+          "npc_id": "npc_17",
+          "relation": "colleague_or_neighbour",
+          "trust": 83
+        }
+      ],
+      "family": "Daughter: Sophia Petros",
+      "interests": [
+        "tesserae",
+        "pigments",
+        "chronology"
+      ],
+      "economic_status": "Comfortable Scholar",
+      "knowledge": [
+        "overpainted_chronologies",
+        "tile_chemistry"
+      ],
+      "goals": [
+        "Match damaged tile inscriptions beneath the archive dome plaster."
+      ],
+      "dialogue_profile": {
+        "greeting": "Someone plastered neatly over three reigns — not vandalism, curation.",
+        "tone": "grounded_welcoming",
+        "topics": [
+          "overpainted_chronologies",
+          "tile_chemistry"
+        ],
+        "attitude": 0,
+        "mystery_stance": [
+          "deliberate_erasure"
+        ]
+      },
+      "current_activity": "Morning duties at Great Archive Reading Hall"
+    },
+    {
+      "id": "npc_19",
+      "name": "Farhad Karimi",
+      "occupation": "Astronomer-Mathematician",
+      "district_id": "knowledge_district",
+      "territory_id": "terraced_kingdoms",
+      "cultural_origin": "Great Exchange native",
+      "architectural_affinity": "persian",
+      "home": "Tile Court Study",
+      "workplace": "Great Archive Reading Hall",
+      "spawn_offset": {
+        "x": 3.2,
+        "z": -3.2
+      },
+      "schedule": [
+        {
+          "hour_start": 0,
+          "hour_end": 6,
+          "activity": "Rest at Tile Court Study",
+          "location": "Tile Court Study"
+        },
+        {
+          "hour_start": 6,
+          "hour_end": 12,
+          "activity": "Morning duties at Great Archive Reading Hall",
+          "location": "Great Archive Reading Hall"
+        },
+        {
+          "hour_start": 12,
+          "hour_end": 14,
+          "activity": "Midday meal & market conversation",
+          "location": "knowledge_district_plaza"
+        },
+        {
+          "hour_start": 14,
+          "hour_end": 18,
+          "activity": "Afternoon craft/civic work at Great Archive Reading Hall",
+          "location": "Great Archive Reading Hall"
+        },
+        {
+          "hour_start": 18,
+          "hour_end": 22,
+          "activity": "Evening community gathering",
+          "location": "residential_district"
+        },
+        {
+          "hour_start": 22,
+          "hour_end": 24,
+          "activity": "Quiet return to Tile Court Study",
+          "location": "Tile Court Study"
+        }
+      ],
+      "relationships": [
+        {
+          "npc_id": "npc_06",
+          "relation": "colleague_or_neighbour",
+          "trust": 83
+        },
+        {
+          "npc_id": "npc_17",
+          "relation": "colleague_or_neighbour",
+          "trust": 84
+        },
+        {
+          "npc_id": "npc_21",
+          "relation": "colleague_or_neighbour",
+          "trust": 85
+        }
+      ],
+      "family": "Wife: Shirin; Two sons in Khor",
+      "interests": [
+        "astrolabes",
+        "spherical_trig",
+        "comet_tables"
+      ],
+      "economic_status": "Comfortable Scholar",
+      "knowledge": [
+        "celestial_precession",
+        "three_city_tables"
+      ],
+      "goals": [
+        "Reconcile star-rise records from Khor, Vihara Kund, and First City."
+      ],
+      "dialogue_profile": {
+        "greeting": "Our sky tables disagree by two degrees. Either every scribe slept, or time moved differently.",
+        "tone": "grounded_welcoming",
+        "topics": [
+          "celestial_precession",
+          "three_city_tables"
+        ],
+        "attitude": 0,
+        "mystery_stance": [
+          "lost_continuum"
+        ]
+      },
+      "current_activity": "Morning duties at Great Archive Reading Hall"
+    },
+    {
+      "id": "npc_20",
+      "name": "Kofi Mensah",
+      "occupation": "Bookbinder & Paper Maker",
+      "district_id": "knowledge_district",
+      "territory_id": "terraced_kingdoms",
+      "cultural_origin": "West-to-highland scholar family",
+      "architectural_affinity": "african_monumental",
+      "home": "Paper Mill Corner",
+      "workplace": "Archive Bindery",
+      "spawn_offset": {
+        "x": 6.4,
+        "z": -3.2
+      },
+      "schedule": [
+        {
+          "hour_start": 0,
+          "hour_end": 6,
+          "activity": "Rest at Paper Mill Corner",
+          "location": "Paper Mill Corner"
+        },
+        {
+          "hour_start": 6,
+          "hour_end": 12,
+          "activity": "Morning duties at Archive Bindery",
+          "location": "Archive Bindery"
+        },
+        {
+          "hour_start": 12,
+          "hour_end": 14,
+          "activity": "Midday meal & market conversation",
+          "location": "knowledge_district_plaza"
+        },
+        {
+          "hour_start": 14,
+          "hour_end": 18,
+          "activity": "Afternoon craft/civic work at Archive Bindery",
+          "location": "Archive Bindery"
+        },
+        {
+          "hour_start": 18,
+          "hour_end": 22,
+          "activity": "Evening community gathering",
+          "location": "residential_district"
+        },
+        {
+          "hour_start": 22,
+          "hour_end": 24,
+          "activity": "Quiet return to Paper Mill Corner",
+          "location": "Paper Mill Corner"
+        }
+      ],
+      "relationships": [
+        {
+          "npc_id": "npc_17",
+          "relation": "colleague_or_neighbour",
+          "trust": 84
+        },
+        {
+          "npc_id": "npc_25",
+          "relation": "colleague_or_neighbour",
+          "trust": 85
+        }
+      ],
+      "family": "Wife: Abena; Son: Yaw",
+      "interests": [
+        "rag_paper",
+        "linen_binding",
+        "botany"
+      ],
+      "economic_status": "Modest Artisan",
+      "knowledge": [
+        "paper_watermarks",
+        "ink_aging"
+      ],
+      "goals": [
+        "Stock acid-free hemp sheets for the upcoming census."
+      ],
+      "dialogue_profile": {
+        "greeting": "Older paper stays bright without bleach; I cannot tell you which bark they used.",
+        "tone": "grounded_welcoming",
+        "topics": [
+          "paper_watermarks",
+          "ink_aging"
+        ],
+        "attitude": 0,
+        "mystery_stance": []
+      },
+      "current_activity": "Morning duties at Archive Bindery"
+    },
+    {
+      "id": "npc_21",
+      "name": "Citlali Herrera",
+      "occupation": "Meridian Keeper",
+      "district_id": "monumental_district",
+      "territory_id": "terraced_kingdoms",
+      "cultural_origin": "Ancestral Republics scholar",
+      "architectural_affinity": "mesoamerican",
+      "home": "East Platform Cell",
+      "workplace": "Astral Meridian Sanctuary",
+      "spawn_offset": {
+        "x": -6.4,
+        "z": 0.0
+      },
+      "schedule": [
+        {
+          "hour_start": 0,
+          "hour_end": 6,
+          "activity": "Rest at East Platform Cell",
+          "location": "East Platform Cell"
+        },
+        {
+          "hour_start": 6,
+          "hour_end": 12,
+          "activity": "Morning duties at Astral Meridian Sanctuary",
+          "location": "Astral Meridian Sanctuary"
+        },
+        {
+          "hour_start": 12,
+          "hour_end": 14,
+          "activity": "Midday meal & market conversation",
+          "location": "monumental_district_plaza"
+        },
+        {
+          "hour_start": 14,
+          "hour_end": 18,
+          "activity": "Afternoon craft/civic work at Astral Meridian Sanctuary",
+          "location": "Astral Meridian Sanctuary"
+        },
+        {
+          "hour_start": 18,
+          "hour_end": 22,
+          "activity": "Evening community gathering",
+          "location": "residential_district"
+        },
+        {
+          "hour_start": 22,
+          "hour_end": 24,
+          "activity": "Quiet return to East Platform Cell",
+          "location": "East Platform Cell"
+        }
+      ],
+      "relationships": [
+        {
+          "npc_id": "npc_04",
+          "relation": "colleague_or_neighbour",
+          "trust": 85
+        },
+        {
+          "npc_id": "npc_16",
+          "relation": "colleague_or_neighbour",
+          "trust": 86
+        },
+        {
+          "npc_id": "npc_19",
+          "relation": "colleague_or_neighbour",
+          "trust": 87
+        },
+        {
+          "npc_id": "npc_22",
+          "relation": "colleague_or_neighbour",
+          "trust": 88
+        }
+      ],
+      "family": "Father: Tecolotl in Tepalco Plaza",
+      "interests": [
+        "solar_alignments",
+        "stone_masonry",
+        "flute"
+      ],
+      "economic_status": "Respected Specialist",
+      "knowledge": [
+        "gnomon_shadow_shift",
+        "solstice_ceremony"
+      ],
+      "goals": [
+        "Calibrate the solstice gnomon before the equinox gathering."
+      ],
+      "dialogue_profile": {
+        "greeting": "Stand at the north lintel at noon; the shadow misses its carved groove by a palm.",
+        "tone": "grounded_welcoming",
+        "topics": [
+          "gnomon_shadow_shift",
+          "solstice_ceremony"
+        ],
+        "attitude": 0,
+        "mystery_stance": [
+          "lost_continuum",
+          "great_discontinuity"
+        ]
+      },
+      "current_activity": "Morning duties at Astral Meridian Sanctuary"
+    },
+    {
+      "id": "npc_22",
+      "name": "Izel Navarro",
+      "occupation": "Ceremonial Stone Steward",
+      "district_id": "monumental_district",
+      "territory_id": "terraced_kingdoms",
+      "cultural_origin": "Ancestral Republics heritage",
+      "architectural_affinity": "mesoamerican",
+      "home": "West Step Hut",
+      "workplace": "Stepped Plaza Terrace",
+      "spawn_offset": {
+        "x": -3.2,
+        "z": 0.0
+      },
+      "schedule": [
+        {
+          "hour_start": 0,
+          "hour_end": 6,
+          "activity": "Rest at West Step Hut",
+          "location": "West Step Hut"
+        },
+        {
+          "hour_start": 6,
+          "hour_end": 12,
+          "activity": "Morning duties at Stepped Plaza Terrace",
+          "location": "Stepped Plaza Terrace"
+        },
+        {
+          "hour_start": 12,
+          "hour_end": 14,
+          "activity": "Midday meal & market conversation",
+          "location": "monumental_district_plaza"
+        },
+        {
+          "hour_start": 14,
+          "hour_end": 18,
+          "activity": "Afternoon craft/civic work at Stepped Plaza Terrace",
+          "location": "Stepped Plaza Terrace"
+        },
+        {
+          "hour_start": 18,
+          "hour_end": 22,
+          "activity": "Evening community gathering",
+          "location": "residential_district"
+        },
+        {
+          "hour_start": 22,
+          "hour_end": 24,
+          "activity": "Quiet return to West Step Hut",
+          "location": "West Step Hut"
+        }
+      ],
+      "relationships": [
+        {
+          "npc_id": "npc_08",
+          "relation": "colleague_or_neighbour",
+          "trust": 86
+        },
+        {
+          "npc_id": "npc_21",
+          "relation": "colleague_or_neighbour",
+          "trust": 87
+        }
+      ],
+      "family": "Sister: Citlali's apprentice",
+      "interests": [
+        "drainage",
+        "feathered_banners",
+        "oral_chants"
+      ],
+      "economic_status": "Modest Civic",
+      "knowledge": [
+        "plaza_drainage",
+        "stepped_construction"
+      ],
+      "goals": [
+        "Clear lichen from the rainwater channels circling the sanctuary."
+      ],
+      "dialogue_profile": {
+        "greeting": "Every ceremonial stone doubles as a gutter when the thunder clouds climb.",
+        "tone": "grounded_welcoming",
+        "topics": [
+          "plaza_drainage",
+          "stepped_construction"
+        ],
+        "attitude": 0,
+        "mystery_stance": []
+      },
+      "current_activity": "Morning duties at Stepped Plaza Terrace"
+    },
+    {
+      "id": "npc_23",
+      "name": "Brother Anselm Doria",
+      "occupation": "Comparative Historian",
+      "district_id": "monumental_district",
+      "territory_id": "terraced_kingdoms",
+      "cultural_origin": "Imperial Cities observer",
+      "architectural_affinity": "byzantine",
+      "home": "Upper Porch Room",
+      "workplace": "Meridian Gallery",
+      "spawn_offset": {
+        "x": 0.0,
+        "z": 0.0
+      },
+      "schedule": [
+        {
+          "hour_start": 0,
+          "hour_end": 6,
+          "activity": "Rest at Upper Porch Room",
+          "location": "Upper Porch Room"
+        },
+        {
+          "hour_start": 6,
+          "hour_end": 12,
+          "activity": "Morning duties at Meridian Gallery",
+          "location": "Meridian Gallery"
+        },
+        {
+          "hour_start": 12,
+          "hour_end": 14,
+          "activity": "Midday meal & market conversation",
+          "location": "monumental_district_plaza"
+        },
+        {
+          "hour_start": 14,
+          "hour_end": 18,
+          "activity": "Afternoon craft/civic work at Meridian Gallery",
+          "location": "Meridian Gallery"
+        },
+        {
+          "hour_start": 18,
+          "hour_end": 22,
+          "activity": "Evening community gathering",
+          "location": "residential_district"
+        },
+        {
+          "hour_start": 22,
+          "hour_end": 24,
+          "activity": "Quiet return to Upper Porch Room",
+          "location": "Upper Porch Room"
+        }
+      ],
+      "relationships": [
+        {
+          "npc_id": "npc_18",
+          "relation": "colleague_or_neighbour",
+          "trust": 87
+        },
+        {
+          "npc_id": "npc_29",
+          "relation": "colleague_or_neighbour",
+          "trust": 88
+        }
+      ],
+      "family": "Celibate scholar; Corresponds with Aurelia Forum",
+      "interests": [
+        "monastic_chronicles",
+        "latin_like_script",
+        "walking"
+      ],
+      "economic_status": "Modest Scholar",
+      "knowledge": [
+        "station_seven_null",
+        "climate_diaries"
+      ],
+      "goals": [
+        "Catalogue every sealed threshold across the outer territories."
+      ],
+      "dialogue_profile": {
+        "greeting": "Frost diaries from four continents describe the same three dark summers.",
+        "tone": "grounded_welcoming",
+        "topics": [
+          "station_seven_null",
+          "climate_diaries"
+        ],
+        "attitude": 0,
+        "mystery_stance": [
+          "great_discontinuity"
+        ]
+      },
+      "current_activity": "Morning duties at Meridian Gallery"
+    },
+    {
+      "id": "npc_24",
+      "name": "Soraia Rostami",
+      "occupation": "Master Hydrologist",
+      "district_id": "gardens",
+      "territory_id": "terraced_kingdoms",
+      "cultural_origin": "Great Exchange hydraulic guild",
+      "architectural_affinity": "persian",
+      "home": "Channel Lodge 1",
+      "workplace": "Hydrological Pavilion",
+      "spawn_offset": {
+        "x": 3.2,
+        "z": 0.0
+      },
+      "schedule": [
+        {
+          "hour_start": 0,
+          "hour_end": 6,
+          "activity": "Rest at Channel Lodge 1",
+          "location": "Channel Lodge 1"
+        },
+        {
+          "hour_start": 6,
+          "hour_end": 12,
+          "activity": "Morning duties at Hydrological Pavilion",
+          "location": "Hydrological Pavilion"
+        },
+        {
+          "hour_start": 12,
+          "hour_end": 14,
+          "activity": "Midday meal & market conversation",
+          "location": "gardens_plaza"
+        },
+        {
+          "hour_start": 14,
+          "hour_end": 18,
+          "activity": "Afternoon craft/civic work at Hydrological Pavilion",
+          "location": "Hydrological Pavilion"
+        },
+        {
+          "hour_start": 18,
+          "hour_end": 22,
+          "activity": "Evening community gathering",
+          "location": "residential_district"
+        },
+        {
+          "hour_start": 22,
+          "hour_end": 24,
+          "activity": "Quiet return to Channel Lodge 1",
+          "location": "Channel Lodge 1"
+        }
+      ],
+      "relationships": [
+        {
+          "npc_id": "npc_10",
+          "relation": "colleague_or_neighbour",
+          "trust": 88
+        },
+        {
+          "npc_id": "npc_12",
+          "relation": "colleague_or_neighbour",
+          "trust": 89
+        },
+        {
+          "npc_id": "npc_25",
+          "relation": "colleague_or_neighbour",
+          "trust": 65
+        }
+      ],
+      "family": "Spouse: Darius; One daughter",
+      "interests": [
+        "qanat_channels",
+        "pressure_valves",
+        "botany"
+      ],
+      "economic_status": "Comfortable Specialist",
+      "knowledge": [
+        "aqueduct_pressure",
+        "dry_conduit_branch"
+      ],
+      "goals": [
+        "Balance dry-season flow between residential cisterns and herb beds."
+      ],
+      "dialogue_profile": {
+        "greeting": "Half our stone pipes run dry toward the north wall — built for a city twice this size.",
+        "tone": "grounded_welcoming",
+        "topics": [
+          "aqueduct_pressure",
+          "dry_conduit_branch"
+        ],
+        "attitude": 0,
+        "mystery_stance": [
+          "great_discontinuity",
+          "lost_continuum"
+        ]
+      },
+      "current_activity": "Morning duties at Hydrological Pavilion"
+    },
+    {
+      "id": "npc_25",
+      "name": "Kenji Sato",
+      "occupation": "Pavilion Botanist",
+      "district_id": "gardens",
+      "territory_id": "terraced_kingdoms",
+      "cultural_origin": "East Asian-inspired botanist",
+      "architectural_affinity": "east_asian",
+      "home": "Timber Court 2",
+      "workplace": "Hydrological Pavilion",
+      "spawn_offset": {
+        "x": 6.4,
+        "z": 0.0
+      },
+      "schedule": [
+        {
+          "hour_start": 0,
+          "hour_end": 6,
+          "activity": "Rest at Timber Court 2",
+          "location": "Timber Court 2"
+        },
+        {
+          "hour_start": 6,
+          "hour_end": 12,
+          "activity": "Morning duties at Hydrological Pavilion",
+          "location": "Hydrological Pavilion"
+        },
+        {
+          "hour_start": 12,
+          "hour_end": 14,
+          "activity": "Midday meal & market conversation",
+          "location": "gardens_plaza"
+        },
+        {
+          "hour_start": 14,
+          "hour_end": 18,
+          "activity": "Afternoon craft/civic work at Hydrological Pavilion",
+          "location": "Hydrological Pavilion"
+        },
+        {
+          "hour_start": 18,
+          "hour_end": 22,
+          "activity": "Evening community gathering",
+          "location": "residential_district"
+        },
+        {
+          "hour_start": 22,
+          "hour_end": 24,
+          "activity": "Quiet return to Timber Court 2",
+          "location": "Timber Court 2"
+        }
+      ],
+      "relationships": [
+        {
+          "npc_id": "npc_04",
+          "relation": "colleague_or_neighbour",
+          "trust": 89
+        },
+        {
+          "npc_id": "npc_08",
+          "relation": "colleague_or_neighbour",
+          "trust": 65
+        },
+        {
+          "npc_id": "npc_20",
+          "relation": "colleague_or_neighbour",
+          "trust": 66
+        },
+        {
+          "npc_id": "npc_24",
+          "relation": "colleague_or_neighbour",
+          "trust": 67
+        }
+      ],
+      "family": "Spouse: Hana Takahashi",
+      "interests": [
+        "tree_rings",
+        "medicinal_herbs",
+        "pruning"
+      ],
+      "economic_status": "Comfortable Scholar",
+      "knowledge": [
+        "cedar_ring_scars",
+        "seed_bank"
+      ],
+      "goals": [
+        "Match highland cedar ring scars with the recorded drought years."
+      ],
+      "dialogue_profile": {
+        "greeting": "Trees never redact a bad decade. Look at those narrow rings.",
+        "tone": "grounded_welcoming",
+        "topics": [
+          "cedar_ring_scars",
+          "seed_bank"
+        ],
+        "attitude": 0,
+        "mystery_stance": [
+          "great_discontinuity"
+        ]
+      },
+      "current_activity": "Morning duties at Hydrological Pavilion"
+    },
+    {
+      "id": "npc_26",
+      "name": "Priya Nair",
+      "occupation": "Perfume & Medicinal Distiller",
+      "district_id": "gardens",
+      "territory_id": "terraced_kingdoms",
+      "cultural_origin": "Sacred Territories native",
+      "architectural_affinity": "indian",
+      "home": "Herb Cloister 6",
+      "workplace": "South Garden Terrace",
+      "spawn_offset": {
+        "x": -6.4,
+        "z": 3.2
+      },
+      "schedule": [
+        {
+          "hour_start": 0,
+          "hour_end": 6,
+          "activity": "Rest at Herb Cloister 6",
+          "location": "Herb Cloister 6"
+        },
+        {
+          "hour_start": 6,
+          "hour_end": 12,
+          "activity": "Morning duties at South Garden Terrace",
+          "location": "South Garden Terrace"
+        },
+        {
+          "hour_start": 12,
+          "hour_end": 14,
+          "activity": "Midday meal & market conversation",
+          "location": "gardens_plaza"
+        },
+        {
+          "hour_start": 14,
+          "hour_end": 18,
+          "activity": "Afternoon craft/civic work at South Garden Terrace",
+          "location": "South Garden Terrace"
+        },
+        {
+          "hour_start": 18,
+          "hour_end": 22,
+          "activity": "Evening community gathering",
+          "location": "residential_district"
+        },
+        {
+          "hour_start": 22,
+          "hour_end": 24,
+          "activity": "Quiet return to Herb Cloister 6",
+          "location": "Herb Cloister 6"
+        }
+      ],
+      "relationships": [
+        {
+          "npc_id": "npc_06",
+          "relation": "colleague_or_neighbour",
+          "trust": 65
+        },
+        {
+          "npc_id": "npc_27",
+          "relation": "colleague_or_neighbour",
+          "trust": 66
+        }
+      ],
+      "family": "Parents in Vihara Kund",
+      "interests": [
+        "sandalwood",
+        "copper_stills",
+        "ayurvedic_notes"
+      ],
+      "economic_status": "Modest Artisan",
+      "knowledge": [
+        "tonic_trade",
+        "monsoon_blooms"
+      ],
+      "goals": [
+        "Test wild highland mint oil as a fever tonic for caravan hands."
+      ],
+      "dialogue_profile": {
+        "greeting": "A cool compress and honest rest cure more travellers than rare amber.",
+        "tone": "grounded_welcoming",
+        "topics": [
+          "tonic_trade",
+          "monsoon_blooms"
+        ],
+        "attitude": 0,
+        "mystery_stance": []
+      },
+      "current_activity": "Morning duties at South Garden Terrace"
+    },
+    {
+      "id": "npc_27",
+      "name": "Bongani Sithole",
+      "occupation": "Granary Quartermaster",
+      "district_id": "outer_settlement",
+      "territory_id": "terraced_kingdoms",
+      "cultural_origin": "Terraced Kingdoms native",
+      "architectural_affinity": "african_monumental",
+      "home": "Granary Loft A",
+      "workplace": "Terrace Granary & Wayfarer Inn",
+      "spawn_offset": {
+        "x": -3.2,
+        "z": 3.2
+      },
+      "schedule": [
+        {
+          "hour_start": 0,
+          "hour_end": 6,
+          "activity": "Rest at Granary Loft A",
+          "location": "Granary Loft A"
+        },
+        {
+          "hour_start": 6,
+          "hour_end": 12,
+          "activity": "Morning duties at Terrace Granary & Wayfarer Inn",
+          "location": "Terrace Granary & Wayfarer Inn"
+        },
+        {
+          "hour_start": 12,
+          "hour_end": 14,
+          "activity": "Midday meal & market conversation",
+          "location": "outer_settlement_plaza"
+        },
+        {
+          "hour_start": 14,
+          "hour_end": 18,
+          "activity": "Afternoon craft/civic work at Terrace Granary & Wayfarer Inn",
+          "location": "Terrace Granary & Wayfarer Inn"
+        },
+        {
+          "hour_start": 18,
+          "hour_end": 22,
+          "activity": "Evening community gathering",
+          "location": "Wayfarer Inn"
+        },
+        {
+          "hour_start": 22,
+          "hour_end": 24,
+          "activity": "Quiet return to Granary Loft A",
+          "location": "Granary Loft A"
+        }
+      ],
+      "relationships": [
+        {
+          "npc_id": "npc_03",
+          "relation": "colleague_or_neighbour",
+          "trust": 66
+        },
+        {
+          "npc_id": "npc_26",
+          "relation": "colleague_or_neighbour",
+          "trust": 67
+        },
+        {
+          "npc_id": "npc_28",
+          "relation": "colleague_or_neighbour",
+          "trust": 68
+        },
+        {
+          "npc_id": "npc_29",
+          "relation": "colleague_or_neighbour",
+          "trust": 69
+        }
+      ],
+      "family": "Wife: Zanele; Three children",
+      "interests": [
+        "grain_grading",
+        "pest_control",
+        "ledgers"
+      ],
+      "economic_status": "Modest Civic",
+      "knowledge": [
+        "harvest_shortfall",
+        "reserve_quotas"
+      ],
+      "goals": [
+        "Keep ninety days of reserve millet sealed despite rising caravan demand."
+      ],
+      "dialogue_profile": {
+        "greeting": "When merchants laugh about empty sacks, you are already a month behind the famine.",
+        "tone": "grounded_welcoming",
+        "topics": [
+          "harvest_shortfall",
+          "reserve_quotas"
+        ],
+        "attitude": 0,
+        "mystery_stance": [
+          "great_discontinuity"
+        ]
+      },
+      "current_activity": "Morning duties at Terrace Granary & Wayfarer Inn"
+    },
+    {
+      "id": "npc_28",
+      "name": "Zanele Sithole",
+      "occupation": "Wayfarer Innkeeper",
+      "district_id": "outer_settlement",
+      "territory_id": "terraced_kingdoms",
+      "cultural_origin": "Terraced Kingdoms native",
+      "architectural_affinity": "swahili_coastal",
+      "home": "Wayfarer Inn",
+      "workplace": "Terrace Granary & Wayfarer Inn",
+      "spawn_offset": {
+        "x": 0.0,
+        "z": 3.2
+      },
+      "schedule": [
+        {
+          "hour_start": 0,
+          "hour_end": 6,
+          "activity": "Rest at Wayfarer Inn",
+          "location": "Wayfarer Inn"
+        },
+        {
+          "hour_start": 6,
+          "hour_end": 12,
+          "activity": "Morning duties at Terrace Granary & Wayfarer Inn",
+          "location": "Terrace Granary & Wayfarer Inn"
+        },
+        {
+          "hour_start": 12,
+          "hour_end": 14,
+          "activity": "Midday meal & market conversation",
+          "location": "outer_settlement_plaza"
+        },
+        {
+          "hour_start": 14,
+          "hour_end": 18,
+          "activity": "Afternoon craft/civic work at Terrace Granary & Wayfarer Inn",
+          "location": "Terrace Granary & Wayfarer Inn"
+        },
+        {
+          "hour_start": 18,
+          "hour_end": 22,
+          "activity": "Evening community gathering",
+          "location": "Wayfarer Inn"
+        },
+        {
+          "hour_start": 22,
+          "hour_end": 24,
+          "activity": "Quiet return to Wayfarer Inn",
+          "location": "Wayfarer Inn"
+        }
+      ],
+      "relationships": [
+        {
+          "npc_id": "npc_15",
+          "relation": "colleague_or_neighbour",
+          "trust": 67
+        },
+        {
+          "npc_id": "npc_27",
+          "relation": "colleague_or_neighbour",
+          "trust": 68
+        },
+        {
+          "npc_id": "npc_30",
+          "relation": "colleague_or_neighbour",
+          "trust": 69
+        }
+      ],
+      "family": "Husband: Bongani Sithole; Three children",
+      "interests": [
+        "hospitality",
+        "stew_cooking",
+        "rumour_tracking"
+      ],
+      "economic_status": "Modest Host",
+      "knowledge": [
+        "caravan_rumours",
+        "road_conditions"
+      ],
+      "goals": [
+        "Feed incoming muleteers cleanly and keep disputes outside the courtyard."
+      ],
+      "dialogue_profile": {
+        "greeting": "Sit by the lamp. Strangers trade truer stories for hot broth than for silver.",
+        "tone": "grounded_welcoming",
+        "topics": [
+          "caravan_rumours",
+          "road_conditions"
+        ],
+        "attitude": 0,
+        "mystery_stance": []
+      },
+      "current_activity": "Morning duties at Terrace Granary & Wayfarer Inn"
+    },
+    {
+      "id": "npc_29",
+      "name": "Omar Al-Mansoor",
+      "occupation": "Retired Caravan Guide",
+      "district_id": "outer_settlement",
+      "territory_id": "terraced_kingdoms",
+      "cultural_origin": "Great Exchange veteran",
+      "architectural_affinity": "persian",
+      "home": "Inn Alcove 3",
+      "workplace": "Outer Gate Post",
+      "spawn_offset": {
+        "x": 3.2,
+        "z": 3.2
+      },
+      "schedule": [
+        {
+          "hour_start": 0,
+          "hour_end": 6,
+          "activity": "Rest at Inn Alcove 3",
+          "location": "Inn Alcove 3"
+        },
+        {
+          "hour_start": 6,
+          "hour_end": 12,
+          "activity": "Morning duties at Outer Gate Post",
+          "location": "Outer Gate Post"
+        },
+        {
+          "hour_start": 12,
+          "hour_end": 14,
+          "activity": "Midday meal & market conversation",
+          "location": "outer_settlement_plaza"
+        },
+        {
+          "hour_start": 14,
+          "hour_end": 18,
+          "activity": "Afternoon craft/civic work at Outer Gate Post",
+          "location": "Outer Gate Post"
+        },
+        {
+          "hour_start": 18,
+          "hour_end": 22,
+          "activity": "Evening community gathering",
+          "location": "Wayfarer Inn"
+        },
+        {
+          "hour_start": 22,
+          "hour_end": 24,
+          "activity": "Quiet return to Inn Alcove 3",
+          "location": "Inn Alcove 3"
+        }
+      ],
+      "relationships": [
+        {
+          "npc_id": "npc_23",
+          "relation": "colleague_or_neighbour",
+          "trust": 68
+        },
+        {
+          "npc_id": "npc_27",
+          "relation": "colleague_or_neighbour",
+          "trust": 69
+        },
+        {
+          "npc_id": "npc_30",
+          "relation": "colleague_or_neighbour",
+          "trust": 70
+        }
+      ],
+      "family": "Widower; Nephew guides out of Khor",
+      "interests": [
+        "desert_navigation",
+        "sealed_roads",
+        "storytelling"
+      ],
+      "economic_status": "Modest Traveller",
+      "knowledge": [
+        "station_seven_null_route",
+        "dust_storms"
+      ],
+      "goals": [
+        "Find one careful traveller willing to verify the marker at Station Seven-Null."
+      ],
+      "dialogue_profile": {
+        "greeting": "The road north is not guarded by soldiers — only by silence and forgotten signs.",
+        "tone": "grounded_welcoming",
+        "topics": [
+          "station_seven_null_route",
+          "dust_storms"
+        ],
+        "attitude": 0,
+        "mystery_stance": [
+          "deliberate_erasure",
+          "great_discontinuity"
+        ]
+      },
+      "current_activity": "Morning duties at Outer Gate Post"
+    },
+    {
+      "id": "npc_30",
+      "name": "Tala Morales",
+      "occupation": "Muleteer & Field Mechanic",
+      "district_id": "outer_settlement",
+      "territory_id": "terraced_kingdoms",
+      "cultural_origin": "Ancestral-Maritime mixed crew",
+      "architectural_affinity": "swahili_coastal",
+      "home": "Stable Yard 4",
+      "workplace": "Outer Caravan Yard",
+      "spawn_offset": {
+        "x": 6.4,
+        "z": 3.2
+      },
+      "schedule": [
+        {
+          "hour_start": 0,
+          "hour_end": 6,
+          "activity": "Rest at Stable Yard 4",
+          "location": "Stable Yard 4"
+        },
+        {
+          "hour_start": 6,
+          "hour_end": 12,
+          "activity": "Morning duties at Outer Caravan Yard",
+          "location": "Outer Caravan Yard"
+        },
+        {
+          "hour_start": 12,
+          "hour_end": 14,
+          "activity": "Midday meal & market conversation",
+          "location": "outer_settlement_plaza"
+        },
+        {
+          "hour_start": 14,
+          "hour_end": 18,
+          "activity": "Afternoon craft/civic work at Outer Caravan Yard",
+          "location": "Outer Caravan Yard"
+        },
+        {
+          "hour_start": 18,
+          "hour_end": 22,
+          "activity": "Evening community gathering",
+          "location": "Wayfarer Inn"
+        },
+        {
+          "hour_start": 22,
+          "hour_end": 24,
+          "activity": "Quiet return to Stable Yard 4",
+          "location": "Stable Yard 4"
+        }
+      ],
+      "relationships": [
+        {
+          "npc_id": "npc_28",
+          "relation": "colleague_or_neighbour",
+          "trust": 69
+        },
+        {
+          "npc_id": "npc_29",
+          "relation": "colleague_or_neighbour",
+          "trust": 70
+        }
+      ],
+      "family": "Sister works aboard a Mina Al-Bahar dhow",
+      "interests": [
+        "wheelwright",
+        "harness_craft",
+        "weather_clouds"
+      ],
+      "economic_status": "Working Artisan",
+      "knowledge": [
+        "wagon_axles",
+        "route_travel_times"
+      ],
+      "goals": [
+        "Re-tire the highland supply wagon before the wet week begins."
+      ],
+      "dialogue_profile": {
+        "greeting": "No archive outruns a loose axle on a steep terrace switchback.",
+        "tone": "grounded_welcoming",
+        "topics": [
+          "wagon_axles",
+          "route_travel_times"
+        ],
+        "attitude": 0,
+        "mystery_stance": []
+      },
+      "current_activity": "Morning duties at Outer Caravan Yard"
+    }
+  ]
+}

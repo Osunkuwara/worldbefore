@@ -1,0 +1,22 @@
+# ACCEPTANCE TESTS — THE WORLD BEFORE (Milestones 1–3)
+Every test maps to automated checks in `tests/run_qa_audit.py` (`QA-01..26`), `tests/godot_headless_verify.gd` (25 checks), or pending hardware/visual playtesting.
+
+| ID | Category | Criterion | Verification Method | State (M3) |
+|---|---|---|---|---|
+| AT-01 | Docs | All 15 canonical & governance docs exist and are substantive | `QA-01` | Pass |
+| AT-02 | Data | All 8 JSON registries parse cleanly with valid cross-references | `QA-02`, `QA-14`, `QA-21`, `QA-24` | Pass |
+| AT-03 | World | Exact 7 territories reachable; First City `authored_full_m1`, outer 6 `settlement_m3` | `QA-03`, `QA-20`, Headless | Pass |
+| AT-04 | First City | 8 districts with unique coords, 8 authored interiors, warm lights & portals | `QA-04`, `QA-15`, Headless | Pass |
+| AT-05 | Architecture | AGE supports all 8 families, 18 PBR textures, triplanar UV, LOD & tri/dc budgets | `QA-05`, `QA-23`, `QA-25`, Headless | Pass (60 structs, 8,792 tris, 549 dc) |
+| AT-06 | NPCs | 30 First City named + 12 regional named (2/outer territory) + 16 routine + 24 crowd | `QA-06`, `QA-21`, Headless | Pass (82 total NPCs) |
+| AT-07 | Mystery | Optional Reset mystery: 4 stages, 12 balanced clues, 3 interpretations, no forced ending | `QA-07`, `QA-19`, Headless | Pass |
+| AT-08 | Offline | Zero network/telemetry calls; `permissions/internet=false` | `QA-08`, `QA-09` | Pass |
+| AT-09 | Mobile | Landscape locked (`orientation=4`), Mobile renderer, repositionable HUD, 5 UI panels | `QA-13`, `QA-16`, Headless | Pass |
+| AT-10 | Economy | 6-system sim cascade, trade-route ripple & cross-territory arbitrage | Headless | Pass (`arb=+10 CM`) |
+| AT-11 | Activities | 5 non-combat professions, 18 civic contracts (6 new M3 outer contracts), zero combat XP | `QA-14`, `QA-17`, Headless | Pass |
+| AT-12 | Audio | 7 offline regional `.ogg` loops + 3 `.wav` SFX cues, crossfade & dummy-driver safe | `QA-22`, `QA-25`, Headless | Pass (193.0 KB) |
+| AT-13 | Save | Schema `v3` offline JSON round-trip + `v2->v3` & `v0->v3` migration | `QA-12`, `QA-18`, Headless | Pass |
+| AT-14 | Disk Budget | Total M3 new binary assets under 5 MB | `QA-26` | Pass (502.5 KB / 0.49 MB) |
+| AT-15 | Android APK | Build signed/debug APK using Godot export templates & Android SDK | Manual / Device | Pending (SDK not installed) |
+| AT-16 | Hardware | Playtest on low-end & mid-range Android devices (30/60 FPS, audio, touch) | Physical Device | Pending |
+| AT-17 | Visual QA | Interactive GPU visual/aural inspection of PBR textures, lighting & soundscapes | GPU Playtest | Pending |

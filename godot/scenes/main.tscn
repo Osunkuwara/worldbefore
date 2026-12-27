@@ -1,0 +1,47 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/world_manager.gd" id="1_world"]
+[ext_resource type="Script" path="res://scripts/world/first_city_builder.gd" id="2_builder"]
+[ext_resource type="Script" path="res://scripts/world/day_night_weather.gd" id="3_daynight"]
+[ext_resource type="Script" path="res://scripts/npc/npc_manager.gd" id="4_npcmgr"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="5_player"]
+[ext_resource type="Script" path="res://scripts/interface/mobile_touch_hud.gd" id="6_hud"]
+
+[sub_resource type="Environment" id="Environment_main"]
+background_mode = 1
+background_color = Color(0.56, 0.74, 0.9, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.75, 0.8, 0.85, 1)
+ambient_light_energy = 0.55
+fog_enabled = true
+fog_light_color = Color(0.74, 0.82, 0.9, 1)
+fog_density = 0.0018
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_world")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_main")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.819152, -0.32899, 0.469846, 0, 0.819152, 0.573576, -0.573576, -0.469846, 0.67101, 0, 40, 0)
+light_color = Color(1, 0.95, 0.86, 1)
+light_energy = 1.2
+shadow_enabled = true
+
+[node name="FirstCityBuilder" type="Node3D" parent="."]
+script = ExtResource("2_builder")
+
+[node name="DayNightWeather" type="Node" parent="." node_paths=PackedStringArray("sun_light", "world_env")]
+script = ExtResource("3_daynight")
+sun_light = NodePath("../SunLight")
+world_env = NodePath("../WorldEnvironment")
+
+[node name="NPCManager" type="Node3D" parent="."]
+script = ExtResource("4_npcmgr")
+
+[node name="Player" parent="." instance=ExtResource("5_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 12)
+
+[node name="MobileTouchHUD" type="CanvasLayer" parent="."]
+script = ExtResource("6_hud")

@@ -1,0 +1,1134 @@
+{
+  "schema_version": 2,
+  "era": "golden_continuum",
+  "territories": [
+    {
+      "id": "terraced_kingdoms",
+      "name": "Terraced Kingdoms",
+      "inspiration_family": "Southern and eastern African-inspired highland stone settlements",
+      "primary_hub_name": "First City (Convergence Metropolis)",
+      "biome": "highland_plateau",
+      "climate": "temperate_highland_monsoon",
+      "architectural_families": [
+        "african_monumental",
+        "swahili_coastal",
+        "classical",
+        "byzantine",
+        "persian",
+        "indian",
+        "east_asian",
+        "mesoamerican"
+      ],
+      "density_status": "authored_full_m1",
+      "density_label": "First City: full 8-district vertical slice with 8 landmark interiors & 30 named NPCs (deepest hub)",
+      "hub_position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "travel_days_from_origin": 0,
+      "connected_to": [
+        "maritime_republics",
+        "great_exchange"
+      ],
+      "trade_specialties": [
+        "iron_tools",
+        "millet_grain",
+        "terrace_tea",
+        "carved_stoneware"
+      ],
+      "price_modifier": 1.0,
+      "default_weather": "clear",
+      "evidence_label": "fictional_synthesis",
+      "initial_sim": {
+        "population": {
+          "count": 48000,
+          "growth_rate": 0.8,
+          "wellbeing": 78.0
+        },
+        "economy": {
+          "liquidity": 76.0,
+          "food_supply": 80.0,
+          "artisan_output": 82.0,
+          "price_index": 1.0
+        },
+        "environment": {
+          "harvest_yield": 79.0,
+          "moisture": 68.0,
+          "soil_health": 81.0
+        },
+        "culture": {
+          "festival_vitality": 74.0,
+          "scholarship": 84.0,
+          "harmony": 77.0,
+          "archival_integrity": 72.0
+        },
+        "infrastructure": {
+          "water_conduits": 82.0,
+          "roads": 80.0,
+          "granary_reserves": 75.0,
+          "upkeep": 78.0
+        },
+        "social_political": {
+          "civic_trust": 74.0,
+          "guild_balance": 71.0,
+          "unrest": 14.0,
+          "council_stability": 79.0
+        }
+      },
+      "regional_demand": [
+        "cardamom_spices",
+        "silk_bolts",
+        "obsidian_chisels",
+        "vellum_folios"
+      ],
+      "specialty_discount": 0.8,
+      "demand_bonus": 1.26
+    },
+    {
+      "id": "maritime_republics",
+      "name": "Maritime Republics",
+      "inspiration_family": "East African, Arabian, and Indian Ocean-inspired coral-stone ports",
+      "primary_hub_name": "Mina Al-Bahar",
+      "biome": "monsoon_coast",
+      "climate": "tropical_maritime",
+      "architectural_families": [
+        "swahili_coastal",
+        "persian"
+      ],
+      "density_status": "settlement_m3",
+      "density_label": "M3 substantial regional settlement: 6 multi-family buildings, explorable landmark interior, 2 local named NPCs & cross-territory trade loop (lower density than First City)",
+      "hub_position": {
+        "x": 220.0,
+        "y": 0.0,
+        "z": 60.0
+      },
+      "travel_days_from_origin": 4,
+      "connected_to": [
+        "terraced_kingdoms",
+        "sacred_territories",
+        "imperial_cities",
+        "ancestral_republics"
+      ],
+      "trade_specialties": [
+        "sea_salt",
+        "cardamom_spices",
+        "glass_beads",
+        "dried_fish"
+      ],
+      "price_modifier": 0.94,
+      "default_weather": "breeze",
+      "evidence_label": "historically_inspired",
+      "initial_sim": {
+        "population": {
+          "count": 32500,
+          "growth_rate": 1.1,
+          "wellbeing": 75.0
+        },
+        "economy": {
+          "liquidity": 88.0,
+          "food_supply": 72.0,
+          "artisan_output": 70.0,
+          "price_index": 0.94
+        },
+        "environment": {
+          "harvest_yield": 66.0,
+          "moisture": 84.0,
+          "soil_health": 69.0
+        },
+        "culture": {
+          "festival_vitality": 82.0,
+          "scholarship": 68.0,
+          "harmony": 80.0,
+          "archival_integrity": 65.0
+        },
+        "infrastructure": {
+          "water_conduits": 70.0,
+          "roads": 74.0,
+          "granary_reserves": 62.0,
+          "upkeep": 76.0
+        },
+        "social_political": {
+          "civic_trust": 70.0,
+          "guild_balance": 75.0,
+          "unrest": 18.0,
+          "council_stability": 73.0
+        }
+      },
+      "settlement_spec": {
+        "settlement_name": "Mina Al-Bahar Harbour Quarter",
+        "interior_id": "int_outer_maritime_republics",
+        "interior_name": "Coral Customs & Sounding House",
+        "interior_purpose": "Monsoon harbour ledger desk, reef sounding charts, and salt-weighing veranda.",
+        "building_count": 6,
+        "ambient_track": "ambient_maritime_republics.ogg",
+        "clue_id": "clue_bahar_soundings",
+        "plaza_desc": "Sun-washed coral-stone harbour plaza framed by carved timber doors and spice warehouses.",
+        "regional_demand": [
+          "millet_grain",
+          "iron_tools",
+          "silk_bolts",
+          "olive_oil",
+          "cacao_beans"
+        ],
+        "specialty_discount": 0.78,
+        "demand_bonus": 1.28,
+        "buildings": [
+          {
+            "name": "CustomsHouse",
+            "role": "landmark_interior",
+            "family": "swahili_coastal",
+            "offset": [
+              0,
+              -10
+            ],
+            "size": [
+              12,
+              6.4,
+              10
+            ]
+          },
+          {
+            "name": "SaltWarehouse",
+            "role": "warehouse",
+            "family": "swahili_coastal",
+            "offset": [
+              -18,
+              -6
+            ],
+            "size": [
+              8,
+              5.0,
+              7
+            ]
+          },
+          {
+            "name": "SpiceArcade",
+            "role": "market_stall",
+            "family": "persian",
+            "offset": [
+              18,
+              -6
+            ],
+            "size": [
+              8.5,
+              4.8,
+              6.5
+            ]
+          },
+          {
+            "name": "PilotResidence",
+            "role": "residence",
+            "family": "swahili_coastal",
+            "offset": [
+              -16,
+              12
+            ],
+            "size": [
+              7.5,
+              5.2,
+              7
+            ]
+          },
+          {
+            "name": "NavigatorsCourtyard",
+            "role": "gathering_hall",
+            "family": "persian",
+            "offset": [
+              16,
+              12
+            ],
+            "size": [
+              8,
+              5.4,
+              7
+            ]
+          },
+          {
+            "name": "BeaconWatch",
+            "role": "watch_tower",
+            "family": "swahili_coastal",
+            "offset": [
+              -2,
+              -26
+            ],
+            "size": [
+              5.5,
+              8.2,
+              5.5
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "imperial_cities",
+      "name": "Imperial Cities",
+      "inspiration_family": "European and Mediterranean-inspired civic plazas, academies, and palaces",
+      "primary_hub_name": "Aurelia Forum",
+      "biome": "mediterranean_hills",
+      "climate": "warm_temperate",
+      "architectural_families": [
+        "classical",
+        "byzantine"
+      ],
+      "density_status": "settlement_m3",
+      "density_label": "M3 substantial regional settlement: 6 multi-family buildings, explorable landmark interior, 2 local named NPCs & cross-territory trade loop (lower density than First City)",
+      "hub_position": {
+        "x": 140.0,
+        "y": 0.0,
+        "z": -210.0
+      },
+      "travel_days_from_origin": 6,
+      "connected_to": [
+        "maritime_republics",
+        "great_exchange"
+      ],
+      "trade_specialties": [
+        "olive_oil",
+        "vellum_folios",
+        "brass_scales",
+        "glass_lenses"
+      ],
+      "price_modifier": 1.08,
+      "default_weather": "clear",
+      "evidence_label": "historically_inspired",
+      "initial_sim": {
+        "population": {
+          "count": 41000,
+          "growth_rate": 0.5,
+          "wellbeing": 74.0
+        },
+        "economy": {
+          "liquidity": 82.0,
+          "food_supply": 76.0,
+          "artisan_output": 78.0,
+          "price_index": 1.08
+        },
+        "environment": {
+          "harvest_yield": 74.0,
+          "moisture": 58.0,
+          "soil_health": 72.0
+        },
+        "culture": {
+          "festival_vitality": 76.0,
+          "scholarship": 86.0,
+          "harmony": 68.0,
+          "archival_integrity": 61.0
+        },
+        "infrastructure": {
+          "water_conduits": 85.0,
+          "roads": 84.0,
+          "granary_reserves": 72.0,
+          "upkeep": 80.0
+        },
+        "social_political": {
+          "civic_trust": 66.0,
+          "guild_balance": 64.0,
+          "unrest": 24.0,
+          "council_stability": 70.0
+        }
+      },
+      "settlement_spec": {
+        "settlement_name": "Aurelia Forum Civic Precinct",
+        "interior_id": "int_outer_imperial_cities",
+        "interior_name": "Basilica of Weights & Charters",
+        "interior_purpose": "Marble civic registry, bronze standard-scale table, and Mediterranean archive alcove.",
+        "building_count": 6,
+        "ambient_track": "ambient_imperial_cities.ogg",
+        "clue_id": "clue_charter_gap",
+        "plaza_desc": "Symmetrical travertine forum ringed by colonnades, mosaic vaults, and olive-oil factors.",
+        "regional_demand": [
+          "cardamom_spices",
+          "silk_bolts",
+          "indigo_dye",
+          "cacao_beans",
+          "terrace_tea"
+        ],
+        "specialty_discount": 0.78,
+        "demand_bonus": 1.3,
+        "buildings": [
+          {
+            "name": "CharterBasilica",
+            "role": "landmark_interior",
+            "family": "classical",
+            "offset": [
+              0,
+              -10
+            ],
+            "size": [
+              12.5,
+              6.6,
+              10
+            ]
+          },
+          {
+            "name": "MosaicTreasury",
+            "role": "granary",
+            "family": "byzantine",
+            "offset": [
+              -18,
+              -6
+            ],
+            "size": [
+              8,
+              5.6,
+              7.5
+            ]
+          },
+          {
+            "name": "LensWorkshop",
+            "role": "artisan",
+            "family": "classical",
+            "offset": [
+              18,
+              -6
+            ],
+            "size": [
+              8,
+              5.0,
+              6.5
+            ]
+          },
+          {
+            "name": "SenatorsHouse",
+            "role": "residence",
+            "family": "byzantine",
+            "offset": [
+              -16,
+              12
+            ],
+            "size": [
+              7.5,
+              5.2,
+              7
+            ]
+          },
+          {
+            "name": "OilExchange",
+            "role": "warehouse",
+            "family": "classical",
+            "offset": [
+              16,
+              12
+            ],
+            "size": [
+              8,
+              4.8,
+              7
+            ]
+          },
+          {
+            "name": "CivicObeliskHall",
+            "role": "archive",
+            "family": "byzantine",
+            "offset": [
+              0,
+              -26
+            ],
+            "size": [
+              6.5,
+              7.0,
+              6.5
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "great_exchange",
+      "name": "Great Exchange",
+      "inspiration_family": "Central Asian, Persian, and Silk Road-inspired caravan cities and observatories",
+      "primary_hub_name": "Caravanserai Khor",
+      "biome": "high_oasis_steppe",
+      "climate": "arid_continental",
+      "architectural_families": [
+        "persian",
+        "byzantine"
+      ],
+      "density_status": "settlement_m3",
+      "density_label": "M3 substantial regional settlement: 6 multi-family buildings, explorable landmark interior, 2 local named NPCs & cross-territory trade loop (lower density than First City)",
+      "hub_position": {
+        "x": -210.0,
+        "y": 0.0,
+        "z": -160.0
+      },
+      "travel_days_from_origin": 5,
+      "connected_to": [
+        "terraced_kingdoms",
+        "imperial_cities",
+        "sacred_territories",
+        "sealed_territories"
+      ],
+      "trade_specialties": [
+        "silk_bolts",
+        "lapis_pigment",
+        "brass_astrolabes",
+        "rag_paper"
+      ],
+      "price_modifier": 1.03,
+      "default_weather": "dust_haze",
+      "evidence_label": "historically_inspired",
+      "initial_sim": {
+        "population": {
+          "count": 29400,
+          "growth_rate": 0.7,
+          "wellbeing": 73.0
+        },
+        "economy": {
+          "liquidity": 85.0,
+          "food_supply": 66.0,
+          "artisan_output": 80.0,
+          "price_index": 1.03
+        },
+        "environment": {
+          "harvest_yield": 60.0,
+          "moisture": 34.0,
+          "soil_health": 64.0
+        },
+        "culture": {
+          "festival_vitality": 72.0,
+          "scholarship": 90.0,
+          "harmony": 75.0,
+          "archival_integrity": 69.0
+        },
+        "infrastructure": {
+          "water_conduits": 78.0,
+          "roads": 79.0,
+          "granary_reserves": 64.0,
+          "upkeep": 73.0
+        },
+        "social_political": {
+          "civic_trust": 72.0,
+          "guild_balance": 78.0,
+          "unrest": 16.0,
+          "council_stability": 77.0
+        }
+      },
+      "settlement_spec": {
+        "settlement_name": "Caravanserai Khor Oasis Quarter",
+        "interior_id": "int_outer_great_exchange",
+        "interior_name": "Domed Observatory & Caravan Ledger",
+        "interior_purpose": "Star-table chamber, silk-route distance ledger, and glazed water-channel alcove.",
+        "building_count": 6,
+        "ambient_track": "ambient_great_exchange.ogg",
+        "clue_id": "clue_khor_table",
+        "plaza_desc": "Geometric turquoise-tiled oasis court linking overland caravans, astrolabe makers, and rag-paper scribes.",
+        "regional_demand": [
+          "sea_salt",
+          "olive_oil",
+          "cotton_cloth",
+          "cochineal_dye",
+          "iron_tools"
+        ],
+        "specialty_discount": 0.78,
+        "demand_bonus": 1.29,
+        "buildings": [
+          {
+            "name": "ObservatoryDome",
+            "role": "landmark_interior",
+            "family": "persian",
+            "offset": [
+              0,
+              -10
+            ],
+            "size": [
+              12,
+              6.5,
+              10
+            ]
+          },
+          {
+            "name": "SilkVault",
+            "role": "warehouse",
+            "family": "byzantine",
+            "offset": [
+              -18,
+              -6
+            ],
+            "size": [
+              8.5,
+              5.2,
+              7
+            ]
+          },
+          {
+            "name": "PaperMillCourt",
+            "role": "artisan",
+            "family": "persian",
+            "offset": [
+              18,
+              -6
+            ],
+            "size": [
+              8,
+              4.8,
+              6.5
+            ]
+          },
+          {
+            "name": "DroverLodge",
+            "role": "residence",
+            "family": "persian",
+            "offset": [
+              -16,
+              12
+            ],
+            "size": [
+              7.5,
+              4.8,
+              7
+            ]
+          },
+          {
+            "name": "AstrolabeGallery",
+            "role": "archive",
+            "family": "byzantine",
+            "offset": [
+              16,
+              12
+            ],
+            "size": [
+              7.5,
+              5.4,
+              7
+            ]
+          },
+          {
+            "name": "CaravanCistern",
+            "role": "pavilion",
+            "family": "persian",
+            "offset": [
+              0,
+              -26
+            ],
+            "size": [
+              7,
+              5.6,
+              7
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sacred_territories",
+      "name": "Sacred Territories",
+      "inspiration_family": "South Asian and wider Asian-inspired temple cities, monasteries, and stepwells",
+      "primary_hub_name": "Vihara Kund",
+      "biome": "riverine_foothills",
+      "climate": "monsoon_subtropical",
+      "architectural_families": [
+        "indian",
+        "east_asian"
+      ],
+      "density_status": "settlement_m3",
+      "density_label": "M3 substantial regional settlement: 6 multi-family buildings, explorable landmark interior, 2 local named NPCs & cross-territory trade loop (lower density than First City)",
+      "hub_position": {
+        "x": 240.0,
+        "y": 0.0,
+        "z": -120.0
+      },
+      "travel_days_from_origin": 7,
+      "connected_to": [
+        "maritime_republics",
+        "great_exchange"
+      ],
+      "trade_specialties": [
+        "indigo_dye",
+        "cotton_cloth",
+        "herbal_tonics",
+        "sandalwood_incense"
+      ],
+      "price_modifier": 0.96,
+      "default_weather": "highland_rain",
+      "evidence_label": "historically_inspired",
+      "initial_sim": {
+        "population": {
+          "count": 52000,
+          "growth_rate": 0.9,
+          "wellbeing": 80.0
+        },
+        "economy": {
+          "liquidity": 74.0,
+          "food_supply": 84.0,
+          "artisan_output": 85.0,
+          "price_index": 0.96
+        },
+        "environment": {
+          "harvest_yield": 86.0,
+          "moisture": 88.0,
+          "soil_health": 83.0
+        },
+        "culture": {
+          "festival_vitality": 90.0,
+          "scholarship": 88.0,
+          "harmony": 84.0,
+          "archival_integrity": 74.0
+        },
+        "infrastructure": {
+          "water_conduits": 88.0,
+          "roads": 75.0,
+          "granary_reserves": 82.0,
+          "upkeep": 77.0
+        },
+        "social_political": {
+          "civic_trust": 81.0,
+          "guild_balance": 79.0,
+          "unrest": 10.0,
+          "council_stability": 84.0
+        }
+      },
+      "settlement_spec": {
+        "settlement_name": "Vihara Kund Stepwell Precinct",
+        "interior_id": "int_outer_sacred_territories",
+        "interior_name": "Monastic Herbarium & Reading Hall",
+        "interior_purpose": "Carved sandstone study hall storing botanical pressings, dye vats, and philosophical folios.",
+        "building_count": 6,
+        "ambient_track": "ambient_sacred_territories.ogg",
+        "clue_id": "clue_redacted_folio",
+        "plaza_desc": "Calm stepped water-tank sanctuary flanked by carved sandstone shrines and timber-roofed cloisters.",
+        "regional_demand": [
+          "lapis_pigment",
+          "brass_scales",
+          "vellum_folios",
+          "sea_salt",
+          "maize_flour"
+        ],
+        "specialty_discount": 0.78,
+        "demand_bonus": 1.27,
+        "buildings": [
+          {
+            "name": "HerbariumSanctuary",
+            "role": "landmark_interior",
+            "family": "indian",
+            "offset": [
+              0,
+              -10
+            ],
+            "size": [
+              12,
+              6.6,
+              10
+            ]
+          },
+          {
+            "name": "IndigoDyeHouse",
+            "role": "artisan",
+            "family": "indian",
+            "offset": [
+              -18,
+              -6
+            ],
+            "size": [
+              8,
+              5.0,
+              6.5
+            ]
+          },
+          {
+            "name": "TimberCloister",
+            "role": "archive",
+            "family": "east_asian",
+            "offset": [
+              18,
+              -6
+            ],
+            "size": [
+              8.5,
+              5.0,
+              7
+            ]
+          },
+          {
+            "name": "WeaversHall",
+            "role": "warehouse",
+            "family": "east_asian",
+            "offset": [
+              -16,
+              12
+            ],
+            "size": [
+              7.5,
+              4.8,
+              7
+            ]
+          },
+          {
+            "name": "PilgrimRest",
+            "role": "residence",
+            "family": "indian",
+            "offset": [
+              16,
+              12
+            ],
+            "size": [
+              7.5,
+              4.8,
+              7
+            ]
+          },
+          {
+            "name": "StepwellPavilion",
+            "role": "pavilion",
+            "family": "east_asian",
+            "offset": [
+              0,
+              -26
+            ],
+            "size": [
+              7.2,
+              6.2,
+              7.2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ancestral_republics",
+      "name": "Ancestral Republics",
+      "inspiration_family": "Mesoamerican and wider American-inspired ceremonial centres and agricultural basins",
+      "primary_hub_name": "Tepalco Plaza",
+      "biome": "volcanic_highland_basin",
+      "climate": "highland_tropical",
+      "architectural_families": [
+        "mesoamerican"
+      ],
+      "density_status": "settlement_m3",
+      "density_label": "M3 substantial regional settlement: 6 multi-family buildings, explorable landmark interior, 2 local named NPCs & cross-territory trade loop (lower density than First City)",
+      "hub_position": {
+        "x": -220.0,
+        "y": 0.0,
+        "z": 160.0
+      },
+      "travel_days_from_origin": 9,
+      "connected_to": [
+        "maritime_republics"
+      ],
+      "trade_specialties": [
+        "cacao_beans",
+        "cochineal_dye",
+        "obsidian_chisels",
+        "maize_flour"
+      ],
+      "price_modifier": 1.05,
+      "default_weather": "mist",
+      "evidence_label": "historically_inspired",
+      "initial_sim": {
+        "population": {
+          "count": 37000,
+          "growth_rate": 0.85,
+          "wellbeing": 79.0
+        },
+        "economy": {
+          "liquidity": 70.0,
+          "food_supply": 86.0,
+          "artisan_output": 79.0,
+          "price_index": 1.05
+        },
+        "environment": {
+          "harvest_yield": 84.0,
+          "moisture": 74.0,
+          "soil_health": 88.0
+        },
+        "culture": {
+          "festival_vitality": 86.0,
+          "scholarship": 82.0,
+          "harmony": 81.0,
+          "archival_integrity": 70.0
+        },
+        "infrastructure": {
+          "water_conduits": 80.0,
+          "roads": 72.0,
+          "granary_reserves": 80.0,
+          "upkeep": 75.0
+        },
+        "social_political": {
+          "civic_trust": 78.0,
+          "guild_balance": 76.0,
+          "unrest": 12.0,
+          "council_stability": 81.0
+        }
+      },
+      "settlement_spec": {
+        "settlement_name": "Tepalco Ceremonial Terrace",
+        "interior_id": "int_outer_ancestral_republics",
+        "interior_name": "Stepped Solar Calendar Chamber",
+        "interior_purpose": "Basalt calendar hall housing agricultural almanacs, cacao tribute tallies, and obsidian tools.",
+        "building_count": 6,
+        "ambient_track": "ambient_ancestral_republics.ogg",
+        "clue_id": "clue_star_drift",
+        "plaza_desc": "Broad volcanic-stone plaza oriented to seasonal sunrise lines, surrounded by raised terraces and craft courtyards.",
+        "regional_demand": [
+          "glass_lenses",
+          "brass_astrolabes",
+          "rag_paper",
+          "sandalwood_incense",
+          "iron_tools"
+        ],
+        "specialty_discount": 0.78,
+        "demand_bonus": 1.3,
+        "buildings": [
+          {
+            "name": "SolarChamber",
+            "role": "landmark_interior",
+            "family": "mesoamerican",
+            "offset": [
+              0,
+              -10
+            ],
+            "size": [
+              12,
+              6.4,
+              10
+            ]
+          },
+          {
+            "name": "CacaoGranary",
+            "role": "granary",
+            "family": "mesoamerican",
+            "offset": [
+              -18,
+              -6
+            ],
+            "size": [
+              8,
+              5.0,
+              7
+            ]
+          },
+          {
+            "name": "ObsidianBench",
+            "role": "artisan",
+            "family": "mesoamerican",
+            "offset": [
+              18,
+              -6
+            ],
+            "size": [
+              7.5,
+              4.6,
+              6.5
+            ]
+          },
+          {
+            "name": "TerraceStewardHome",
+            "role": "residence",
+            "family": "mesoamerican",
+            "offset": [
+              -16,
+              12
+            ],
+            "size": [
+              7.5,
+              4.6,
+              7
+            ]
+          },
+          {
+            "name": "CochinealPress",
+            "role": "warehouse",
+            "family": "mesoamerican",
+            "offset": [
+              16,
+              12
+            ],
+            "size": [
+              8,
+              4.8,
+              7
+            ]
+          },
+          {
+            "name": "SolsticePlatform",
+            "role": "watch_tower",
+            "family": "mesoamerican",
+            "offset": [
+              0,
+              -26
+            ],
+            "size": [
+              7.5,
+              7.6,
+              7.5
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sealed_territories",
+      "name": "Sealed Territories",
+      "inspiration_family": "Fictional scattered global enclaves preserving Reset-era remnants",
+      "primary_hub_name": "Station Seven-Null",
+      "biome": "basalt_salt_flats",
+      "climate": "cool_fog",
+      "architectural_families": [
+        "african_monumental",
+        "mesoamerican",
+        "byzantine"
+      ],
+      "density_status": "settlement_m3",
+      "density_label": "M3 substantial regional settlement: 6 multi-family buildings, explorable landmark interior, 2 local named NPCs & cross-territory trade loop (lower density than First City)",
+      "hub_position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": -260.0
+      },
+      "travel_days_from_origin": 8,
+      "connected_to": [
+        "great_exchange"
+      ],
+      "trade_specialties": [
+        "brass_survey_marks",
+        "sealed_wax_cylinders",
+        "salt_crystals"
+      ],
+      "price_modifier": 1.25,
+      "default_weather": "mist",
+      "evidence_label": "contradicted_anomaly",
+      "initial_sim": {
+        "population": {
+          "count": 420,
+          "growth_rate": 0.0,
+          "wellbeing": 58.0
+        },
+        "economy": {
+          "liquidity": 40.0,
+          "food_supply": 48.0,
+          "artisan_output": 32.0,
+          "price_index": 1.25
+        },
+        "environment": {
+          "harvest_yield": 28.0,
+          "moisture": 62.0,
+          "soil_health": 35.0
+        },
+        "culture": {
+          "festival_vitality": 20.0,
+          "scholarship": 74.0,
+          "harmony": 60.0,
+          "archival_integrity": 42.0
+        },
+        "infrastructure": {
+          "water_conduits": 54.0,
+          "roads": 48.0,
+          "granary_reserves": 44.0,
+          "upkeep": 39.0
+        },
+        "social_political": {
+          "civic_trust": 50.0,
+          "guild_balance": 45.0,
+          "unrest": 20.0,
+          "council_stability": 55.0
+        }
+      },
+      "settlement_spec": {
+        "settlement_name": "Station Seven-Null Survey Camp",
+        "interior_id": "int_outer_sealed_territories",
+        "interior_name": "Sealed Survey Vault & Cylinder Room",
+        "interior_purpose": "Hushed dry-stone archive containing brass survey marks, wax cylinders, and pre-Reset strata logs.",
+        "building_count": 6,
+        "ambient_track": "ambient_sealed_territories.ogg",
+        "clue_id": "clue_station_seal",
+        "plaza_desc": "Weathered stone survey compound blending stepped foundations, monumental walls, and domed instrument housings.",
+        "regional_demand": [
+          "herbal_tonics",
+          "dried_fish",
+          "flatbread",
+          "terrace_tea",
+          "rag_paper"
+        ],
+        "specialty_discount": 0.84,
+        "demand_bonus": 1.32,
+        "buildings": [
+          {
+            "name": "SurveyVault",
+            "role": "landmark_interior",
+            "family": "african_monumental",
+            "offset": [
+              0,
+              -10
+            ],
+            "size": [
+              12,
+              6.4,
+              10
+            ]
+          },
+          {
+            "name": "StrataDepot",
+            "role": "warehouse",
+            "family": "mesoamerican",
+            "offset": [
+              -18,
+              -6
+            ],
+            "size": [
+              8,
+              4.8,
+              7
+            ]
+          },
+          {
+            "name": "InstrumentDome",
+            "role": "archive",
+            "family": "byzantine",
+            "offset": [
+              18,
+              -6
+            ],
+            "size": [
+              7.5,
+              5.8,
+              7
+            ]
+          },
+          {
+            "name": "SurveyorsQuarters",
+            "role": "residence",
+            "family": "african_monumental",
+            "offset": [
+              -16,
+              12
+            ],
+            "size": [
+              7.5,
+              4.8,
+              7
+            ]
+          },
+          {
+            "name": "WaxArchiveShed",
+            "role": "artisan",
+            "family": "byzantine",
+            "offset": [
+              16,
+              12
+            ],
+            "size": [
+              7.5,
+              4.6,
+              6.5
+            ]
+          },
+          {
+            "name": "ZeroMeridianCairn",
+            "role": "watch_tower",
+            "family": "mesoamerican",
+            "offset": [
+              0,
+              -26
+            ],
+            "size": [
+              6.5,
+              8.0,
+              6.5
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

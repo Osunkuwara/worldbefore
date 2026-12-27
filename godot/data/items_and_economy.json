@@ -1,0 +1,557 @@
+{
+  "schema_version": 2,
+  "currency_name": "Convergence Marks",
+  "currency_code": "CM",
+  "items": [
+    {
+      "id": "millet_grain",
+      "name": "Highland Millet Sack",
+      "category": "food",
+      "base_price": 8,
+      "weight": 2.0,
+      "description": "Staple grain traded from First City terraces.",
+      "origin_territory": "terraced_kingdoms",
+      "demand_territories": [
+        "maritime_republics",
+        "sealed_territories"
+      ]
+    },
+    {
+      "id": "flatbread",
+      "name": "Warm Sesame Flatbread",
+      "category": "food",
+      "base_price": 3,
+      "weight": 0.4,
+      "description": "Fresh loaf baked in courtyard community ovens.",
+      "origin_territory": "terraced_kingdoms",
+      "demand_territories": [
+        "sealed_territories",
+        "great_exchange"
+      ]
+    },
+    {
+      "id": "terrace_tea",
+      "name": "Roasted Terrace Tea",
+      "category": "food",
+      "base_price": 12,
+      "weight": 0.5,
+      "description": "Fragrant highland leaf infusion favored by travellers.",
+      "origin_territory": "terraced_kingdoms",
+      "demand_territories": [
+        "imperial_cities",
+        "sealed_territories"
+      ]
+    },
+    {
+      "id": "cardamom_spices",
+      "name": "Monsoon Spice Tin",
+      "category": "trade_good",
+      "base_price": 24,
+      "weight": 0.6,
+      "description": "Aromatic pods shipped from Mina Al-Bahar.",
+      "origin_territory": "maritime_republics",
+      "demand_territories": [
+        "imperial_cities",
+        "terraced_kingdoms"
+      ]
+    },
+    {
+      "id": "sea_salt",
+      "name": "Coastal Sea Salt",
+      "category": "trade_good",
+      "base_price": 6,
+      "weight": 1.0,
+      "description": "Evaporated crystal salt essential for preserving food.",
+      "origin_territory": "maritime_republics",
+      "demand_territories": [
+        "great_exchange",
+        "sacred_territories",
+        "terraced_kingdoms"
+      ]
+    },
+    {
+      "id": "dried_fish",
+      "name": "Salted Dhow Fish",
+      "category": "food",
+      "base_price": 9,
+      "weight": 0.8,
+      "description": "Sun-dried catch from the Maritime Republics.",
+      "origin_territory": "maritime_republics",
+      "demand_territories": [
+        "sealed_territories",
+        "terraced_kingdoms"
+      ]
+    },
+    {
+      "id": "iron_tools",
+      "name": "Terrace Iron Hoe",
+      "category": "tool",
+      "base_price": 22,
+      "weight": 2.5,
+      "description": "Forged highland blade stamped by the Guild Foundry.",
+      "origin_territory": "terraced_kingdoms",
+      "demand_territories": [
+        "maritime_republics",
+        "great_exchange",
+        "ancestral_republics"
+      ]
+    },
+    {
+      "id": "carved_stoneware",
+      "name": "Ash-Glazed Storage Jar",
+      "category": "craft",
+      "base_price": 16,
+      "weight": 2.2,
+      "description": "Moisture-resistant ceramic jar for grain or tea.",
+      "origin_territory": "terraced_kingdoms",
+      "demand_territories": [
+        "imperial_cities",
+        "sacred_territories"
+      ]
+    },
+    {
+      "id": "olive_oil",
+      "name": "Pressed Olive Oil Flask",
+      "category": "food",
+      "base_price": 18,
+      "weight": 1.1,
+      "description": "Golden oil imported from Aurelia Forum.",
+      "origin_territory": "imperial_cities",
+      "demand_territories": [
+        "maritime_republics",
+        "great_exchange"
+      ]
+    },
+    {
+      "id": "vellum_folios",
+      "name": "Bound Vellum Folio",
+      "category": "scholarly",
+      "base_price": 32,
+      "weight": 0.9,
+      "description": "Stitched ledger leaves ready for field sketches.",
+      "origin_territory": "imperial_cities",
+      "demand_territories": [
+        "terraced_kingdoms",
+        "sacred_territories"
+      ]
+    },
+    {
+      "id": "brass_scales",
+      "name": "Merchant Balance Scales",
+      "category": "tool",
+      "base_price": 35,
+      "weight": 1.2,
+      "description": "Precision scales used to check coin and spice weights.",
+      "origin_territory": "imperial_cities",
+      "demand_territories": [
+        "sacred_territories",
+        "great_exchange"
+      ]
+    },
+    {
+      "id": "glass_lenses",
+      "name": "Ground Quartz Lens",
+      "category": "scholarly",
+      "base_price": 45,
+      "weight": 0.3,
+      "description": "Optical disc polished for survey instruments.",
+      "origin_territory": "imperial_cities",
+      "demand_territories": [
+        "ancestral_republics",
+        "great_exchange"
+      ]
+    },
+    {
+      "id": "silk_bolts",
+      "name": "Woven Silk Bolt",
+      "category": "trade_good",
+      "base_price": 48,
+      "weight": 1.0,
+      "description": "Lustrous cloth from Caravanserai Khor.",
+      "origin_territory": "great_exchange",
+      "demand_territories": [
+        "imperial_cities",
+        "maritime_republics",
+        "terraced_kingdoms"
+      ]
+    },
+    {
+      "id": "lapis_pigment",
+      "name": "Lapis Lazuli Cake",
+      "category": "craft",
+      "base_price": 38,
+      "weight": 0.4,
+      "description": "Deep blue mineral pigment prized by tilemakers.",
+      "origin_territory": "great_exchange",
+      "demand_territories": [
+        "sacred_territories",
+        "imperial_cities"
+      ]
+    },
+    {
+      "id": "brass_astrolabes",
+      "name": "Pocket Brass Astrolabe",
+      "category": "scholarly",
+      "base_price": 62,
+      "weight": 0.7,
+      "description": "Compact star-finder aligned to the Convergence sky.",
+      "origin_territory": "great_exchange",
+      "demand_territories": [
+        "ancestral_republics",
+        "maritime_republics"
+      ]
+    },
+    {
+      "id": "rag_paper",
+      "name": "Hemp Rag Paper Bundle",
+      "category": "scholarly",
+      "base_price": 14,
+      "weight": 0.8,
+      "description": "Acid-free writing sheets crafted in the Knowledge District.",
+      "origin_territory": "great_exchange",
+      "demand_territories": [
+        "ancestral_republics",
+        "sealed_territories"
+      ]
+    },
+    {
+      "id": "indigo_dye",
+      "name": "Indigo Dye Brick",
+      "category": "craft",
+      "base_price": 20,
+      "weight": 0.7,
+      "description": "Rich blue dye traded from Vihara Kund.",
+      "origin_territory": "sacred_territories",
+      "demand_territories": [
+        "imperial_cities",
+        "great_exchange"
+      ]
+    },
+    {
+      "id": "cotton_cloth",
+      "name": "Loomed Cotton Bolt",
+      "category": "craft",
+      "base_price": 15,
+      "weight": 1.0,
+      "description": "Breathable cloth woven in residential courtyards.",
+      "origin_territory": "sacred_territories",
+      "demand_territories": [
+        "great_exchange",
+        "maritime_republics"
+      ]
+    },
+    {
+      "id": "herbal_tonics",
+      "name": "Mint & Ginger Tonic",
+      "category": "food",
+      "base_price": 11,
+      "weight": 0.5,
+      "description": "Distilled highland tonic soothing dust coughs.",
+      "origin_territory": "sacred_territories",
+      "demand_territories": [
+        "sealed_territories",
+        "terraced_kingdoms"
+      ]
+    },
+    {
+      "id": "sandalwood_incense",
+      "name": "Sandalwood Incense Sticks",
+      "category": "craft",
+      "base_price": 17,
+      "weight": 0.3,
+      "description": "Calm resinous incense from Sacred Territories.",
+      "origin_territory": "sacred_territories",
+      "demand_territories": [
+        "ancestral_republics",
+        "imperial_cities"
+      ]
+    },
+    {
+      "id": "cacao_beans",
+      "name": "Roasted Cacao Pouch",
+      "category": "trade_good",
+      "base_price": 28,
+      "weight": 0.6,
+      "description": "Prized beans from Tepalco Plaza used in trade and drink.",
+      "origin_territory": "ancestral_republics",
+      "demand_territories": [
+        "imperial_cities",
+        "maritime_republics"
+      ]
+    },
+    {
+      "id": "cochineal_dye",
+      "name": "Cochineal Crimson Vial",
+      "category": "craft",
+      "base_price": 34,
+      "weight": 0.3,
+      "description": "Vivid crimson pigment traded across the southern ocean.",
+      "origin_territory": "ancestral_republics",
+      "demand_territories": [
+        "great_exchange",
+        "imperial_cities"
+      ]
+    },
+    {
+      "id": "obsidian_chisels",
+      "name": "Obsidian Detail Chisel",
+      "category": "tool",
+      "base_price": 26,
+      "weight": 0.5,
+      "description": "Keen volcanic glass blade used for fine wood and stone carving.",
+      "origin_territory": "ancestral_republics",
+      "demand_territories": [
+        "terraced_kingdoms",
+        "sacred_territories"
+      ]
+    },
+    {
+      "id": "maize_flour",
+      "name": "Stone-Ground Maize Sack",
+      "category": "food",
+      "base_price": 9,
+      "weight": 1.8,
+      "description": "Nutritious flour from highland basin gardens.",
+      "origin_territory": "ancestral_republics",
+      "demand_territories": [
+        "sacred_territories",
+        "sealed_territories"
+      ]
+    },
+    {
+      "id": "brass_survey_marks",
+      "name": "Pre-Compact Survey Pin",
+      "category": "curiosity",
+      "base_price": 55,
+      "weight": 0.3,
+      "description": "Mysterious uniform brass benchmark stamped without guild insignia.",
+      "origin_territory": "sealed_territories",
+      "demand_territories": [
+        "imperial_cities",
+        "great_exchange"
+      ]
+    },
+    {
+      "id": "sealed_wax_cylinders",
+      "name": "Sealed Archive Cylinder",
+      "category": "curiosity",
+      "base_price": 40,
+      "weight": 0.6,
+      "description": "Unlabelled wax-sealed scroll tube recovered near Station Seven-Null.",
+      "origin_territory": "sealed_territories",
+      "demand_territories": [
+        "terraced_kingdoms",
+        "sacred_territories"
+      ]
+    },
+    {
+      "id": "salt_crystals",
+      "name": "Grey Basalt Salt Cluster",
+      "category": "trade_good",
+      "base_price": 10,
+      "weight": 0.8,
+      "description": "Sharp mineral crystals gathered off the Sealed Territories flats.",
+      "origin_territory": "sealed_territories",
+      "demand_territories": [
+        "maritime_republics",
+        "terraced_kingdoms"
+      ]
+    },
+    {
+      "id": "glass_beads",
+      "name": "Cobalt Trade Beads",
+      "category": "trade_good",
+      "base_price": 13,
+      "weight": 0.4,
+      "description": "Strand of kiln-drawn beads prized across harbour towns.",
+      "origin_territory": "maritime_republics",
+      "demand_territories": [
+        "ancestral_republics",
+        "great_exchange"
+      ]
+    }
+  ],
+  "professions": [
+    "Civic Steward",
+    "Merchant Factor",
+    "Master Weaver",
+    "Blacksmith",
+    "Sandstone Carver",
+    "Archivist",
+    "Astronomer",
+    "Hydrologist",
+    "Botanist",
+    "Caravan Guide",
+    "Scale Assayer",
+    "Innkeeper"
+  ],
+  "backgrounds": [
+    {
+      "id": "traveller",
+      "name": "Traveller",
+      "starting_coins": 65,
+      "starting_items": [
+        {
+          "id": "terrace_tea",
+          "qty": 2
+        },
+        {
+          "id": "flatbread",
+          "qty": 3
+        },
+        {
+          "id": "rag_paper",
+          "qty": 1
+        }
+      ],
+      "starting_knowledge": [
+        "route_wayfinding"
+      ],
+      "description": "Arriving with worn sandals, open curiosity, and road-tested endurance."
+    },
+    {
+      "id": "merchant",
+      "name": "Merchant",
+      "starting_coins": 120,
+      "starting_items": [
+        {
+          "id": "cardamom_spices",
+          "qty": 1
+        },
+        {
+          "id": "brass_scales",
+          "qty": 1
+        },
+        {
+          "id": "glass_beads",
+          "qty": 2
+        }
+      ],
+      "starting_knowledge": [
+        "price_negotiation",
+        "harbour_weights"
+      ],
+      "description": "Skilled in weights, margins, and coastal caravan networks."
+    },
+    {
+      "id": "scholar",
+      "name": "Scholar",
+      "starting_coins": 70,
+      "starting_items": [
+        {
+          "id": "vellum_folios",
+          "qty": 1
+        },
+        {
+          "id": "rag_paper",
+          "qty": 2
+        },
+        {
+          "id": "glass_lenses",
+          "qty": 1
+        }
+      ],
+      "starting_knowledge": [
+        "archival_reading",
+        "comparative_history"
+      ],
+      "description": "Trained to cross-reference inscriptions, almanacs, and sealed catalogues."
+    },
+    {
+      "id": "artisan",
+      "name": "Artisan",
+      "starting_coins": 80,
+      "starting_items": [
+        {
+          "id": "iron_tools",
+          "qty": 1
+        },
+        {
+          "id": "obsidian_chisels",
+          "qty": 1
+        },
+        {
+          "id": "indigo_dye",
+          "qty": 1
+        }
+      ],
+      "starting_knowledge": [
+        "material_craft",
+        "masonry_eye"
+      ],
+      "description": "Sensitive to stone joints, mortar seams, and honest tool work."
+    },
+    {
+      "id": "sailor",
+      "name": "Sailor",
+      "starting_coins": 85,
+      "starting_items": [
+        {
+          "id": "dried_fish",
+          "qty": 2
+        },
+        {
+          "id": "sea_salt",
+          "qty": 2
+        },
+        {
+          "id": "terrace_tea",
+          "qty": 1
+        }
+      ],
+      "starting_knowledge": [
+        "monsoon_winds",
+        "coastal_ports"
+      ],
+      "description": "Weathered by Indian Ocean crossings and harbour tides."
+    },
+    {
+      "id": "naturalist",
+      "name": "Naturalist",
+      "starting_coins": 75,
+      "starting_items": [
+        {
+          "id": "herbal_tonics",
+          "qty": 2
+        },
+        {
+          "id": "rag_paper",
+          "qty": 2
+        },
+        {
+          "id": "cacao_beans",
+          "qty": 1
+        }
+      ],
+      "starting_knowledge": [
+        "botany",
+        "climate_reading"
+      ],
+      "description": "Reads soil, drought scars, tree rings, and seasonal harvests."
+    },
+    {
+      "id": "local_resident",
+      "name": "Local Resident",
+      "starting_coins": 60,
+      "starting_items": [
+        {
+          "id": "flatbread",
+          "qty": 3
+        },
+        {
+          "id": "millet_grain",
+          "qty": 1
+        },
+        {
+          "id": "cotton_cloth",
+          "qty": 1
+        }
+      ],
+      "starting_knowledge": [
+        "first_city_lanes",
+        "neighbourhood_ties"
+      ],
+      "description": "Deeply rooted in First City's courtyards, markets, and community life."
+    }
+  ]
+}

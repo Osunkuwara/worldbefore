@@ -1,0 +1,216 @@
+{
+  "schema_version": 2,
+  "optional": true,
+  "forced_ending": false,
+  "interpretations": [
+    {
+      "id": "great_discontinuity",
+      "name": "Great Discontinuity",
+      "summary": "Cascading climate, technological, and political crises strained the old world and ended the prior era organically."
+    },
+    {
+      "id": "deliberate_erasure",
+      "name": "Deliberate Erasure",
+      "summary": "Councils and archives deliberately restricted, rewrote, or sealed records during upheaval to manage risk."
+    },
+    {
+      "id": "lost_continuum",
+      "name": "Lost Continuum",
+      "summary": "Physical evidence, astronomical alignments, and records diverge so deeply that surviving history may describe an altered chronology."
+    }
+  ],
+  "stages": [
+    {
+      "id": "inconsistencies",
+      "index": 0,
+      "title": "Stage 1: Inconsistencies",
+      "description": "Everyday discrepancies in weights, harvest ledgers, and household chronicles that suggest something does not quite match."
+    },
+    {
+      "id": "archives",
+      "index": 1,
+      "title": "Stage 2: Archive Cross-Check",
+      "description": "Redacted charters, plastered reign lists, and altered library catalogs spanning the unrecorded transition."
+    },
+    {
+      "id": "sealed_infrastructure",
+      "index": 2,
+      "title": "Stage 3: Sealed Infrastructure Trace",
+      "description": "Oversized conduits, shared unmarked survey pins, and solstice alignments engineered far beyond surviving records."
+    },
+    {
+      "id": "convergence_synthesis",
+      "index": 3,
+      "title": "Stage 4: Convergence Synthesis",
+      "description": "Cross-continental records and Station Seven-Null's layered seal — pointing to unresolved ambiguity with no forced ending."
+    }
+  ],
+  "clues": [
+    {
+      "id": "clue_silver_weight",
+      "title": "Lightened Bronze Assay Weights",
+      "stage": "inconsistencies",
+      "layer": "inconsistencies",
+      "district_id": "merchant_quarter",
+      "territory_id": "terraced_kingdoms",
+      "interpretation_weights": {
+        "lost_continuum": 2,
+        "great_discontinuity": 1
+      },
+      "evidence_label": "in_world_record",
+      "summary": "Two pre-Compact standard weights in the Exchange Hall match in inscription but differ by two percent in actual mass."
+    },
+    {
+      "id": "clue_grain_shortfall",
+      "title": "Three Dark Summers Ledger",
+      "stage": "inconsistencies",
+      "layer": "inconsistencies",
+      "district_id": "outer_settlement",
+      "territory_id": "terraced_kingdoms",
+      "interpretation_weights": {
+        "great_discontinuity": 3
+      },
+      "evidence_label": "in_world_record",
+      "summary": "Older granary tallies align with highland cedar ring scars showing three consecutive dust-dimmed failed harvests."
+    },
+    {
+      "id": "clue_weaver_calendar",
+      "title": "Mismatched Festival Tapestry",
+      "stage": "inconsistencies",
+      "layer": "inconsistencies",
+      "district_id": "residential_district",
+      "territory_id": "terraced_kingdoms",
+      "interpretation_weights": {
+        "deliberate_erasure": 2,
+        "lost_continuum": 1
+      },
+      "evidence_label": "oral_tradition",
+      "summary": "An heirloom weaving records thirteen lunar celebrations in a year officially listed as having twelve — and its border dye was over-stitched."
+    },
+    {
+      "id": "clue_charter_gap",
+      "title": "Missing Charter Folio Index",
+      "stage": "archives",
+      "layer": "archives",
+      "district_id": "grand_square",
+      "territory_id": "terraced_kingdoms",
+      "interpretation_weights": {
+        "deliberate_erasure": 2,
+        "lost_continuum": 1
+      },
+      "evidence_label": "contradicted_anomaly",
+      "summary": "The Council Rotunda's bronze charter index jumps directly from Year 214 to Year 251 with no sign of accidental breakage."
+    },
+    {
+      "id": "clue_redacted_folio",
+      "title": "Plastered Over Archive Band",
+      "stage": "archives",
+      "layer": "archives",
+      "district_id": "knowledge_district",
+      "territory_id": "terraced_kingdoms",
+      "interpretation_weights": {
+        "deliberate_erasure": 3
+      },
+      "evidence_label": "contradicted_anomaly",
+      "summary": "Beneath clean lime plaster in the Great Archive lie three carefully sealed reign lists signed by senior stewards."
+    },
+    {
+      "id": "clue_marginalia_famine",
+      "title": "Burned-Margin Relief Tally",
+      "stage": "archives",
+      "layer": "archives",
+      "district_id": "knowledge_district",
+      "territory_id": "terraced_kingdoms",
+      "interpretation_weights": {
+        "great_discontinuity": 2,
+        "deliberate_erasure": 1
+      },
+      "evidence_label": "in_world_record",
+      "summary": "Rescued vellum margins describe emergency grain rationing across four regions before the parchment was deliberately trimmed for rebinding."
+    },
+    {
+      "id": "clue_brass_benchmark",
+      "title": "Cross-Continental Brass Pin",
+      "stage": "sealed_infrastructure",
+      "layer": "cross_continental_convergence",
+      "district_id": "artisan_quarter",
+      "territory_id": "terraced_kingdoms",
+      "interpretation_weights": {
+        "lost_continuum": 2,
+        "deliberate_erasure": 1
+      },
+      "evidence_label": "contradicted_anomaly",
+      "summary": "Identical thread-pitch survey pins occur in First City, Caravanserai Khor, and Tepalco Plaza with zero guild markings."
+    },
+    {
+      "id": "clue_dry_aqueduct",
+      "title": "Oversized Dry Conduit Branch",
+      "stage": "sealed_infrastructure",
+      "layer": "infrastructure",
+      "district_id": "gardens",
+      "territory_id": "terraced_kingdoms",
+      "interpretation_weights": {
+        "great_discontinuity": 2,
+        "lost_continuum": 1
+      },
+      "evidence_label": "in_world_record",
+      "summary": "An intact stone water branch north of the Hydrological Pavilion is sized for double First City's recorded population."
+    },
+    {
+      "id": "clue_star_drift",
+      "title": "Two-Degree Solstice Offset",
+      "stage": "sealed_infrastructure",
+      "layer": "cross_continental_convergence",
+      "district_id": "monumental_district",
+      "territory_id": "terraced_kingdoms",
+      "interpretation_weights": {
+        "lost_continuum": 3
+      },
+      "evidence_label": "contradicted_anomaly",
+      "summary": "The noon shadow at the Astral Meridian Sanctuary misses its older carved groove while newer tablets insist nothing shifted."
+    },
+    {
+      "id": "clue_khor_table",
+      "title": "Khor Comparative Almanac",
+      "stage": "convergence_synthesis",
+      "layer": "cross_continental_convergence",
+      "district_id": "",
+      "territory_id": "great_exchange",
+      "interpretation_weights": {
+        "great_discontinuity": 2,
+        "lost_continuum": 1
+      },
+      "evidence_label": "in_world_record",
+      "summary": "Observatory notes at Caravanserai Khor record identical drought summers simultaneously with monsoon failures in Vihara Kund."
+    },
+    {
+      "id": "clue_bahar_soundings",
+      "title": "Sunken Breakwater Survey",
+      "stage": "convergence_synthesis",
+      "layer": "cross_continental_convergence",
+      "district_id": "",
+      "territory_id": "maritime_republics",
+      "interpretation_weights": {
+        "great_discontinuity": 2,
+        "lost_continuum": 1
+      },
+      "evidence_label": "contradicted_anomaly",
+      "summary": "Harbour pilots in Mina Al-Bahar log dressed granite seawalls far below the lowest tide mark of any surviving chart."
+    },
+    {
+      "id": "clue_station_seal",
+      "title": "Station Seven-Null Gate Lock",
+      "stage": "convergence_synthesis",
+      "layer": "truth",
+      "district_id": "",
+      "territory_id": "sealed_territories",
+      "interpretation_weights": {
+        "deliberate_erasure": 2,
+        "great_discontinuity": 1,
+        "lost_continuum": 1
+      },
+      "evidence_label": "contradicted_anomaly",
+      "summary": "The seal carries both emergency drought seals and archival suppression stamps — hinting no single explanation covers the Reset."
+    }
+  ]
+}

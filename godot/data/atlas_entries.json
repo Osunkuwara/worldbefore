@@ -1,0 +1,285 @@
+{
+  "schema_version": 2,
+  "entries": [
+    {
+      "id": "era_first_foundations",
+      "category": "Chronology",
+      "title": "First Foundations",
+      "evidence_label": "fictional_synthesis",
+      "unlocked_default": true,
+      "summary": "Earliest fictional horizon of terrace farming, coastal harbours, oral lineages, and stone alignments."
+    },
+    {
+      "id": "era_age_of_stone",
+      "category": "Chronology",
+      "title": "Age of Stone",
+      "evidence_label": "fictional_synthesis",
+      "unlocked_default": true,
+      "summary": "Dry-stone citadels, stepped platforms, coral breakwaters, and megalithic markers."
+    },
+    {
+      "id": "era_age_of_routes",
+      "category": "Chronology",
+      "title": "Age of Routes",
+      "evidence_label": "fictional_synthesis",
+      "unlocked_default": true,
+      "summary": "Regularised monsoon sea lanes, overland caravanserais, and shared trade weights."
+    },
+    {
+      "id": "era_age_of_cities",
+      "category": "Chronology",
+      "title": "Age of Cities",
+      "evidence_label": "fictional_synthesis",
+      "unlocked_default": true,
+      "summary": "Municipal granaries, courtyard libraries, civic forums, and urban hydraulic systems."
+    },
+    {
+      "id": "era_age_of_convergence",
+      "category": "Chronology",
+      "title": "Age of Convergence",
+      "evidence_label": "fictional_synthesis",
+      "unlocked_default": true,
+      "summary": "Cross-continental scholarly compacts, multilingual registries, and joint engineering."
+    },
+    {
+      "id": "era_golden_continuum",
+      "category": "Chronology",
+      "title": "Golden Continuum (Playable Era)",
+      "evidence_label": "fictional_synthesis",
+      "unlocked_default": true,
+      "summary": "Fictional late pre-1800s present — pluralistic architecture, vibrant trade, and subtle archival tensions."
+    },
+    {
+      "id": "era_unrecorded_transition",
+      "category": "Chronology",
+      "title": "Unrecorded Transition (The Reset)",
+      "evidence_label": "contradicted_anomaly",
+      "unlocked_default": false,
+      "summary": "Contested period of missing years, broken ledgers, and sealed infrastructure with three competing explanations."
+    },
+    {
+      "id": "arch_african_monumental",
+      "category": "Architecture",
+      "title": "African Monumental Family",
+      "evidence_label": "historically_inspired",
+      "unlocked_default": true,
+      "summary": "Battered dry-stone walls, stepped terraces, chevron friezes, and circular civic enclosures."
+    },
+    {
+      "id": "arch_swahili_coastal",
+      "category": "Architecture",
+      "title": "Swahili Coastal Family",
+      "evidence_label": "historically_inspired",
+      "unlocked_default": true,
+      "summary": "Coral-rag lime plaster, mangrove timber beams, carved doors, and cool courtyard compounds."
+    },
+    {
+      "id": "arch_classical",
+      "category": "Architecture",
+      "title": "Classical Family",
+      "evidence_label": "historically_inspired",
+      "unlocked_default": true,
+      "summary": "Axial symmetry, raised podiums, colonnaded porticos, and gabled civic halls."
+    },
+    {
+      "id": "arch_byzantine",
+      "category": "Architecture",
+      "title": "Byzantine Family",
+      "evidence_label": "historically_inspired",
+      "unlocked_default": true,
+      "summary": "Pendentive domes, round arches, brick-and-stone banding, and mosaic interiors."
+    },
+    {
+      "id": "arch_persian",
+      "category": "Architecture",
+      "title": "Persian Family",
+      "evidence_label": "historically_inspired",
+      "unlocked_default": true,
+      "summary": "Four-iwan courtyards, reflection water channels, turquoise tilework, and windcatchers."
+    },
+    {
+      "id": "arch_indian",
+      "category": "Architecture",
+      "title": "Indian Family",
+      "evidence_label": "historically_inspired",
+      "unlocked_default": true,
+      "summary": "Carved sandstone plinths, stepped shikhara towers, pillared mandapas, and stepwells."
+    },
+    {
+      "id": "arch_east_asian",
+      "category": "Architecture",
+      "title": "East Asian Family",
+      "evidence_label": "historically_inspired",
+      "unlocked_default": true,
+      "summary": "Timber post-and-beam frames, upturned ceramic eaves, lattice screens, and quiet garden pavilions."
+    },
+    {
+      "id": "arch_mesoamerican",
+      "category": "Architecture",
+      "title": "Mesoamerican Family",
+      "evidence_label": "historically_inspired",
+      "unlocked_default": true,
+      "summary": "Talud-tablero stepped platforms, axial ceremonial plazas, and solar observation sightlines."
+    },
+    {
+      "id": "terr_terraced_kingdoms",
+      "category": "Territories",
+      "title": "Terraced Kingdoms",
+      "evidence_label": "fictional_synthesis",
+      "unlocked_default": true,
+      "summary": "Highland plateau home of First City. Full M1 vertical slice (8 districts, 8 interiors)."
+    },
+    {
+      "id": "terr_maritime_republics",
+      "category": "Territories",
+      "title": "Maritime Republics — Mina Al-Bahar",
+      "evidence_label": "historically_inspired",
+      "unlocked_default": true,
+      "summary": "Coral-stone monsoon port hub. M1 density: reachable arrival hub."
+    },
+    {
+      "id": "terr_imperial_cities",
+      "category": "Territories",
+      "title": "Imperial Cities — Aurelia Forum",
+      "evidence_label": "historically_inspired",
+      "unlocked_default": true,
+      "summary": "Mediterranean-inspired civic plaza hub. M1 density: reachable arrival hub."
+    },
+    {
+      "id": "terr_great_exchange",
+      "category": "Territories",
+      "title": "Great Exchange — Caravanserai Khor",
+      "evidence_label": "historically_inspired",
+      "unlocked_default": true,
+      "summary": "Oasis caravanserai & observatory hub. M1 density: reachable arrival hub."
+    },
+    {
+      "id": "terr_sacred_territories",
+      "category": "Territories",
+      "title": "Sacred Territories — Vihara Kund",
+      "evidence_label": "historically_inspired",
+      "unlocked_default": true,
+      "summary": "Temple stepwell sanctuary hub. M1 density: reachable arrival hub."
+    },
+    {
+      "id": "terr_ancestral_republics",
+      "category": "Territories",
+      "title": "Ancestral Republics — Tepalco Plaza",
+      "evidence_label": "historically_inspired",
+      "unlocked_default": true,
+      "summary": "Stepped ceremonial plaza hub. M1 density: reachable arrival hub."
+    },
+    {
+      "id": "terr_sealed_territories",
+      "category": "Territories",
+      "title": "Sealed Territories — Station Seven-Null",
+      "evidence_label": "contradicted_anomaly",
+      "unlocked_default": true,
+      "summary": "Restricted basalt salt-flat archive gate. M1 density: reachable arrival hub."
+    },
+    {
+      "id": "cult_living_sim",
+      "category": "Living Systems",
+      "title": "Six Coupled Systems of Civilisation",
+      "evidence_label": "in_world_record",
+      "unlocked_default": true,
+      "summary": "Population, Economy, Environment, Culture, Infrastructure, and Social/Political stability shift together as harvests and trade change."
+    },
+    {
+      "id": "reg_mr_customs",
+      "category": "Regional Landmark",
+      "title": "Coral Customs & Sounding House",
+      "evidence_label": "historically_inspired",
+      "unlocked_default": false,
+      "summary": "Coral-stone harbour registry in Mina Al-Bahar tracking monsoon spice dhows, sea-salt weights, and shifting reef soundings."
+    },
+    {
+      "id": "reg_mr_trade",
+      "category": "Trade Route",
+      "title": "Monsoon Salt-and-Spice Corridor",
+      "evidence_label": "fictional_synthesis",
+      "unlocked_default": false,
+      "summary": "Maritime link connecting Mina Al-Bahar to First City, Aurelia Forum, Vihara Kund, and distant Tepalco crossings."
+    },
+    {
+      "id": "reg_ic_basilica",
+      "category": "Regional Landmark",
+      "title": "Basilica of Weights & Charters",
+      "evidence_label": "historically_inspired",
+      "unlocked_default": false,
+      "summary": "Symmetrical travertine civic hall in Aurelia Forum housing standard bronze balances and pre-Compact charter copies."
+    },
+    {
+      "id": "reg_ic_trade",
+      "category": "Trade Route",
+      "title": "Mediterranean Olive & Lens Circuit",
+      "evidence_label": "fictional_synthesis",
+      "unlocked_default": false,
+      "summary": "Caravan and coastal shipping route supplying optical lenses, olive oil, and vellum folios across the inner basin."
+    },
+    {
+      "id": "reg_ge_observatory",
+      "category": "Regional Landmark",
+      "title": "Domed Observatory of Khor",
+      "evidence_label": "historically_inspired",
+      "unlocked_default": false,
+      "summary": "Turquoise-tiled oasis observatory preserving multi-era star tables and brass astrolabe calibrations along the Silk Road analogue."
+    },
+    {
+      "id": "reg_ge_trade",
+      "category": "Trade Route",
+      "title": "Overland Silk & Lapis Exchange",
+      "evidence_label": "fictional_synthesis",
+      "unlocked_default": false,
+      "summary": "High-value overland conduit binding First City, Aurelia Forum, Vihara Kund, and the sealed northern survey track."
+    },
+    {
+      "id": "reg_st_herbarium",
+      "category": "Regional Landmark",
+      "title": "Monastic Herbarium & Reading Hall",
+      "evidence_label": "historically_inspired",
+      "unlocked_default": false,
+      "summary": "Carved sandstone study sanctuary in Vihara Kund preserving dye recipes, botanical pressings, and stepwell silt notes."
+    },
+    {
+      "id": "reg_st_trade",
+      "category": "Trade Route",
+      "title": "Stepwell Textile & Tonic Network",
+      "evidence_label": "fictional_synthesis",
+      "unlocked_default": false,
+      "summary": "Monsoon exchange trading indigo dyes, woven cotton, and herbal tonics toward oasis towns and northern camps."
+    },
+    {
+      "id": "reg_ar_solar",
+      "category": "Regional Landmark",
+      "title": "Stepped Solar Calendar Chamber",
+      "evidence_label": "historically_inspired",
+      "unlocked_default": false,
+      "summary": "Basalt ceremonial chamber in Tepalco tracking agricultural solstices, cacao tallies, and obsidian craft guilds."
+    },
+    {
+      "id": "reg_ar_trade",
+      "category": "Trade Route",
+      "title": "Cross-Ocean Cacao & Cochineal Link",
+      "evidence_label": "fictional_synthesis",
+      "unlocked_default": false,
+      "summary": "Long-haul maritime crossing pairing Tepalco cacao and crimson dye with Mediterranean glass lenses and highland iron."
+    },
+    {
+      "id": "reg_sn_vault",
+      "category": "Regional Landmark",
+      "title": "Sealed Survey Vault (Station Seven-Null)",
+      "evidence_label": "speculative_mystery",
+      "unlocked_default": false,
+      "summary": "Weathered joint survey camp storing intact brass markers, salt-packed wax cylinders, and unrecorded transition logs."
+    },
+    {
+      "id": "reg_sn_trade",
+      "category": "Trade Route",
+      "title": "Northern Survey Supply Trail",
+      "evidence_label": "fictional_synthesis",
+      "unlocked_default": false,
+      "summary": "Sparse caravan trail linking Caravanserai Khor with Station Seven-Null for dry paper, herbal tonics, and winter rations."
+    }
+  ]
+}

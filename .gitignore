@@ -1,0 +1,8 @@
+opencode-run.log
+.godot/
+*.import
+__pycache__/
+*.pyc
+tools/godot/
+.DS_Store
+*.tmp

@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "city_name": "First City",
+  "territory_id": "terraced_kingdoms",
+  "districts": [
+    {
+      "id": "grand_square",
+      "name": "Grand Square",
+      "center": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "radius": 26.0,
+      "architectural_families": [
+        "classical",
+        "african_monumental"
+      ],
+      "landmark_name": "Council Rotunda",
+      "interior": {
+        "id": "int_council_rotunda",
+        "name": "Council Rotunda Chamber",
+        "purpose": "Civic decrees, charter tablets, public arbitration, and travel waystone access",
+        "prop_type": "charter_table",
+        "clue_id": "clue_charter_gap"
+      },
+      "discovery_id": "disc_grand_square",
+      "atmosphere": "Open travertine-and-granite plaza lined with shaded arcades and the central civic rotunda.",
+      "accent_color": "#c9a45c"
+    },
+    {
+      "id": "merchant_quarter",
+      "name": "Merchant Quarter",
+      "center": {
+        "x": 72.0,
+        "y": 0.0,
+        "z": 12.0
+      },
+      "radius": 24.0,
+      "architectural_families": [
+        "swahili_coastal",
+        "persian"
+      ],
+      "landmark_name": "Maritime Exchange Hall",
+      "interior": {
+        "id": "int_exchange_hall",
+        "name": "Maritime Exchange Hall",
+        "purpose": "Dynamic marketplace trading desk, official balance scales, and shipping manifests",
+        "prop_type": "market_scales",
+        "clue_id": "clue_silver_weight"
+      },
+      "discovery_id": "disc_merchant_quarter",
+      "atmosphere": "Whitewashed coral-stone arcades, hanging indigo awnings, and lively spice stalls.",
+      "accent_color": "#2f7d8c"
+    },
+    {
+      "id": "residential_district",
+      "name": "Residential District",
+      "center": {
+        "x": -48.0,
+        "y": 0.0,
+        "z": 66.0
+      },
+      "radius": 24.0,
+      "architectural_families": [
+        "swahili_coastal",
+        "east_asian"
+      ],
+      "landmark_name": "Weaver's Courtyard House",
+      "interior": {
+        "id": "int_weavers_house",
+        "name": "Weaver's Courtyard Home",
+        "purpose": "Lived-in domestic interior with loom, hearth, sleeping alcove, and family keepsakes",
+        "prop_type": "loom_hearth",
+        "clue_id": ""
+      },
+      "discovery_id": "disc_residential_district",
+      "atmosphere": "Quiet stepped alleys, carved timber doors, tiled eaves, and shaded family courtyards.",
+      "accent_color": "#8b6346"
+    },
+    {
+      "id": "artisan_quarter",
+      "name": "Artisan Quarter",
+      "center": {
+        "x": -72.0,
+        "y": 0.0,
+        "z": 12.0
+      },
+      "radius": 24.0,
+      "architectural_families": [
+        "african_monumental",
+        "indian"
+      ],
+      "landmark_name": "Guild Foundry & Kiln",
+      "interior": {
+        "id": "int_guild_foundry",
+        "name": "Guild Foundry & Kiln Hall",
+        "purpose": "Iron/brass smithing, ceramic kiln work, sandstone carving, and guild standards",
+        "prop_type": "kiln_anvil",
+        "clue_id": "clue_brass_benchmark"
+      },
+      "discovery_id": "disc_artisan_quarter",
+      "atmosphere": "Warm stone courtyards echoing with chisels, bellows, and painted pottery drying racks.",
+      "accent_color": "#b85c38"
+    },
+    {
+      "id": "knowledge_district",
+      "name": "Knowledge District",
+      "center": {
+        "x": -62.0,
+        "y": 0.0,
+        "z": -48.0
+      },
+      "radius": 24.0,
+      "architectural_families": [
+        "persian",
+        "byzantine"
+      ],
+      "landmark_name": "Great Archive Reading Hall",
+      "interior": {
+        "id": "int_great_archive",
+        "name": "Great Archive Reading Hall",
+        "purpose": "Scroll stacks, astronomical catalogues, reading tables, and redacted folio vault",
+        "prop_type": "archive_desk",
+        "clue_id": "clue_redacted_folio"
+      },
+      "discovery_id": "disc_knowledge_district",
+      "atmosphere": "Domed brick-and-tile sanctuaries opening onto quiet turquoise reflection courtyards.",
+      "accent_color": "#28648f"
+    },
+    {
+      "id": "monumental_district",
+      "name": "Monumental District",
+      "center": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": -78.0
+      },
+      "radius": 28.0,
+      "architectural_families": [
+        "mesoamerican",
+        "african_monumental"
+      ],
+      "landmark_name": "Astral Meridian Sanctuary",
+      "interior": {
+        "id": "int_meridian_sanctuary",
+        "name": "Astral Meridian Sanctuary",
+        "purpose": "Stepped solar observatory, meridian sightline chamber, and bronze gnomon plinth",
+        "prop_type": "solar_gnomon",
+        "clue_id": "clue_star_drift"
+      },
+      "discovery_id": "disc_monumental_district",
+      "atmosphere": "Rising battered platforms and stepped stone terraces framed against the highland sky.",
+      "accent_color": "#7b6d5b"
+    },
+    {
+      "id": "gardens",
+      "name": "Gardens",
+      "center": {
+        "x": 62.0,
+        "y": 0.0,
+        "z": -48.0
+      },
+      "radius": 24.0,
+      "architectural_families": [
+        "persian",
+        "east_asian"
+      ],
+      "landmark_name": "Hydrological Pavilion",
+      "interior": {
+        "id": "int_hydro_pavilion",
+        "name": "Hydrological Pavilion",
+        "purpose": "Sluice gauge controls, herbal drying racks, and tranquil water-channel study",
+        "prop_type": "sluice_table",
+        "clue_id": "clue_dry_aqueduct"
+      },
+      "discovery_id": "disc_gardens",
+      "atmosphere": "Symmetrical water channels, terraced medicinal beds, and timber garden pavilions.",
+      "accent_color": "#3d855c"
+    },
+    {
+      "id": "outer_settlement",
+      "name": "Outer Settlement",
+      "center": {
+        "x": 52.0,
+        "y": 0.0,
+        "z": 68.0
+      },
+      "radius": 26.0,
+      "architectural_families": [
+        "african_monumental",
+        "swahili_coastal"
+      ],
+      "landmark_name": "Terrace Granary & Wayfarer Inn",
+      "interior": {
+        "id": "int_granary_inn",
+        "name": "Terrace Granary & Wayfarer Inn",
+        "purpose": "Regional harvest storage manifest, resting hearth, and arriving caravan stories",
+        "prop_type": "granary_manifest",
+        "clue_id": "clue_grain_shortfall"
+      },
+      "discovery_id": "disc_outer_settlement",
+      "atmosphere": "Agricultural terraces, stone grain towers, pack-animal stalls, and warm inns.",
+      "accent_color": "#a8844c"
+    }
+  ]
+}
