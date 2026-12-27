@@ -18,11 +18,13 @@
 ## Milestone 4 verification (this session)
 - Previous M4 tree on Godot 4.4.1 x86_64: import EXIT 0, Python QA 26/26, headless 25/25.
 - After this batch: Python QA 29/29, headless 29/29.
+- Follow-up batch: Python QA 30/30, headless 31/31. Adds npc_02/04/07 branches, 3 civic errands, slot rename/delete, and GitHub Actions QA.
 - Android SDK still absent (`Unable to open Android 'build-tools' directory` during import; import still EXIT 0).
 
 ## Pending / Not Yet Verified
 - Android APK export (Android SDK / JDK / Godot 4.4.1 export templates not installed).
 - Physical Android device testing (low-end & mid-range hardware, real audio/touch/FPS).
-- Interactive GPU visual playtest of procedural PBR textures, lighting, audio, and the new save-slot buttons.
+- Interactive GPU visual playtest of procedural PBR textures, lighting, audio, and the save-slot rename/delete controls.
+- First GitHub Actions run of `.github/workflows/qa.yml`.
 - Authored landmark GLB models (overrides remain commented out; collision path tested with a QA cube only).
 - Real player-device upgrade of an existing on-disk save (headless used a synthetic v3 Slot 0 file).

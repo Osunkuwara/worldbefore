@@ -38,3 +38,6 @@
 - [x] T-027 Run Godot 4.4.1 headless verification for Milestone 4 changes (Linux x86_64 official 4.4.1; previous tree 25/25 then this batch 29/29)
 - [x] T-028 Add collision for GLB overrides (authored `-col` meshes or hollow/solid fallback) while keeping procedural fallback
 - [x] T-029 Couple hourly weather into active-territory harvest/soil/water and surface civic/weather notes in NPC rumour dialogue
+- [x] T-030 Expand authored branches for `npc_02`, `npc_04`, and `npc_07` plus 3 civic errands (counts unchanged: 30 + 12; activities 18 → 21)
+- [x] T-031 Add mobile save-slot rename and two-tap delete; Slot 0 pre-v4 backup is kept
+- [x] T-032 Add GitHub Actions QA workflow for Python audit + Godot 4.4.1 headless import/verify/boot

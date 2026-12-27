@@ -1,0 +1,37 @@
+name: QA
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run Python QA audit
+        run: python3 tests/run_qa_audit.py
+
+      - name: Install Godot 4.4.1
+        run: |
+          curl -fsSL -o /tmp/godot.zip "https://github.com/godotengine/godot/releases/download/4.4.1-stable/Godot_v4.4.1-stable_linux.x86_64.zip"
+          unzip -o /tmp/godot.zip -d /tmp/godot
+          chmod +x /tmp/godot/Godot_v4.4.1-stable_linux.x86_64
+          /tmp/godot/Godot_v4.4.1-stable_linux.x86_64 --version
+
+      - name: Import Godot project
+        run: /tmp/godot/Godot_v4.4.1-stable_linux.x86_64 --headless --path godot --import --quit
+
+      - name: Run Godot headless verification
+        run: /tmp/godot/Godot_v4.4.1-stable_linux.x86_64 --headless --path godot --script ../tests/godot_headless_verify.gd --quit
+
+      - name: Boot main scene
+        run: /tmp/godot/Godot_v4.4.1-stable_linux.x86_64 --headless --path godot --quit
