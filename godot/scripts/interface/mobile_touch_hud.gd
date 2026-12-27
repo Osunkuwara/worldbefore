@@ -65,7 +65,10 @@ func set_context_prompt(prompt: String) -> void:
 	if _context_label != null:
 		_context_label.text = prompt
 	if _interact_btn != null:
-		_interact_btn.visible = (prompt != "")
+		var can_interact: bool = prompt != ""
+		_interact_btn.disabled = not can_interact
+		_interact_btn.modulate.a = 1.0 if can_interact else 0.0
+		_interact_btn.mouse_filter = Control.MOUSE_FILTER_STOP if can_interact else Control.MOUSE_FILTER_IGNORE
 
 
 func close_all_panels() -> void:
@@ -80,6 +83,7 @@ func close_all_panels() -> void:
 		world_map_panel.visible = false
 	if activities_inventory_panel != null:
 		activities_inventory_panel.visible = false
+	_sync_play_controls()
 
 
 func is_any_panel_open() -> bool:
@@ -102,30 +106,35 @@ func open_dialogue(agent: NPCAgent) -> void:
 	close_all_panels()
 	if dialogue_panel != null:
 		dialogue_panel.open_for_npc(agent)
+	_sync_play_controls()
 
 
 func open_market(territory_id: String = "") -> void:
 	close_all_panels()
 	if marketplace_panel != null:
 		marketplace_panel.open_market(territory_id)
+	_sync_play_controls()
 
 
 func open_atlas_tab(tab_index: int = 0) -> void:
 	close_all_panels()
 	if atlas_journal_panel != null:
 		atlas_journal_panel.open_tab(tab_index)
+	_sync_play_controls()
 
 
 func open_map_tab(tab_index: int = 0) -> void:
 	close_all_panels()
 	if world_map_panel != null:
 		world_map_panel.open_map(tab_index)
+	_sync_play_controls()
 
 
 func open_activities_tab(tab_index: int = 0) -> void:
 	close_all_panels()
 	if activities_inventory_panel != null:
 		activities_inventory_panel.open_tab(tab_index)
+	_sync_play_controls()
 
 
 func show_modal(title: String, body_text: String, buttons: Array = []) -> void:
@@ -145,11 +154,13 @@ func show_modal(title: String, body_text: String, buttons: Array = []) -> void:
 			btn.pressed.connect(cb)
 		_modal_actions.add_child(btn)
 	_modal_panel.visible = true
+	_sync_play_controls()
 
 
 func hide_modal() -> void:
 	if _modal_panel != null:
 		_modal_panel.visible = false
+	_sync_play_controls()
 
 
 func _build_hud() -> void:
@@ -252,7 +263,9 @@ func _build_hud() -> void:
 	_interact_btn = Button.new()
 	_interact_btn.text = "Interact"
 	_interact_btn.custom_minimum_size = Vector2(150, 48)
-	_interact_btn.visible = false
+	_interact_btn.disabled = true
+	_interact_btn.modulate.a = 0.0
+	_interact_btn.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_interact_btn.pressed.connect(func(): request_interact.emit())
 	r_grid.add_child(_interact_btn)
 
@@ -316,20 +329,24 @@ func _build_panels() -> void:
 	dialogue_panel = DialoguePanel.new()
 	dialogue_panel.name = "DialoguePanel"
 	dialogue_panel.open_market_requested.connect(func(): open_market(""))
+	dialogue_panel.closed.connect(_sync_play_controls)
 	add_child(dialogue_panel)
 
 	marketplace_panel = MarketplacePanel.new()
 	marketplace_panel.name = "MarketplacePanel"
+	marketplace_panel.closed.connect(_sync_play_controls)
 	add_child(marketplace_panel)
 
 	atlas_journal_panel = AtlasJournalPanel.new()
 	atlas_journal_panel.name = "AtlasJournalPanel"
+	atlas_journal_panel.closed.connect(_sync_play_controls)
 	add_child(atlas_journal_panel)
 
 	world_map_panel = WorldMapPanel.new()
 	world_map_panel.name = "WorldMapPanel"
 	world_map_panel.travel_territory_requested.connect(func(tid: String): request_travel.emit(tid))
 	world_map_panel.travel_district_requested.connect(func(did: String, enter_int: bool): request_district_travel.emit(did, enter_int))
+	world_map_panel.closed.connect(_sync_play_controls)
 	add_child(world_map_panel)
 
 	activities_inventory_panel = ActivitiesInventoryPanel.new()
@@ -340,6 +357,7 @@ func _build_panels() -> void:
 	activities_inventory_panel.load_slot_requested.connect(func(slot_index: int): request_load_slot.emit(slot_index))
 	activities_inventory_panel.trigger_event_requested.connect(func(eid: String): request_trigger_event.emit(eid))
 	activities_inventory_panel.background_change_requested.connect(func(bg: String): request_background_change.emit(bg))
+	activities_inventory_panel.closed.connect(_sync_play_controls)
 	add_child(activities_inventory_panel)
 
 
@@ -349,6 +367,16 @@ func _add_util_btn(parent: Control, label: String, cb: Callable) -> void:
 	b.custom_minimum_size = Vector2(72, 44)
 	b.pressed.connect(cb)
 	parent.add_child(b)
+
+
+func _sync_play_controls() -> void:
+	var show_controls: bool = not is_any_panel_open()
+	if _left_cluster != null:
+		_left_cluster.visible = show_controls
+	if _right_cluster != null:
+		_right_cluster.visible = show_controls
+	if _context_label != null:
+		_context_label.visible = show_controls
 
 
 func _touch_hits_blocking_ui(pos: Vector2) -> bool:

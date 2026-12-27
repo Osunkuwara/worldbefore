@@ -34,7 +34,7 @@
 - Installed OpenJDK 17, Android SDK Platform 34 / Build-Tools 34.0.0, and official Godot 4.4.1 export templates on this host. These tools stay outside the repository.
 - Updated `godot/export_presets.cfg` for a signed debug APK: package `com.theworldbefore.game`, version `0.4.0-m4-debug` (code 4), ARM64 + ARMv7, `permissions/internet=false`.
 - Built `the-world-before-debug.apk` with official `Godot 4.4.1.stable.official.49a5bc7b6`. `apksigner verify` passed (v1/v2/v3). Manifest has no INTERNET permission. Debug keystore was generated locally and is not committed.
-- Desktop landscape check of the HUD found undersized tap targets, a crowded one-row utility bar, look-drag starting on action buttons, and mystery-tab text overlapping hypothesis buttons. Those were tightened. Save-slot buttons remained visible and usable.
+- Desktop landscape check of the HUD found undersized tap targets, a crowded one-row utility bar, look-drag starting on action buttons, mystery-tab text overlapping hypothesis buttons, Interact shifting Sprint/Jump, and action buttons showing through dialogue. Those were tightened. Save-slot buttons remained visible and usable.
 - Added `godot/icon.png` so the Android export no longer falls back to the default Godot icon.
 
 ## Verification (this session)
