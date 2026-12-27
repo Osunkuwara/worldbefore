@@ -58,7 +58,7 @@ func _build_ui() -> void:
 	header.add_child(title)
 	var close_btn := Button.new()
 	close_btn.text = "Close"
-	close_btn.custom_minimum_size = Vector2(76, 36)
+	close_btn.custom_minimum_size = Vector2(88, 44)
 	close_btn.pressed.connect(close_panel)
 	header.add_child(close_btn)
 
@@ -142,10 +142,10 @@ func refresh_all() -> void:
 		pin.anchor_right = nx
 		pin.anchor_top = ny
 		pin.anchor_bottom = ny
-		pin.offset_left = -46
-		pin.offset_right = 46
-		pin.offset_top = -16
-		pin.offset_bottom = 16
+		pin.offset_left = -50
+		pin.offset_right = 50
+		pin.offset_top = -22
+		pin.offset_bottom = 22
 		pin.pressed.connect(func():
 			close_panel()
 			travel_territory_requested.emit(tid)
@@ -175,7 +175,7 @@ func refresh_all() -> void:
 		var tbtn := Button.new()
 		tbtn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		tbtn.text = ("Currently Here: " if is_cur else "Travel → ") + str(t.get("primary_hub_name", tid))
-		tbtn.custom_minimum_size = Vector2(0, 36)
+		tbtn.custom_minimum_size = Vector2(0, 44)
 		tbtn.pressed.connect(func():
 			close_panel()
 			travel_territory_requested.emit(tid)
@@ -187,7 +187,7 @@ func refresh_all() -> void:
 			var o_vis: bool = has_node("/root/GlobalTravelManager") and GlobalTravelManager.unlocked_outer_interiors.has(o_int_id)
 			var ibtn := Button.new()
 			ibtn.text = "Interior ✓" if o_vis else "Enter"
-			ibtn.custom_minimum_size = Vector2(88, 36)
+			ibtn.custom_minimum_size = Vector2(96, 44)
 			ibtn.pressed.connect(func():
 				close_panel()
 				travel_district_requested.emit("outer_" + tid, true)
@@ -218,10 +218,10 @@ func refresh_all() -> void:
 		dpin.anchor_right = dx
 		dpin.anchor_top = dy
 		dpin.anchor_bottom = dy
-		dpin.offset_left = -44
-		dpin.offset_right = 44
-		dpin.offset_top = -15
-		dpin.offset_bottom = 15
+		dpin.offset_left = -48
+		dpin.offset_right = 48
+		dpin.offset_top = -22
+		dpin.offset_bottom = 22
 		dpin.pressed.connect(func():
 			close_panel()
 			travel_district_requested.emit(did, false)
@@ -238,7 +238,7 @@ func refresh_all() -> void:
 		var d_go := Button.new()
 		d_go.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		d_go.text = "%s (%s)" % [dname, landmark]
-		d_go.custom_minimum_size = Vector2(0, 36)
+		d_go.custom_minimum_size = Vector2(0, 44)
 		d_go.pressed.connect(func():
 			close_panel()
 			travel_district_requested.emit(did, false)
@@ -247,7 +247,7 @@ func refresh_all() -> void:
 
 		var d_int := Button.new()
 		d_int.text = "Interior ✓" if visited else "Enter"
-		d_int.custom_minimum_size = Vector2(88, 36)
+		d_int.custom_minimum_size = Vector2(96, 44)
 		d_int.pressed.connect(func():
 			close_panel()
 			travel_district_requested.emit(did, true)

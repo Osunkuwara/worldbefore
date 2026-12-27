@@ -51,7 +51,7 @@ func _build_ui() -> void:
 	header.add_child(title)
 	var close_btn := Button.new()
 	close_btn.text = "Close"
-	close_btn.custom_minimum_size = Vector2(76, 36)
+	close_btn.custom_minimum_size = Vector2(88, 44)
 	close_btn.pressed.connect(close_panel)
 	header.add_child(close_btn)
 
@@ -151,7 +151,7 @@ func _refresh_inventory() -> void:
 		var b := Button.new()
 		b.text = str(bg[1])
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.custom_minimum_size = Vector2(0, 36)
+		b.custom_minimum_size = Vector2(0, 44)
 		b.pressed.connect(func():
 			background_change_requested.emit(bg_id)
 			refresh_all()
@@ -197,7 +197,7 @@ func _refresh_activities() -> void:
 		row.add_child(lbl)
 
 		var btn := Button.new()
-		btn.custom_minimum_size = Vector2(104, 36)
+		btn.custom_minimum_size = Vector2(112, 44)
 		if status == "available":
 			btn.text = "Accept"
 			btn.pressed.connect(func():
@@ -266,7 +266,7 @@ func _refresh_settings() -> void:
 	for item in entries:
 		var b := Button.new()
 		b.text = str(item["label"])
-		b.custom_minimum_size = Vector2(0, 38)
+		b.custom_minimum_size = Vector2(0, 44)
 		var cb: Callable = item["cb"]
 		b.pressed.connect(cb)
 		_settings_box.add_child(b)

@@ -1,7 +1,7 @@
 # MILESTONE 4 PROGRESS — THE WORLD BEFORE
 **Updated:** 2026-12-27 (UTC)  
 **Baseline:** Milestone 3 complete (headless-verified on the original ARM64 host).  
-**Milestone 4 status:** In progress. Previous M4 hooks were re-verified on Godot 4.4.1 x86_64 headless; this batch activates multi-slot saves, GLB collision, and weather-linked civic rumours.
+**Milestone 4 status:** In progress. Multi-slot saves, GLB collision, and weather rumours are on `main`. This batch prepares Android export and produces a signed debug APK.
 
 ## Previously landed (re-verified this session)
 1. **GLB overrides** — optional PackedScene replacement with procedural fallback (`architectural_grammar_engine.gd`, commented First City registrations).
@@ -27,21 +27,32 @@
    - Hourly weather nudges active-territory harvest, soil, and water (`highland_rain` +, `dust_haze` −).
    - NPC “rumour” replies append a civic/weather note from `CivilisationSim.get_civic_rumour_note()`.
 
+## Previous verification (merged Milestone 4 batch)
+- Python QA 29/29, Godot headless 29/29, import EXIT 0 on official Godot 4.4.1 x86_64.
+
+## Android export prep (T-018)
+- Installed OpenJDK 17, Android SDK Platform 34 / Build-Tools 34.0.0, and official Godot 4.4.1 export templates on this host. These tools stay outside the repository.
+- Updated `godot/export_presets.cfg` for a signed debug APK: package `com.theworldbefore.game`, version `0.4.0-m4-debug` (code 4), ARM64 + ARMv7, `permissions/internet=false`.
+- Built `the-world-before-debug.apk` with official `Godot 4.4.1.stable.official.49a5bc7b6`. `apksigner verify` passed (v1/v2/v3). Manifest has no INTERNET permission. Debug keystore was generated locally and is not committed.
+- Desktop landscape check of the HUD found undersized tap targets, a crowded one-row utility bar, look-drag starting on action buttons, and mystery-tab text overlapping hypothesis buttons. Those were tightened. Save-slot buttons remained visible and usable.
+- Added `godot/icon.png` so the Android export no longer falls back to the default Godot icon.
+
 ## Verification (this session)
-- `./tools/godot/godot --headless --path godot --import --quit` — **EXIT 0**. Godot also printed `Unable to open Android 'build-tools' directory.` because the Android SDK is not installed; import still completed.
-- `python3 tests/run_qa_audit.py` — **29 / 29 PASSED** (script now resolves the repo root; legacy `~/the-world-before` remains a fallback).
-- `./tools/godot/godot --headless --path godot --script ../tests/godot_headless_verify.gd --quit` — **29 / 29 PASSED, 0 failed**.
-- `./tools/godot/godot --headless --path godot --quit` — **EXIT 0**.
+- `python3 tests/run_qa_audit.py` — **29 / 29 PASSED**
+- `godot --headless --path godot --import --quit` — **EXIT 0**
+- `godot --headless --path godot --script ../tests/godot_headless_verify.gd --quit` — **29 / 29 PASSED, 0 failed**
+- Debug APK export — **EXIT 0**, signed, aligned, 53 MB
 
 ## Not tested
-- Android APK export, physical device play, GPU visual/touch QA of the new save-slot buttons.
+- Physical Android install, launch, FPS, thermals, audio, and touch on a real phone or tablet. No device or emulator was attached (`adb devices` empty; this host has no `/dev/kvm`).
+- Interactive confirmation that a player’s real on-device `user://` save survives upgrade.
 - Authored Blender/Krita landmark GLBs (none in repo; example registrations remain commented out).
-- Interactive confirmation that a player’s real on-device `user://` save survives upgrade (headless used a synthetic v3 Slot 0 file and confirmed backup + migration).
+- Store signing or any public release.
 
 ## Protected decisions
 Offline-first, non-combat, honest labelling, Android-first: unchanged. Named NPC counts remain 30 First City + 12 regional.
 
 ## Next
+- Physical Android hardware playtest (T-019).
 - Author GLB landmarks and enable the commented overrides (needs art assets + import check).
-- Android export prep and hardware playtest.
 - Optional: slot delete/rename, if requested.

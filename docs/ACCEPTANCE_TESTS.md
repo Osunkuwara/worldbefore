@@ -17,7 +17,7 @@ Every test maps to automated checks in `tests/run_qa_audit.py` (`QA-01..29`), `t
 | AT-12 | Audio | 7 offline regional `.ogg` loops + 3 `.wav` SFX cues, crossfade & dummy-driver safe | `QA-22`, `QA-25`, Headless | Pass (193.0 KB) |
 | AT-13 | Save | Schema `v4` offline JSON round-trip, 3 slots, `v0->v4` migration, Slot 0 path preserved | `QA-12`, `QA-18`, `QA-28`, Headless | Pass (headless; device upgrade of a real player save not re-tested) |
 | AT-14 | Disk Budget | Total M3 new binary assets under 5 MB | `QA-26` | Pass (502.5 KB / 0.49 MB) |
-| AT-15 | Android APK | Build signed/debug APK using Godot export templates & Android SDK | Manual / Device | Pending (SDK not installed) |
+| AT-15 | Android APK | Build signed/debug APK using Godot export templates & Android SDK | Manual / Device | Debug APK built and signature-verified; device install pending |
 | AT-16 | Hardware | Playtest on low-end & mid-range Android devices (30/60 FPS, audio, touch) | Physical Device | Pending |
 | AT-17 | Visual QA | Interactive GPU visual/aural inspection of PBR textures, lighting & soundscapes | GPU Playtest | Pending |
 | AT-18 | GLB collision | Override collision generated; missing GLB keeps procedural colliders | `QA-27`, Headless | Pass (QA cube fixture; no authored landmark GLBs) |

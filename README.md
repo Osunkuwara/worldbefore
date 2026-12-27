@@ -1,6 +1,6 @@
 # THE WORLD BEFORE
 **Subtitle:** A Civilization Lost to History  
-**Status:** Milestone 4 in progress (Godot 4.4.1 headless-verified for the current batch; Android APK & physical device testing pending)
+**Status:** Milestone 4 in progress (Godot 4.4.1 headless-verified; signed debug APK built; physical device testing pending)
 
 > *Do not simply show players what the old world looked like. Allow them to experience what it was like to live there.*
 
@@ -25,7 +25,13 @@ python3 tests/run_qa_audit.py                                                   
 ./tools/godot/godot --headless --path godot --quit                              # EXIT 0
 ```
 
+## Android debug export
+A signed debug APK can be produced with official Godot 4.4.1, OpenJDK 17, and Android SDK 34. The debug keystore and APK stay out of this repository.
+
+```bash
+./tools/godot/godot --headless --path godot --export-debug "Android Offline Debug" ../build/the-world-before-debug.apk
+```
+
 ## Pending (Not Yet Tested)
-- Android APK export (requires JDK, Android SDK, Godot 4.4.1 export templates; monitor disk space — `/` currently has ~4.5 GB free).
-- Physical Android hardware testing (low-end & mid-range FPS, thermals, real audio, touch controls).
-- Interactive GPU visual/aural playtest.
+- Physical Android hardware testing (install, launch, low-end & mid-range FPS, thermals, real audio, touch controls).
+- Interactive GPU visual/aural playtest of textures, lighting, and soundscapes.
