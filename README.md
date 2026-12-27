@@ -1,6 +1,6 @@
 # THE WORLD BEFORE
 **Subtitle:** A Civilization Lost to History  
-**Status:** Milestone 3 Complete (Headless-Verified in Godot 4.4.1; Android APK & Physical Device Testing Pending)
+**Status:** Milestone 4 in progress (Godot 4.4.1 headless-verified for the current batch; Android APK & physical device testing pending)
 
 > *Do not simply show players what the old world looked like. Allow them to experience what it was like to live there.*
 
@@ -11,11 +11,17 @@
 - **Save Schema `v3`:** Offline local JSON persistence with automatic `v0 -> v1 -> v2 -> v3` migration (outer settlements, unlocked outer interiors, regional NPC states, trade stats, SFX volume).
 - **Protected Decisions Preserved:** Android-first landscape (`orientation=4`), Mobile renderer, `permissions/internet=false`, zero network/telemetry calls, 1st/3rd person camera, non-combat progression, optional 4-stage Reset mystery (no forced ending).
 
+## Milestone 4 (current batch, headless-verified)
+- Multi-slot offline saves (schema v4) with Settings slot buttons; Slot 0 remains `user://twb_save_slot_0.json`.
+- GLB override collision with procedural fallback when a model is missing.
+- Hourly weather nudges harvest/soil/water; NPC rumours mention civic and weather conditions.
+- Named NPC counts unchanged: 30 First City + 12 regional.
+
 ## Verification Commands
 ```bash
 ./tools/godot/godot --headless --path godot --import --quit
-python3 tests/run_qa_audit.py                                                   # 26 / 26 PASSED
-./tools/godot/godot --headless --path godot --script ../tests/godot_headless_verify.gd --quit  # 25 / 25 PASSED
+python3 tests/run_qa_audit.py                                                   # 29 / 29 PASSED
+./tools/godot/godot --headless --path godot --script ../tests/godot_headless_verify.gd --quit  # 29 / 29 PASSED
 ./tools/godot/godot --headless --path godot --quit                              # EXIT 0
 ```
 

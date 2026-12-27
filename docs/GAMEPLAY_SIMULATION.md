@@ -48,6 +48,8 @@ Every entry in `godot/data/named_npcs.json` carries:
 - **Optional Reset Mystery (`reset_mystery_system.gd`):** 9 curated clues in `godot/data/mystery_clues.json` spanning all 5 mystery layers and supporting **3 competing interpretations** (`great_discontinuity`, `deliberate_erasure`, `lost_continuum`). Tracks evidence balance neutrally — never forces an ending, never locks exploration.
 
 ## 6. Offline Save / Load
-- Path: `user://twb_save_slot_0.json` (overrideable for automated testing).
-- Schema version: `1` with explicit `migrate_save_data(data, from_version)` pipeline.
+- Default path: `user://twb_save_slot_0.json` (Slot 1). Additional slots: `user://twb_save_slot_1.json`, `user://twb_save_slot_2.json`.
+- Schema version: `4` with explicit `migrate_save_data(data, from_version)` pipeline (`v0 -> v1 -> v2 -> v3 -> v4`).
+- Existing Slot 0 files stay in place. The first v4 overwrite copies a pre-v4 file to `user://twb_save_slot_N.pre_v4_backup.json`.
+- Settings panel exposes mobile-sized Save/Load buttons per slot.
 - Persists: player transform, camera mode, background, coins, inventory, discoveries, Atlas unlocks, journal, Reset clues/stance, current territory, in-game clock & weather, HUD control layout offsets, graphics/audio settings, and all 7 territories' civilisation sim states.

@@ -17,6 +17,7 @@ var regional_modifiers: Dictionary = {} # tid -> {caravan_pulse, supply_bias}
 var active_territory_id: String = "terraced_kingdoms"
 var macro_tick_accumulator: float = 0.0
 var sim_hours_elapsed: int = 0
+var current_weather: String = "clear"
 
 
 func _ready() -> void:
@@ -51,6 +52,78 @@ func load_defaults() -> void:
 func set_active_territory(territory_id: String) -> void:
 	if states.has(territory_id):
 		active_territory_id = territory_id
+
+
+func set_weather_context(weather_id: String) -> void:
+	if weather_id != "":
+		current_weather = weather_id
+
+
+## Modest hourly weather coupling for the active territory only.
+## Rain slightly restores harvest/soil; dust haze dries them. Values stay small
+## so authored events such as poor_harvest remain the dominant shocks.
+func apply_weather_effects(weather_id: String = "", territory_id: String = "") -> Dictionary:
+	var wid: String = weather_id if weather_id != "" else current_weather
+	set_weather_context(wid)
+	var tid: String = territory_id if territory_id != "" else active_territory_id
+	if not states.has(tid):
+		return {"ok": false, "territory_id": tid}
+	var st: Dictionary = states[tid]
+	var env: Dictionary = st["environment"]
+	var inf: Dictionary = st["infrastructure"]
+	var harvest_delta: float = 0.0
+	var soil_delta: float = 0.0
+	var water_delta: float = 0.0
+	match wid:
+		"highland_rain":
+			harvest_delta = 0.8
+			soil_delta = 0.35
+			water_delta = 0.25
+		"mist":
+			harvest_delta = 0.25
+			soil_delta = 0.10
+		"dust_haze":
+			harvest_delta = -0.7
+			soil_delta = -0.30
+			water_delta = -0.20
+		"breeze":
+			harvest_delta = 0.05
+		_:
+			harvest_delta = 0.0
+	env["harvest_yield"] = clamp(float(env["harvest_yield"]) + harvest_delta, 10.0, 100.0)
+	env["soil_health"] = clamp(float(env["soil_health"]) + soil_delta, 10.0, 100.0)
+	inf["water_conduits"] = clamp(float(inf["water_conduits"]) + water_delta, 10.0, 100.0)
+	territory_state_updated.emit(tid, st)
+	return {
+		"ok": true,
+		"territory_id": tid,
+		"weather": wid,
+		"harvest_yield": float(env["harvest_yield"]),
+		"soil_health": float(env["soil_health"]),
+	}
+
+
+func get_civic_rumour_note(territory_id: String = "") -> String:
+	var tid: String = territory_id if territory_id != "" else active_territory_id
+	var st: Dictionary = states.get(tid, {})
+	if st.is_empty():
+		return "The weather is %s." % current_weather.replace("_", " ")
+	var food: float = float(st["economy"]["food_supply"])
+	var unrest: float = float(st["social_political"]["unrest"])
+	var harvest: float = float(st["environment"]["harvest_yield"])
+	var weather_label: String = current_weather.replace("_", " ")
+	var note: String = "The sky is %s." % weather_label
+	if food < 55.0:
+		note += " Granaries are tight and stallholders watch every sack."
+	elif harvest < 50.0:
+		note += " The last harvest still looks thin on the terraces."
+	elif food > 80.0:
+		note += " The granaries look comfortable this week."
+	if unrest > 35.0:
+		note += " People in the squares sound uneasy."
+	elif unrest < 18.0:
+		note += " The district feels settled."
+	return note
 
 
 func get_territory_state(territory_id: String) -> Dictionary:
@@ -246,6 +319,7 @@ func serialize() -> Dictionary:
 	return {
 		"active_territory_id": active_territory_id,
 		"sim_hours_elapsed": sim_hours_elapsed,
+		"current_weather": current_weather,
 		"states": states.duplicate(true),
 		"regional_modifiers": regional_modifiers.duplicate(true),
 	}
@@ -254,6 +328,7 @@ func serialize() -> Dictionary:
 func deserialize(data: Dictionary) -> void:
 	active_territory_id = str(data.get("active_territory_id", active_territory_id))
 	sim_hours_elapsed = int(data.get("sim_hours_elapsed", 0))
+	current_weather = str(data.get("current_weather", current_weather))
 	if data.has("states") and typeof(data["states"]) == TYPE_DICTIONARY:
 		states = data["states"].duplicate(true)
 	if data.has("regional_modifiers") and typeof(data["regional_modifiers"]) == TYPE_DICTIONARY:

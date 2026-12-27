@@ -1,32 +1,47 @@
 # MILESTONE 4 PROGRESS — THE WORLD BEFORE
-**Updated:** 2026-12-27 (UTC+2 / SAST)  
+**Updated:** 2026-12-27 (UTC)  
 **Baseline:** Milestone 3 complete (headless-verified on the original ARM64 host).  
-**Milestone 4 status:** Started. Changes below are implemented; **Godot runtime verification is pending.**
+**Milestone 4 status:** In progress. Previous M4 hooks were re-verified on Godot 4.4.1 x86_64 headless; this batch activates multi-slot saves, GLB collision, and weather-linked civic rumours.
 
-## Completed
-1. **GLB overrides**
-   - `architectural_grammar_engine.gd`: added `glb_overrides` registry, `register_glb_override()`, `unregister_glb_override()`, `get_glb_override_path()`. `build_structure()` instantiates a registered GLB only if `ResourceLoader.exists()` and it loads as a `PackedScene`; otherwise the procedural building is unchanged. The override is parented under the usual root so interiors/portals still attach.
-   - Note: the override path was **not** present in the archived Milestone 3 source, so it was added here.
-   - `first_city_builder.gd`: `_register_glb_overrides()` called at the start of `build_all()`, with 3 example landmark overrides (`Landmark_grand_square`, `Landmark_knowledge_district`, `Landmark_gardens`) **commented out** because no GLB files exist.
-   - Usage documented in `docs/GLB_OVERRIDES.md`.
-2. **Branching NPC dialogue**
-   - `named_npcs.json`: `npc_01` (Damaris Osei) gained branch `branch_water_shares` with follow-ups `branch_water_shares_dispute` and `branch_water_shares_grain`; `npc_17` (Dr. Zainab Haddad) gained branch `branch_redacted_folios` with follow-ups `branch_redacted_folios_reading` and `branch_redacted_folios_sealed`.
-   - Counts unchanged: 30 First City NPCs + 12 regional NPCs.
-   - `npc_agent.gd`: `build_dialogue_options()` appends authored branches, and follow-ups once the parent branch was asked; new `find_dialogue_branch()`.
-   - `dialogue_panel.gd`: unknown topic ids resolve against authored branches; a follow-up only answers after its parent was asked. Relationship gain applies once per branch (dialogue flags, already saved in `npc_states`).
-3. **Multi-slot save stub (v4)**
-   - `save_manager.gd`: documented stub with `PLANNED_SCHEMA_VERSION_V4 = 4`, `MULTI_SLOT_COUNT = 3`, `get_slot_path()` and `list_save_slots()`. Active `CURRENT_SCHEMA_VERSION` remains 3 and the default path remains `user://twb_save_slot_0.json`.
+## Previously landed (re-verified this session)
+1. **GLB overrides** — optional PackedScene replacement with procedural fallback (`architectural_grammar_engine.gd`, commented First City registrations).
+2. **Branching NPC dialogue** — `npc_01` and `npc_17` authored branches; follow-ups gated on parent flags. Counts unchanged: 30 + 12.
+3. **Multi-slot save stub** — path/listing helpers only; schema stayed v3 until this batch.
 
-## Verification
-- `python3 tests/run_qa_audit.py` — **26 / 26 PASSED** (run from this Milestone 4 tree; the script reads `~/the-world-before`).
-- JSON parse + NPC counts: `named_npcs.json` 30, `outer_territory_npcs.json` 12; branches present on `npc_01` and `npc_17` only.
-- Static bracket/indentation balance on the 5 edited GDScript files: balanced. This is not a GDScript compile.
-- Godot 4.4.1 headless import/verification: **not run** in this session (bundled `tools/godot/godot` is an ARM64 binary; this host is x86_64).
+## Completed this batch
+1. **Godot 4.4.1 verification of the previous M4 tree**
+   - Official `Godot 4.4.1.stable.official.49a5bc7b6` Linux x86_64 binary.
+   - Before new feature work: import EXIT 0, Python QA 26/26, headless 25/25.
+2. **Multi-slot saves (schema v4)**
+   - Active schema is v4. Default path remains `user://twb_save_slot_0.json` (Slot 1).
+   - Slots: `twb_save_slot_0.json` … `twb_save_slot_2.json`. Active slot stored in `user://twb_active_slot.json`.
+   - Load migrates v0→v1→v2→v3→v4 in memory.
+   - First v4 overwrite of a pre-v4 managed slot copies the original bytes to `*.pre_v4_backup.json` and never deletes that backup.
+   - Settings panel lists 3 slots with 44px Save/Load buttons, empty/corrupt/migration labels.
+3. **GLB override collision**
+   - Authored `StaticBody3D` / `-col` / `-convcol` / `-colonly` meshes are kept.
+   - If a loaded override has no colliders, solid buildings get a spec box; hollow landmarks get the same walkable wall/floor/roof boxes as the procedural shell.
+   - Missing or unloadable GLB still builds the procedural structure with its original colliders.
+   - No authored landmark GLBs ship with the project. A 776-byte cube fixture is used only by headless QA (`tests/fixtures/qa_collision_cube.glb`).
+4. **Modest simulation / dialogue depth**
+   - Hourly weather nudges active-territory harvest, soil, and water (`highland_rain` +, `dust_haze` −).
+   - NPC “rumour” replies append a civic/weather note from `CivilisationSim.get_civic_rumour_note()`.
+
+## Verification (this session)
+- `./tools/godot/godot --headless --path godot --import --quit` — **EXIT 0**. Godot also printed `Unable to open Android 'build-tools' directory.` because the Android SDK is not installed; import still completed.
+- `python3 tests/run_qa_audit.py` — **29 / 29 PASSED** (script now resolves the repo root; legacy `~/the-world-before` remains a fallback).
+- `./tools/godot/godot --headless --path godot --script ../tests/godot_headless_verify.gd --quit` — **29 / 29 PASSED, 0 failed**.
+- `./tools/godot/godot --headless --path godot --quit` — **EXIT 0**.
+
+## Not tested
+- Android APK export, physical device play, GPU visual/touch QA of the new save-slot buttons.
+- Authored Blender/Krita landmark GLBs (none in repo; example registrations remain commented out).
+- Interactive confirmation that a player’s real on-device `user://` save survives upgrade (headless used a synthetic v3 Slot 0 file and confirmed backup + migration).
 
 ## Protected decisions
-Offline-first (no network calls added), non-combat, honest labelling, Android-first: unchanged.
+Offline-first, non-combat, honest labelling, Android-first: unchanged. Named NPC counts remain 30 First City + 12 regional.
 
 ## Next
-- Run Godot 4.4.1 headless import + `tests/godot_headless_verify.gd`.
-- Author GLB landmarks, add collision, enable overrides.
-- Activate multi-slot saves with HUD selection and `v3 -> v4` migration.
+- Author GLB landmarks and enable the commented overrides (needs art assets + import check).
+- Android export prep and hardware playtest.
+- Optional: slot delete/rename, if requested.

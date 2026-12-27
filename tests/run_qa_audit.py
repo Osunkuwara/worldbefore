@@ -7,7 +7,9 @@ import re
 import sys
 import tempfile
 
-ROOT = os.path.expanduser("~/the-world-before")
+_SCRIPT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+_LEGACY_ROOT = os.path.expanduser("~/the-world-before")
+ROOT = _SCRIPT_ROOT if os.path.isdir(os.path.join(_SCRIPT_ROOT, "godot")) else _LEGACY_ROOT
 GODOT = os.path.join(ROOT, "godot")
 
 results = []
@@ -241,7 +243,19 @@ try:
         roundtrip_ok = (json.load(tf) == sample_save)
 finally:
     os.remove(tpath2)
-record("QA-12", "Offline save schema v3 JSON round-trip integrity", roundtrip_ok)
+sample_save["schema_version"] = 4
+sample_save["slot_index"] = 0
+sample_save["slot_label"] = "Slot 1"
+sample_save["saved_at_iso"] = "2026-12-27T00:00:00"
+with tempfile.NamedTemporaryFile("w+", suffix=".json", delete=False) as tf:
+    json.dump(sample_save, tf)
+    tpath3 = tf.name
+try:
+    with open(tpath3, "r", encoding="utf-8") as tf:
+        roundtrip_ok = (json.load(tf) == sample_save)
+finally:
+    os.remove(tpath3)
+record("QA-12", "Offline save schema v4 JSON round-trip integrity", roundtrip_ok)
 
 # QA-13 (M2): project.godot locks orientation=4 (sensor landscape), Mobile renderer, & LifeActivitiesSystem autoload
 with open(os.path.join(GODOT, "project.godot"), "r", encoding="utf-8") as f:
@@ -327,17 +341,23 @@ record("QA-17", "Non-combat progression invariant (zero combat XP/kill-count/dam
 # QA-18 (M2): save_manager.gd implements schema v2 and v1->v2 migration
 with open(os.path.join(GODOT, "scripts/save/save_manager.gd"), "r", encoding="utf-8") as f:
     save_src = f.read()
-save_v3_ok = (
-    "CURRENT_SCHEMA_VERSION: int = 3" in save_src and
+save_v4_ok = (
+    "CURRENT_SCHEMA_VERSION: int = 4" in save_src and
     "if v < 2:" in save_src and
     "if v < 3:" in save_src and
+    "if v < 4:" in save_src and
     '"visited_outer_settlements"' in save_src and
     '"unlocked_outer_interiors"' in save_src and
     '"regional_npc_states"' in save_src and
     '"trade_stats"' in save_src and
-    '"sfx_volume"' in save_src
+    '"sfx_volume"' in save_src and
+    "MULTI_SLOT_COUNT: int = 3" in save_src and
+    "save_slot(" in save_src and
+    "load_slot(" in save_src and
+    "pre_v4_backup" in save_src and
+    'DEFAULT_SAVE_PATH: String = "user://twb_save_slot_0.json"' in save_src
 )
-record("QA-18", "save_manager.gd implements schema v3 & v0->v1->v2->v3 migration", save_v3_ok)
+record("QA-18", "save_manager.gd implements schema v4, 3 slots, v0->v4 migration & legacy backup", save_v4_ok)
 
 # QA-19 (M2): mystery_clues.json v2 has 4 stages & 12 balanced clues across 3 interpretations
 stages = myst.get("stages", [])
@@ -475,6 +495,42 @@ record("QA-25", "M3 systems wired (AGE PBR+LOD, audio crossfade, trade ripple & 
 total_bin = aud_bytes + tex_bytes
 record("QA-26", "Total M3 binary asset footprint stays under 5 MB disk-safe budget",
        total_bin < 5_000_000, f"total={total_bin/1024:.1f} KB ({total_bin/1024/1024:.2f} MB)")
+
+# QA-27 (M4): GLB override collision helpers + procedural fallback preserved
+glb_ok = (
+    "ensure_glb_collision" in age_src and
+    "create_trimesh_shape" in age_src and
+    "hollow_fallback" in age_src and
+    "register_glb_override" in age_src and
+    "_instantiate_glb_override" in age_src
+)
+record("QA-27", "AGE GLB overrides generate collision and keep procedural fallback", glb_ok)
+
+# QA-28 (M4): mobile save-slot UI wired; NPC counts unchanged
+with open(os.path.join(GODOT, "scripts/interface/activities_inventory_panel.gd"), "r", encoding="utf-8") as f:
+    act_src = f.read()
+with open(os.path.join(GODOT, "scripts/interface/mobile_touch_hud.gd"), "r", encoding="utf-8") as f:
+    hud_src_m4 = f.read()
+slot_ui_ok = (
+    "Save Slot" in act_src and
+    "Load Slot" in act_src and
+    "save_slot_requested" in act_src and
+    "request_save_slot" in hud_src_m4 and
+    "list_save_slots" in act_src
+)
+named_count = len(parsed.get("named_npcs.json", {}).get("npcs", []))
+regional_count = len(parsed.get("outer_territory_npcs.json", {}).get("npcs", []))
+record("QA-28", "Mobile save/load slot UI wired; named NPC counts stay 30 + 12",
+       slot_ui_ok and named_count == 30 and regional_count == 12,
+       f"ui_ok={slot_ui_ok}, named={named_count}, regional={regional_count}")
+
+# QA-29 (M4): weather coupling + civic rumour notes
+with open(os.path.join(GODOT, "scripts/civilisation/civilisation_sim.gd"), "r", encoding="utf-8") as f:
+    civ_src_m4 = f.read()
+with open(os.path.join(GODOT, "scripts/interface/dialogue_panel.gd"), "r", encoding="utf-8") as f:
+    dlg_src = f.read()
+record("QA-29", "Weather effects couple into CivilisationSim and NPC rumour dialogue",
+       "apply_weather_effects" in civ_src_m4 and "get_civic_rumour_note" in civ_src_m4 and "get_civic_rumour_note" in dlg_src)
 
 passed = sum(1 for _, _, ok, _ in results if ok)
 total = len(results)
