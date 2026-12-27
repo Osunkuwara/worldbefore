@@ -5,6 +5,8 @@ extends PanelContainer
 
 signal save_requested()
 signal load_requested()
+signal save_slot_requested(slot_index: int)
+signal load_slot_requested(slot_index: int)
 signal trigger_event_requested(event_id: String)
 signal background_change_requested(bg_id: String)
 signal closed()
@@ -236,9 +238,11 @@ func _refresh_settings() -> void:
 	for ch in _settings_box.get_children():
 		ch.queue_free()
 
+	_add_save_slot_controls()
+
 	var entries: Array = [
-		{"label": "Save Game Offline (v3)", "cb": func(): save_requested.emit()},
-		{"label": "Load Game Offline", "cb": func(): load_requested.emit()},
+		{"label": "Save Active Slot Offline (v%d)" % SaveManager.CURRENT_SCHEMA_VERSION, "cb": func(): save_requested.emit(); refresh_all()},
+		{"label": "Load Active Slot Offline", "cb": func(): load_requested.emit(); refresh_all()},
 		{"label": "Graphics: Low (Battery Saver)", "cb": func(): SaveManager.apply_setting("graphics_preset", "low"); refresh_all()},
 		{"label": "Graphics: Medium (Balanced)", "cb": func(): SaveManager.apply_setting("graphics_preset", "medium"); refresh_all()},
 		{"label": "Graphics: High (Detail)", "cb": func(): SaveManager.apply_setting("graphics_preset", "high"); refresh_all()},
@@ -266,6 +270,60 @@ func _refresh_settings() -> void:
 		var cb: Callable = item["cb"]
 		b.pressed.connect(cb)
 		_settings_box.add_child(b)
+
+
+func _slot_summary(peek: Dictionary) -> String:
+	var slot_n: int = int(peek.get("slot", 0)) + 1
+	if not bool(peek.get("exists", false)):
+		return "Slot %d — Empty" % slot_n
+	if bool(peek.get("corrupt", false)):
+		return "Slot %d — Unreadable file" % slot_n
+	var terr: String = str(peek.get("territory_id", "")).replace("_", " ")
+	if terr == "":
+		terr = "Unknown place"
+	var day_n: int = int(peek.get("day_count", 0))
+	var coins: int = int(peek.get("coins", 0))
+	var schema_v: int = int(peek.get("schema_version", 0))
+	var mig: String = " · needs migration" if bool(peek.get("needs_migration", false)) else ""
+	var active: String = " · Active" if bool(peek.get("active", false)) else ""
+	return "Slot %d — Day %d · %s · %d CM · v%d%s%s" % [slot_n, day_n, terr.capitalize(), coins, schema_v, mig, active]
+
+
+func _add_save_slot_controls() -> void:
+	var header := Label.new()
+	header.text = "Offline Save Slots (local files only)"
+	header.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_settings_box.add_child(header)
+	if not has_node("/root/SaveManager"):
+		return
+	for peek in SaveManager.list_save_slots():
+		var slot_index: int = int(peek.get("slot", 0))
+		var summary := Label.new()
+		summary.text = _slot_summary(peek)
+		summary.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_settings_box.add_child(summary)
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 8)
+		_settings_box.add_child(row)
+		var save_btn := Button.new()
+		save_btn.text = "Save Slot %d" % (slot_index + 1)
+		save_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		save_btn.custom_minimum_size = Vector2(0, 44)
+		save_btn.pressed.connect(func():
+			save_slot_requested.emit(slot_index)
+			refresh_all()
+		)
+		row.add_child(save_btn)
+		var load_btn := Button.new()
+		load_btn.text = "Load Slot %d" % (slot_index + 1)
+		load_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		load_btn.custom_minimum_size = Vector2(0, 44)
+		load_btn.disabled = not bool(peek.get("exists", false)) or bool(peek.get("corrupt", false))
+		load_btn.pressed.connect(func():
+			load_slot_requested.emit(slot_index)
+			refresh_all()
+		)
+		row.add_child(load_btn)
 
 
 func _shift_controls_inward() -> void:

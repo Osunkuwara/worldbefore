@@ -8,6 +8,8 @@ signal request_travel(territory_id: String)
 signal request_district_travel(district_id: String, enter_interior: bool)
 signal request_save()
 signal request_load()
+signal request_save_slot(slot_index: int)
+signal request_load_slot(slot_index: int)
 signal request_trigger_event(event_id: String)
 signal request_background_change(bg_id: String)
 
@@ -308,6 +310,8 @@ func _build_panels() -> void:
 	activities_inventory_panel.name = "ActivitiesInventoryPanel"
 	activities_inventory_panel.save_requested.connect(func(): request_save.emit())
 	activities_inventory_panel.load_requested.connect(func(): request_load.emit())
+	activities_inventory_panel.save_slot_requested.connect(func(slot_index: int): request_save_slot.emit(slot_index))
+	activities_inventory_panel.load_slot_requested.connect(func(slot_index: int): request_load_slot.emit(slot_index))
 	activities_inventory_panel.trigger_event_requested.connect(func(eid: String): request_trigger_event.emit(eid))
 	activities_inventory_panel.background_change_requested.connect(func(bg: String): request_background_change.emit(bg))
 	add_child(activities_inventory_panel)

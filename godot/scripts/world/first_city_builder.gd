@@ -23,7 +23,8 @@ var district_centers: Dictionary = {}
 ## Keys are the structure names AGE receives ("Landmark_<district_id>" or
 ## "Neighbourhood_<district_id>_<0|1>"). The examples stay commented because no
 ## GLB files ship with the project yet; even if uncommented, a missing or
-## unloadable file falls back to the procedural AGE building. See docs/GLB_OVERRIDES.md.
+## unloadable file falls back to the procedural AGE building. Loaded overrides
+## receive collision via AGE.ensure_glb_collision(). See docs/GLB_OVERRIDES.md.
 func _register_glb_overrides() -> void:
 	# age.register_glb_override("Landmark_grand_square", "res://assets/models/council_rotunda.glb")
 	# age.register_glb_override("Landmark_knowledge_district", "res://assets/models/great_archive_reading_hall.glb")

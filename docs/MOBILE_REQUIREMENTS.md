@@ -21,7 +21,7 @@ All HUD controls are implemented in `godot/scripts/interface/mobile_touch_hud.gd
 
 ## 3. Offline, Battery & Storage Constraints
 - **Zero Network Permission:** Android export preset disables `INTERNET` permission entirely for v1.0 offline guarantee.
-- **Local Save Footprint:** Single compact JSON save file (< 250 KB expected in M1) under `user://`.
+- **Local Save Footprint:** Up to 3 compact JSON save slots under `user://` (`twb_save_slot_0.json` remains the original default).
 - **No Mandatory Downloads:** All core scenes, scripts, and JSON registries ship inside the APK/AAB package.
 - **Pause/Background Safety:** Auto-save hook triggers on `NOTIFICATION_APPLICATION_PAUSED` and `NOTIFICATION_WM_CLOSE_REQUEST`.
 

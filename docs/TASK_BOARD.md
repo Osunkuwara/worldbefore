@@ -34,5 +34,7 @@
 - [x] T-023 Expand 2 First City NPC dialogue entries (`npc_01` Damaris Osei, `npc_17` Dr. Zainab Haddad) with authored branching topics + follow-ups in `named_npcs.json`; wired into `NPCAgent`/`DialoguePanel` (counts unchanged: 30 + 12)
 - [x] T-024 Add multi-slot save stub for planned schema `v4` in `SaveManager` (slot path/listing helpers only; active schema stays `v3`)
 - [ ] T-025 Author actual GLB landmark models and enable the commented overrides (needs art assets + Godot import check)
-- [ ] T-026 Activate multi-slot saves (HUD slot selection, `v3 -> v4` migration) 
-- [ ] T-027 Run Godot 4.4.1 headless verification for Milestone 4 changes (not run yet: bundled engine binary is Linux ARM64, build host is x86_64)
+- [x] T-026 Activate multi-slot saves (HUD slot selection, `v3 -> v4` migration, Slot 0 path preserved, pre-v4 backup on first overwrite)
+- [x] T-027 Run Godot 4.4.1 headless verification for Milestone 4 changes (Linux x86_64 official 4.4.1; previous tree 25/25 then this batch 29/29)
+- [x] T-028 Add collision for GLB overrides (authored `-col` meshes or hollow/solid fallback) while keeping procedural fallback
+- [x] T-029 Couple hourly weather into active-territory harvest/soil/water and surface civic/weather notes in NPC rumour dialogue

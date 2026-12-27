@@ -141,7 +141,8 @@ func select_topic(topic_id: String) -> Dictionary:
 			var tid: String = str(d.get("territory_id", "terraced_kingdoms"))
 			var sim_text: String = CivilisationSim.get_summary_text(tid) if has_node("/root/CivilisationSim") else ""
 			var p_idx: float = CivilisationSim.get_price_index(tid) if has_node("/root/CivilisationSim") else 1.0
-			reply = "Trade stands around %.2fx normal rates right now. %s" % [p_idx, sim_text]
+			var civic_note: String = CivilisationSim.get_civic_rumour_note(tid) if has_node("/root/CivilisationSim") else ""
+			reply = "Trade stands around %.2fx normal rates right now. %s %s" % [p_idx, sim_text, civic_note]
 			if active_npc.record_dialogue_flag("asked_rumour"):
 				rel_delta = 2
 		"mystery":

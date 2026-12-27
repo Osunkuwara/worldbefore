@@ -1,14 +1,25 @@
 extends Node
-## Versioned offline local JSON save/load manager (schema v3) with clean v0->v1->v2->v3 migration.
+## Versioned offline local JSON save/load manager (schema v4).
+## Multi-slot layout keeps the original default file as Slot 1:
+##   user://twb_save_slot_0.json  (legacy default; never relocated)
+##   user://twb_save_slot_1.json
+##   user://twb_save_slot_2.json
+## Existing v0–v3 files migrate in memory on load. The first v4 overwrite of a
+## pre-v4 slot copies the original bytes to *.pre_v4_backup.json and never deletes it.
 
 signal save_completed(path: String, ok: bool)
 signal load_completed(path: String, ok: bool)
 signal settings_changed(settings: Dictionary)
+signal active_slot_changed(slot_index: int)
 
-const CURRENT_SCHEMA_VERSION: int = 3
+const CURRENT_SCHEMA_VERSION: int = 4
 const DEFAULT_SAVE_PATH: String = "user://twb_save_slot_0.json"
+const ACTIVE_SLOT_META_PATH: String = "user://twb_active_slot.json"
+const MULTI_SLOT_COUNT: int = 3
+const LEGACY_BACKUP_SUFFIX: String = ".pre_v4_backup.json"
 
 var save_path: String = DEFAULT_SAVE_PATH
+var active_slot: int = 0
 var settings: Dictionary = {
 	"graphics_preset": "medium",
 	"resolution_scale": 1.0,
@@ -27,6 +38,10 @@ var settings: Dictionary = {
 var last_saved_iso: String = ""
 
 
+func _ready() -> void:
+	_restore_active_slot()
+
+
 func get_default_settings() -> Dictionary:
 	return settings.duplicate(true)
 
@@ -36,6 +51,47 @@ func apply_setting(key: String, value: Variant) -> void:
 	if key == "resolution_scale" and is_inside_tree() and get_viewport() != null:
 		get_viewport().scaling_3d_scale = clampf(float(value), 0.5, 1.0)
 	settings_changed.emit(settings.duplicate(true))
+
+
+func get_slot_path(slot_index: int) -> String:
+	var idx: int = clampi(slot_index, 0, MULTI_SLOT_COUNT - 1)
+	return "user://twb_save_slot_%d.json" % idx
+
+
+func get_legacy_backup_path(slot_index: int) -> String:
+	return get_slot_path(slot_index).trim_suffix(".json") + LEGACY_BACKUP_SUFFIX
+
+
+func set_active_slot(slot_index: int) -> int:
+	active_slot = clampi(slot_index, 0, MULTI_SLOT_COUNT - 1)
+	save_path = get_slot_path(active_slot)
+	_persist_active_slot()
+	active_slot_changed.emit(active_slot)
+	return active_slot
+
+
+func _restore_active_slot() -> void:
+	active_slot = 0
+	save_path = DEFAULT_SAVE_PATH
+	if not FileAccess.file_exists(ACTIVE_SLOT_META_PATH):
+		return
+	var file: FileAccess = FileAccess.open(ACTIVE_SLOT_META_PATH, FileAccess.READ)
+	if file == null:
+		return
+	var parsed: Variant = JSON.parse_string(file.get_as_text())
+	file.close()
+	if typeof(parsed) != TYPE_DICTIONARY:
+		return
+	active_slot = clampi(int(parsed.get("active_slot", 0)), 0, MULTI_SLOT_COUNT - 1)
+	save_path = get_slot_path(active_slot)
+
+
+func _persist_active_slot() -> void:
+	var file: FileAccess = FileAccess.open(ACTIVE_SLOT_META_PATH, FileAccess.WRITE)
+	if file == null:
+		return
+	file.store_string(JSON.stringify({"active_slot": active_slot, "offline_only": true}))
+	file.close()
 
 
 func build_save_payload(extra_state: Dictionary = {}) -> Dictionary:
@@ -49,7 +105,10 @@ func build_save_payload(extra_state: Dictionary = {}) -> Dictionary:
 	var payload: Dictionary = {
 		"schema_version": CURRENT_SCHEMA_VERSION,
 		"saved_at_unix": int(Time.get_unix_time_from_system()),
+		"saved_at_iso": Time.get_datetime_string_from_system(),
 		"offline_only": true,
+		"slot_index": active_slot,
+		"slot_label": "Slot %d" % (active_slot + 1),
 		"settings": settings.duplicate(true),
 		"player": extra_state.get("player", {}),
 		"world": extra_state.get("world", {}),
@@ -71,7 +130,11 @@ func build_save_payload(extra_state: Dictionary = {}) -> Dictionary:
 
 func save_game(extra_state: Dictionary = {}, override_path: String = "") -> bool:
 	var target: String = override_path if override_path != "" else save_path
+	_backup_legacy_save_if_needed(target)
 	var payload: Dictionary = build_save_payload(extra_state)
+	if override_path == "":
+		payload["slot_index"] = active_slot
+		payload["slot_label"] = "Slot %d" % (active_slot + 1)
 	var text: String = JSON.stringify(payload, "\t")
 	var file: FileAccess = FileAccess.open(target, FileAccess.WRITE)
 	if file == null:
@@ -79,9 +142,14 @@ func save_game(extra_state: Dictionary = {}, override_path: String = "") -> bool
 		return false
 	file.store_string(text)
 	file.close()
-	last_saved_iso = Time.get_datetime_string_from_system()
+	last_saved_iso = str(payload.get("saved_at_iso", Time.get_datetime_string_from_system()))
 	save_completed.emit(target, true)
 	return true
+
+
+func save_slot(slot_index: int, extra_state: Dictionary = {}) -> bool:
+	set_active_slot(slot_index)
+	return save_game(extra_state, get_slot_path(active_slot))
 
 
 func load_game(override_path: String = "") -> Dictionary:
@@ -103,6 +171,17 @@ func load_game(override_path: String = "") -> Dictionary:
 	var version: int = int(data.get("schema_version", 0))
 	if version < CURRENT_SCHEMA_VERSION:
 		data = migrate_save_data(data, version)
+	_apply_loaded_systems(data)
+	load_completed.emit(target, true)
+	return data
+
+
+func load_slot(slot_index: int) -> Dictionary:
+	set_active_slot(slot_index)
+	return load_game(get_slot_path(active_slot))
+
+
+func _apply_loaded_systems(data: Dictionary) -> void:
 	if data.has("settings") and typeof(data["settings"]) == TYPE_DICTIONARY:
 		for k in data["settings"].keys():
 			settings[k] = data["settings"][k]
@@ -123,8 +202,91 @@ func load_game(override_path: String = "") -> Dictionary:
 		LifeActivitiesSystem.deserialize(data["life_activities"])
 	if data.has("trade_stats") and has_node("/root/MarketplaceSystem") and typeof(data["trade_stats"]) == TYPE_DICTIONARY:
 		MarketplaceSystem.deserialize(data["trade_stats"])
-	load_completed.emit(target, true)
-	return data
+
+
+func peek_save_file(path: String) -> Dictionary:
+	var info: Dictionary = {
+		"path": path,
+		"exists": false,
+		"schema_version": 0,
+		"slot_label": "",
+		"saved_at_iso": "",
+		"day_count": 0,
+		"territory_id": "",
+		"coins": 0,
+		"needs_migration": false,
+	}
+	if path == "" or not FileAccess.file_exists(path):
+		return info
+	var file: FileAccess = FileAccess.open(path, FileAccess.READ)
+	if file == null:
+		return info
+	var parsed: Variant = JSON.parse_string(file.get_as_text())
+	file.close()
+	if typeof(parsed) != TYPE_DICTIONARY:
+		info["exists"] = true
+		info["corrupt"] = true
+		return info
+	var data: Dictionary = parsed
+	info["exists"] = true
+	info["schema_version"] = int(data.get("schema_version", 0))
+	info["needs_migration"] = int(info["schema_version"]) < CURRENT_SCHEMA_VERSION
+	info["slot_label"] = str(data.get("slot_label", ""))
+	info["saved_at_iso"] = str(data.get("saved_at_iso", ""))
+	var world: Dictionary = data.get("world", {}) if typeof(data.get("world", {})) == TYPE_DICTIONARY else {}
+	info["day_count"] = int(world.get("day_count", 0))
+	var travel: Dictionary = data.get("travel", {}) if typeof(data.get("travel", {})) == TYPE_DICTIONARY else {}
+	info["territory_id"] = str(travel.get("current_territory_id", ""))
+	var inventory: Dictionary = data.get("inventory", {}) if typeof(data.get("inventory", {})) == TYPE_DICTIONARY else {}
+	info["coins"] = int(inventory.get("coins", 0))
+	return info
+
+
+func list_save_slots() -> Array:
+	var slots: Array = []
+	for i in range(MULTI_SLOT_COUNT):
+		var p: String = get_slot_path(i)
+		var peek: Dictionary = peek_save_file(p)
+		peek["slot"] = i
+		peek["active"] = (i == active_slot)
+		peek["backup_exists"] = FileAccess.file_exists(get_legacy_backup_path(i))
+		slots.append(peek)
+	return slots
+
+
+func _is_managed_slot_path(path: String) -> bool:
+	for i in range(MULTI_SLOT_COUNT):
+		if path == get_slot_path(i):
+			return true
+	return false
+
+
+func _backup_legacy_save_if_needed(path: String) -> void:
+	if not _is_managed_slot_path(path) or not FileAccess.file_exists(path):
+		return
+	var slot_index: int = 0
+	for i in range(MULTI_SLOT_COUNT):
+		if path == get_slot_path(i):
+			slot_index = i
+			break
+	var backup: String = get_legacy_backup_path(slot_index)
+	if FileAccess.file_exists(backup):
+		return
+	var peek: Dictionary = peek_save_file(path)
+	if not bool(peek.get("exists", false)) or bool(peek.get("corrupt", false)):
+		return
+	if int(peek.get("schema_version", 0)) >= CURRENT_SCHEMA_VERSION:
+		return
+	var src: FileAccess = FileAccess.open(path, FileAccess.READ)
+	if src == null:
+		return
+	var raw: String = src.get_as_text()
+	src.close()
+	var dst: FileAccess = FileAccess.open(backup, FileAccess.WRITE)
+	if dst == null:
+		return
+	dst.store_string(raw)
+	dst.close()
 
 
 func migrate_save_data(data: Dictionary, from_version: int) -> Dictionary:
@@ -212,38 +374,16 @@ func migrate_save_data(data: Dictionary, from_version: int) -> Dictionary:
 		migrated["schema_version"] = 3
 		migrated["migrated_from"] = from_version
 		v = 3
+	if v < 4:
+		if not migrated.has("slot_index"):
+			migrated["slot_index"] = 0
+		if not migrated.has("slot_label"):
+			migrated["slot_label"] = "Slot %d" % (int(migrated.get("slot_index", 0)) + 1)
+		if not migrated.has("saved_at_iso"):
+			migrated["saved_at_iso"] = ""
+		if not migrated.has("offline_only"):
+			migrated["offline_only"] = true
+		migrated["schema_version"] = 4
+		migrated["migrated_from"] = from_version
+		v = 4
 	return migrated
-
-
-
-# --- Milestone 4 stub: multi-slot saves (planned for schema v4, NOT active) ---
-# The active schema stays v3 and the default path stays user://twb_save_slot_0.json,
-# so existing saves and the v0->v1->v2->v3 migration are unchanged.
-# Planned v4 layout (offline, local files only, no cloud sync):
-#   user://twb_save_slot_0.json  (existing default slot, kept as-is)
-#   user://twb_save_slot_1.json
-#   user://twb_save_slot_2.json
-#   optional per-slot metadata: "slot_index", "slot_label"
-# These helpers only resolve paths and report which slot files exist. They do not
-# switch the active slot, write files, or bump the schema version. Slot selection
-# in the HUD and a v3->v4 migration are future Milestone 4 work.
-const PLANNED_SCHEMA_VERSION_V4: int = 4
-const MULTI_SLOT_COUNT: int = 3
-
-
-func get_slot_path(slot_index: int) -> String:
-	var idx: int = clampi(slot_index, 0, MULTI_SLOT_COUNT - 1)
-	return "user://twb_save_slot_%d.json" % idx
-
-
-func list_save_slots() -> Array:
-	var slots: Array = []
-	for i in range(MULTI_SLOT_COUNT):
-		var p: String = get_slot_path(i)
-		slots.append({
-			"slot": i,
-			"path": p,
-			"exists": FileAccess.file_exists(p),
-			"active": p == save_path,
-		})
-	return slots

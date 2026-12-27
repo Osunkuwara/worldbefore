@@ -25,10 +25,15 @@ func _ready() -> void:
 	hud.request_district_travel.connect(_on_district_travel_requested)
 	hud.request_save.connect(_on_save_requested)
 	hud.request_load.connect(_on_load_requested)
+	hud.request_save_slot.connect(_on_save_slot_requested)
+	hud.request_load_slot.connect(_on_load_slot_requested)
 	hud.request_trigger_event.connect(func(eid: String): CivilisationSim.trigger_event(eid))
 	hud.request_background_change.connect(func(bg: String): InventorySystem.apply_background(bg))
 	player.interact_requested.connect(_on_interact)
 	day_night.hour_changed.connect(_on_hour_changed)
+	day_night.weather_changed.connect(_on_weather_changed)
+	if has_node("/root/CivilisationSim"):
+		CivilisationSim.set_weather_context(day_night.current_weather)
 	if has_node("/root/SaveManager"):
 		SaveManager.settings_changed.connect(_on_settings_changed)
 		_on_settings_changed(SaveManager.settings)
@@ -55,9 +60,15 @@ func _on_settings_changed(s: Dictionary) -> void:
 
 func _on_hour_changed(hour: int, _day: int) -> void:
 	CivilisationSim.advance_hour(1)
+	CivilisationSim.apply_weather_effects(day_night.current_weather)
 	npc_manager.update_all_schedules(hour)
 	if has_node("/root/AmbientAudioManager"):
 		AmbientAudioManager.set_time_mood(hour)
+
+
+func _on_weather_changed(new_weather: String) -> void:
+	if has_node("/root/CivilisationSim"):
+		CivilisationSim.set_weather_context(new_weather)
 
 
 func _refresh_status_bar() -> void:
@@ -180,6 +191,8 @@ func _on_travel_requested(territory_id: String) -> void:
 		var t: Dictionary = GlobalTravelManager.get_territory(territory_id)
 		var wx: String = str(t.get("default_weather", "clear"))
 		day_night.set_weather(wx)
+		if has_node("/root/CivilisationSim"):
+			CivilisationSim.set_weather_context(wx)
 		if has_node("/root/AmbientAudioManager"):
 			AmbientAudioManager.set_environment(territory_id, wx)
 			AmbientAudioManager.play_portal_cue()
@@ -212,8 +225,8 @@ func _on_district_travel_requested(district_id: String, should_enter_interior: b
 		player.global_position = center + Vector3(0.0, 1.2, 10.0)
 
 
-func _on_save_requested() -> void:
-	SaveManager.save_game({
+func _collect_save_extra_state() -> Dictionary:
+	return {
 		"player": player.get_save_state(),
 		"world": {
 			"time_of_day": day_night.time_of_day,
@@ -221,13 +234,10 @@ func _on_save_requested() -> void:
 			"weather": day_night.current_weather,
 		},
 		"npc_states": npc_manager.serialize_states(),
-	})
+	}
 
 
-func _on_load_requested() -> void:
-	var data: Dictionary = SaveManager.load_game()
-	if data.is_empty():
-		return
+func _apply_loaded_world_state(data: Dictionary) -> void:
 	if data.has("player"):
 		player.apply_save_state(data["player"])
 	if data.has("world"):
@@ -235,7 +245,31 @@ func _on_load_requested() -> void:
 		day_night.day_count = int(w.get("day_count", 1))
 		day_night.set_time_of_day(float(w.get("time_of_day", 9.5)))
 		day_night.set_weather(str(w.get("weather", "clear")))
+		if has_node("/root/CivilisationSim"):
+			CivilisationSim.set_weather_context(day_night.current_weather)
 	if data.has("npc_states") and typeof(data["npc_states"]) == TYPE_DICTIONARY:
 		npc_manager.deserialize_states(data["npc_states"])
 	npc_manager.update_all_schedules(int(floor(day_night.time_of_day)))
+
+
+func _on_save_requested() -> void:
+	SaveManager.save_game(_collect_save_extra_state())
+
+
+func _on_load_requested() -> void:
+	var data: Dictionary = SaveManager.load_game()
+	if data.is_empty():
+		return
+	_apply_loaded_world_state(data)
+
+
+func _on_save_slot_requested(slot_index: int) -> void:
+	SaveManager.save_slot(slot_index, _collect_save_extra_state())
+
+
+func _on_load_slot_requested(slot_index: int) -> void:
+	var data: Dictionary = SaveManager.load_slot(slot_index)
+	if data.is_empty():
+		return
+	_apply_loaded_world_state(data)
 

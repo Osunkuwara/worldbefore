@@ -299,17 +299,141 @@ func get_glb_override_path(structure_name: String) -> String:
 
 func _instantiate_glb_override(structure_name: String) -> Node3D:
 	var path: String = get_glb_override_path(structure_name)
-	if path == "" or not ResourceLoader.exists(path):
+	if path == "":
 		return null
-	var res: Resource = load(path)
-	if not (res is PackedScene):
+	if ResourceLoader.exists(path):
+		var res: Resource = load(path)
+		if res is PackedScene:
+			var packed_inst: Node = (res as PackedScene).instantiate()
+			if packed_inst is Node3D:
+				return packed_inst as Node3D
+			if packed_inst != null:
+				packed_inst.free()
+			return null
+	# Headless / unimported fallback: load a local .glb/.gltf without a PackedScene import.
+	var lower: String = path.to_lower()
+	if not (lower.ends_with(".glb") or lower.ends_with(".gltf")):
 		return null
-	var inst: Node = (res as PackedScene).instantiate()
-	if inst is Node3D:
-		return inst as Node3D
-	if inst != null:
-		inst.free()
+	if not FileAccess.file_exists(path):
+		return null
+	var doc := GLTFDocument.new()
+	var state := GLTFState.new()
+	if doc.append_from_file(path, state) != OK:
+		return null
+	var generated: Node = doc.generate_scene(state)
+	if generated is Node3D:
+		return generated as Node3D
+	if generated != null:
+		generated.free()
 	return null
+
+
+func _mesh_name_collision_mode(mesh_name: String) -> String:
+	var n: String = mesh_name.to_lower()
+	if n.ends_with("-colonly") or n.ends_with("_colonly"):
+		return "colonly"
+	if n.ends_with("-convcol") or n.ends_with("_convcol") or n.ends_with("-convcolonly") or n.ends_with("_convcolonly"):
+		return "convex"
+	if n.ends_with("-col") or n.ends_with("_col"):
+		return "trimesh"
+	return ""
+
+
+func _count_collision_shapes(node: Node) -> int:
+	var total: int = 0
+	if node is CollisionShape3D and (node as CollisionShape3D).shape != null:
+		total += 1
+	for child in node.get_children():
+		total += _count_collision_shapes(child)
+	return total
+
+
+func _add_collision_box(parent: Node3D, node_name: String, dims: Vector3, pos: Vector3) -> void:
+	var sb := StaticBody3D.new()
+	sb.name = node_name
+	sb.position = pos
+	var cs := CollisionShape3D.new()
+	var shape := BoxShape3D.new()
+	shape.size = dims
+	cs.shape = shape
+	sb.add_child(cs)
+	parent.add_child(sb)
+
+
+func _attach_mesh_collision(mi: MeshInstance3D, mode: String) -> bool:
+	if mi.mesh == null:
+		return false
+	var shape: Shape3D = null
+	if mode == "convex":
+		shape = mi.mesh.create_convex_shape()
+	else:
+		shape = mi.mesh.create_trimesh_shape()
+	if shape == null:
+		shape = mi.mesh.create_convex_shape()
+	if shape == null:
+		return false
+	var sb := StaticBody3D.new()
+	sb.name = str(mi.name) + "_Collider"
+	var cs := CollisionShape3D.new()
+	cs.shape = shape
+	sb.add_child(cs)
+	mi.add_child(sb)
+	if mode == "colonly":
+		mi.visible = false
+	return true
+
+
+func _collect_mesh_instances(node: Node, out_meshes: Array) -> void:
+	if node is MeshInstance3D:
+		out_meshes.append(node)
+	for child in node.get_children():
+		_collect_mesh_instances(child, out_meshes)
+
+
+## Adds collision for an instantiated GLB override. Authored physics bodies and
+## Godot `-col` / `-convcol` / `-colonly` mesh suffixes are kept. If the model
+## still has no colliders, a conservative fallback is generated: hollow landmarks
+## receive the same walkable wall/floor boxes as the procedural shell; solid
+## buildings receive one box matching the structure spec. Procedural fallback
+## (missing/unloadable GLB) is unchanged and still builds its own colliders.
+func ensure_glb_collision(glb_root: Node3D, spec: Dictionary) -> int:
+	if glb_root == null:
+		return 0
+	var meshes: Array = []
+	_collect_mesh_instances(glb_root, meshes)
+	for item in meshes:
+		var mi: MeshInstance3D = item
+		var mode: String = _mesh_name_collision_mode(str(mi.name))
+		if mode != "":
+			_attach_mesh_collision(mi, mode)
+	var existing: int = _count_collision_shapes(glb_root)
+	if existing > 0:
+		glb_root.set_meta("glb_collision", "authored")
+		return existing
+
+	var size: Vector3 = spec.get("size", Vector3(10.0, 6.0, 10.0))
+	var hollow: bool = bool(spec.get("hollow_interior", false))
+	if hollow:
+		var t: float = 0.45
+		var base_y: float = 0.45
+		var h: float = max(size.y, MIN_DOOR_HEIGHT + 1.8)
+		var door_w: float = clamp(MIN_DOOR_WIDTH, 2.8, size.x * 0.45)
+		_add_collision_box(glb_root, "GLBColPodium", Vector3(size.x + 1.4, 0.45, size.z + 1.4), Vector3(0.0, 0.225, 0.0))
+		_add_collision_box(glb_root, "GLBColWallBack", Vector3(size.x, h, t), Vector3(0.0, base_y + h * 0.5, -size.z * 0.5 + t * 0.5))
+		_add_collision_box(glb_root, "GLBColWallLeft", Vector3(t, h, size.z), Vector3(-size.x * 0.5 + t * 0.5, base_y + h * 0.5, 0.0))
+		_add_collision_box(glb_root, "GLBColWallRight", Vector3(t, h, size.z), Vector3(size.x * 0.5 - t * 0.5, base_y + h * 0.5, 0.0))
+		var side_w: float = (size.x - door_w) * 0.5
+		_add_collision_box(glb_root, "GLBColWallFrontL", Vector3(side_w, h, t), Vector3(-(door_w * 0.5 + side_w * 0.5), base_y + h * 0.5, size.z * 0.5 - t * 0.5))
+		_add_collision_box(glb_root, "GLBColWallFrontR", Vector3(side_w, h, t), Vector3(door_w * 0.5 + side_w * 0.5, base_y + h * 0.5, size.z * 0.5 - t * 0.5))
+		var lintel_h: float = max(0.8, h - MIN_DOOR_HEIGHT)
+		_add_collision_box(glb_root, "GLBColDoorLintel", Vector3(door_w, lintel_h, t + 0.14), Vector3(0.0, base_y + MIN_DOOR_HEIGHT + lintel_h * 0.5, size.z * 0.5 - t * 0.5))
+		_add_collision_box(glb_root, "GLBColInteriorFloor", Vector3(size.x - 0.1, 0.15, size.z - 0.1), Vector3(0.0, base_y + 0.075, 0.0))
+		_add_collision_box(glb_root, "GLBColRoofSlab", Vector3(size.x + 1.1, 0.5, size.z + 1.1), Vector3(0.0, base_y + h + 0.25, 0.0))
+		glb_root.set_meta("glb_collision", "hollow_fallback")
+	else:
+		_add_collision_box(glb_root, "GLBColBody", size, Vector3(0.0, 0.45 + size.y * 0.5, 0.0))
+		glb_root.set_meta("glb_collision", "solid_fallback")
+	return _count_collision_shapes(glb_root)
 
 
 func build_structure(spec: Dictionary) -> Dictionary:
@@ -334,6 +458,8 @@ func build_structure(spec: Dictionary) -> Dictionary:
 		glb_node.name = "GLBOverride"
 		root.add_child(glb_node)
 		root.set_meta("glb_override", get_glb_override_path(label))
+		var glb_colliders: int = ensure_glb_collision(glb_node, spec)
+		root.set_meta("glb_collision", str(glb_node.get_meta("glb_collision", "none")))
 		return {
 			"node": root,
 			"validation": {
@@ -341,7 +467,7 @@ func build_structure(spec: Dictionary) -> Dictionary:
 				"name": label,
 				"triangle_estimate": 0,
 				"draw_call_estimate": 0,
-				"collider_count": 0,
+				"collider_count": glb_colliders,
 				"material_count": _material_cache.size(),
 				"textured_pbr": false,
 				"lod_distance_end": get_lod_distance(lod_tier),
@@ -351,6 +477,7 @@ func build_structure(spec: Dictionary) -> Dictionary:
 				"draw_call_budget": DRAW_CALL_BUDGET_LANDMARK if hollow else DRAW_CALL_BUDGET_ORDINARY,
 				"budget_ok": true,
 				"glb_override": get_glb_override_path(label),
+				"glb_collision": str(glb_node.get_meta("glb_collision", "none")),
 			},
 		}
 
