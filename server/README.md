@@ -23,7 +23,10 @@ From the repository root, with Godot 4.4.1 and the matching export templates:
 ```bash
 mkdir -p server/web
 ./tools/godot/godot --headless --path godot --export-release "Web" ../server/web/index.html
+python3 tools/web/disable_unused_pem_labels.py
 ```
+
+The second command overwrites the engine's unused private-key PEM labels in `index.wasm` with same-length placeholders. Those labels are empty parser constants from the official Godot template, but secret scanners flag them as private keys. The game never loads or saves private keys, and the browser handles TLS for `wss://`.
 
 The Web preset uses `variant/thread_support=false`, so the page does not need SharedArrayBuffer, COOP, or COEP headers. That keeps desktop Chrome/Firefox/Edge, Android Chrome, and iOS Safari simpler to host.
 

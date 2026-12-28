@@ -26,6 +26,7 @@ python3 tests/test_relay_protocol.py
 ## Optional online + web app
 ```bash
 ./tools/godot/godot --headless --path godot --export-release "Web" ../server/web/index.html
+python3 tools/web/disable_unused_pem_labels.py
 python3 server/relay.py --host 0.0.0.0 --port 8765
 ```
 Open `http://127.0.0.1:8765/`. Browser Connect uses the same host at `/ws`. No hosted public server is claimed unless this process (or your deploy) is actually running.

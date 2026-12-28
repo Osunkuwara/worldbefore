@@ -10,7 +10,7 @@
 - Solo boot leaves `OnlineSession` offline with no socket. Connect is required before any WebSocket traffic.
 - Unified `server/relay.py` serves the Godot Web export at `/`, health at `/health`, and the relay at `/ws`. `.wasm` is sent as `application/wasm`.
 - Automated verification this session:
-  - `python3 tests/run_qa_audit.py` — **32 / 32 PASSED**
+  - `python3 tests/run_qa_audit.py` — **33 / 33 PASSED**
   - `python3 tests/test_relay_protocol.py` — **14 / 14 PASSED** (join/leave, appearance/position sync, invite accept/decline, 1-on-1 isolation from a 3rd client, mute/block)
   - `godot --headless --path godot --script ../tests/godot_headless_verify.gd --quit` — **34 / 34 PASSED**
   - Main scene boot — **EXIT 0**

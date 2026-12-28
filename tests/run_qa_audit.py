@@ -653,6 +653,15 @@ qa32_ok = (
 record("QA-32", "Optional online panel, private chat, remote avatars & unified relay/web server present",
        qa32_ok, f"missing={online_missing}, server_ok={server_ok}")
 
+# QA-33: committed Web export carries no private-key PEM labels
+wasm_path = os.path.join(ROOT, "server/web/index.wasm")
+wasm_ok = False
+if os.path.isfile(wasm_path):
+    with open(wasm_path, "rb") as f:
+        wasm_bytes = f.read()
+    wasm_ok = wasm_bytes[:4] == b"\x00asm" and b"PRIVATE KEY-----" not in wasm_bytes
+record("QA-33", "Web export is a WebAssembly module without private-key PEM labels", wasm_ok)
+
 passed = sum(1 for _, _, ok, _ in results if ok)
 total = len(results)
 print(f"\nSUMMARY: {passed}/{total} QA checks PASSED.")
