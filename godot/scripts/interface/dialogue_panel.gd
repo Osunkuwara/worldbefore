@@ -23,10 +23,10 @@ func _ready() -> void:
 
 
 func _build_ui() -> void:
-	anchor_left = 0.12
-	anchor_right = 0.88
-	anchor_top = 0.12
-	anchor_bottom = 0.88
+	anchor_left = 0.10
+	anchor_right = 0.90
+	anchor_top = 0.16
+	anchor_bottom = 0.92
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color(0.11, 0.10, 0.09, 0.96)
 	style.border_color = Color(0.76, 0.61, 0.34, 0.95)
@@ -55,14 +55,23 @@ func _build_ui() -> void:
 
 	var close_btn := Button.new()
 	close_btn.text = "Close"
-	close_btn.custom_minimum_size = Vector2(76, 36)
+	close_btn.custom_minimum_size = Vector2(88, 44)
 	close_btn.pressed.connect(close_panel)
 	header.add_child(close_btn)
 
+	var identity := HBoxContainer.new()
+	identity.add_theme_constant_override("separation", 10)
+	root_v.add_child(identity)
+	var badge := ColorRect.new()
+	badge.name = "PortraitBadge"
+	badge.custom_minimum_size = Vector2(52, 52)
+	badge.color = Color(0.42, 0.32, 0.24)
+	identity.add_child(badge)
 	_meta_label = Label.new()
 	_meta_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_meta_label.add_theme_color_override("font_color", Color(0.82, 0.79, 0.72))
-	root_v.add_child(_meta_label)
+	_meta_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	identity.add_child(_meta_label)
 
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -135,6 +144,11 @@ func select_topic(topic_id: String) -> Dictionary:
 				var acts: Array = LifeActivitiesSystem.get_activities_for_npc(active_npc.npc_id)
 				if not acts.is_empty():
 					reply += " I have %d practical task(s) listed below if you wish to help." % acts.size()
+			if has_node("/root/CivilisationSim"):
+				var work_tid: String = str(d.get("territory_id", "terraced_kingdoms"))
+				var food_now: float = float(CivilisationSim.get_territory_state(work_tid).get("economy", {}).get("food_supply", 80.0))
+				if food_now < 55.0:
+					reply += " The district is stretched thin, so any honest help matters more than usual."
 			if active_npc.record_dialogue_flag("asked_work"):
 				rel_delta = 3
 		"rumour":
@@ -143,6 +157,12 @@ func select_topic(topic_id: String) -> Dictionary:
 			var p_idx: float = CivilisationSim.get_price_index(tid) if has_node("/root/CivilisationSim") else 1.0
 			var civic_note: String = CivilisationSim.get_civic_rumour_note(tid) if has_node("/root/CivilisationSim") else ""
 			reply = "Trade stands around %.2fx normal rates right now. %s %s" % [p_idx, sim_text, civic_note]
+			if active_npc.relationship_score >= 30:
+				reply += " Because we have spoken plainly before, I will add this: I would rather you hear the awkward tally than a polished rumour."
+			elif has_node("/root/CivilisationSim"):
+				var trust_now: float = float(CivilisationSim.get_territory_state(tid).get("social_political", {}).get("civic_trust", 50.0))
+				if trust_now < 40.0:
+					reply += " People are measuring their words until the square feels steadier."
 			if active_npc.record_dialogue_flag("asked_rumour"):
 				rel_delta = 2
 		"mystery":
@@ -217,6 +237,11 @@ func _refresh_view() -> void:
 		active_npc.current_activity,
 		str(d.get("economic_status", "")),
 	]
+	var badge: ColorRect = find_child("PortraitBadge", true, false) as ColorRect
+	if badge != null:
+		var look: Dictionary = active_npc.appearance
+		var cloth_i: int = int(look.get("primary", 1))
+		badge.color = AppearanceCatalog.CLOTH_COLORS[clampi(cloth_i, 0, AppearanceCatalog.CLOTH_COLORS.size() - 1)]
 	_log_view.text = "\n\n".join(_transcript_lines)
 
 	for child in _choices_box.get_children():
@@ -226,7 +251,7 @@ func _refresh_view() -> void:
 		var oid: String = str(opt.get("id", "lore"))
 		var btn := Button.new()
 		btn.text = str(opt.get("label", oid))
-		btn.custom_minimum_size = Vector2(0, 40)
+		btn.custom_minimum_size = Vector2(0, 44)
 		btn.pressed.connect(func(): select_topic(oid))
 		_choices_box.add_child(btn)
 
@@ -237,7 +262,7 @@ func _refresh_view() -> void:
 			var aid: String = str(act.get("id", ""))
 			var status: String = LifeActivitiesSystem.get_status(aid)
 			var abtn := Button.new()
-			abtn.custom_minimum_size = Vector2(0, 40)
+			abtn.custom_minimum_size = Vector2(0, 44)
 			if status == "available":
 				abtn.text = "Accept Task: %s (+%d CM, +%d XP)" % [str(act.get("title", aid)), int(act.get("coin_reward", 0)), int(act.get("skill_xp", 0))]
 				abtn.pressed.connect(func():
@@ -264,7 +289,7 @@ func _refresh_view() -> void:
 	if str(d.get("district_id", "")) == "merchant_quarter":
 		var mbtn := Button.new()
 		mbtn.text = "Open Maritime Exchange Marketplace"
-		mbtn.custom_minimum_size = Vector2(0, 40)
+		mbtn.custom_minimum_size = Vector2(0, 44)
 		mbtn.pressed.connect(func():
 			close_panel()
 			open_market_requested.emit()

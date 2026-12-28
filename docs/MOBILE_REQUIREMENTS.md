@@ -26,5 +26,6 @@ All HUD controls are implemented in `godot/scripts/interface/mobile_touch_hud.gd
 - **Pause/Background Safety:** Auto-save hook triggers on `NOTIFICATION_APPLICATION_PAUSED` and `NOTIFICATION_WM_CLOSE_REQUEST`.
 
 ## 4. Verification Disclaimer (Mandatory Honest Reporting)
-- **Not Yet Verified:** APK compilation, installation, thermal throttling, battery drain, Vulkan vs. GLES3 driver bugs, touch latency, and 30/60 FPS targets have **not** been tested on physical Android hardware.
-- **Current Host Constraint:** `localhost` has ~4.8 GB free disk space and no Java JDK, Android SDK, or Godot Android export templates installed.
+- **APK compilation:** A signed debug APK was produced with official Godot 4.4.1, OpenJDK 17, and Android SDK 34. Signature verification passed. The package requests no INTERNET permission.
+- **Not Yet Verified:** Installation, launch, thermal throttling, battery drain, Vulkan vs. GLES3 driver bugs, touch latency, and 30/60 FPS targets have **not** been tested on physical Android hardware.
+- **Desktop HUD check:** Landscape window inspection covered the utility bar, joystick, action buttons, and modal panels. That is not a substitute for a phone playtest.

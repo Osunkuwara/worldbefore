@@ -124,6 +124,8 @@ func build_save_payload(extra_state: Dictionary = {}) -> Dictionary:
 		"trade_stats": trade_ser,
 		"visited_outer_settlements": travel_ser.get("visited_outer_settlements", []),
 		"unlocked_outer_interiors": travel_ser.get("unlocked_outer_interiors", []),
+		"stewardship": extra_state.get("stewardship", {}),
+		"objectives": extra_state.get("objectives", {}),
 	}
 	return payload
 
@@ -252,6 +254,41 @@ func list_save_slots() -> Array:
 		peek["backup_exists"] = FileAccess.file_exists(get_legacy_backup_path(i))
 		slots.append(peek)
 	return slots
+
+
+func rename_slot(slot_index: int, new_label: String) -> bool:
+	var idx: int = clampi(slot_index, 0, MULTI_SLOT_COUNT - 1)
+	var path: String = get_slot_path(idx)
+	var label: String = new_label.strip_edges()
+	if label == "" or not FileAccess.file_exists(path):
+		return false
+	if label.length() > 32:
+		label = label.substr(0, 32)
+	var file: FileAccess = FileAccess.open(path, FileAccess.READ)
+	if file == null:
+		return false
+	var parsed: Variant = JSON.parse_string(file.get_as_text())
+	file.close()
+	if typeof(parsed) != TYPE_DICTIONARY:
+		return false
+	var data: Dictionary = parsed
+	data["slot_label"] = label
+	data["slot_index"] = idx
+	var out: FileAccess = FileAccess.open(path, FileAccess.WRITE)
+	if out == null:
+		return false
+	out.store_string(JSON.stringify(data, "\t"))
+	out.close()
+	return true
+
+
+func delete_slot(slot_index: int) -> bool:
+	var idx: int = clampi(slot_index, 0, MULTI_SLOT_COUNT - 1)
+	var path: String = get_slot_path(idx)
+	if not FileAccess.file_exists(path):
+		return false
+	var err: Error = DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+	return err == OK and not FileAccess.file_exists(path)
 
 
 func _is_managed_slot_path(path: String) -> bool:

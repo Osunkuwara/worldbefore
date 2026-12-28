@@ -111,7 +111,20 @@ func _apply_atmosphere() -> void:
 				env.fog_density = 0.0050
 			_:
 				env.fog_density = 0.0018
+		env.background_mode = Environment.BG_COLOR
 		env.background_color = sky_color
 		env.fog_light_color = sky_color
 		env.ambient_light_color = sky_color
-		env.ambient_light_energy = 0.55 if is_day else 0.35
+		env.ambient_light_energy = 0.62 if is_day else 0.38
+		if env.sky == null:
+			var sky := Sky.new()
+			var sky_mat := ProceduralSkyMaterial.new()
+			sky.sky_material = sky_mat
+			env.sky = sky
+		if env.sky != null and env.sky.sky_material is ProceduralSkyMaterial:
+			var psm: ProceduralSkyMaterial = env.sky.sky_material
+			psm.sky_top_color = sky_color.darkened(0.08)
+			psm.sky_horizon_color = sky_color.lightened(0.12)
+			psm.ground_bottom_color = Color(0.22, 0.24, 0.18)
+			psm.ground_horizon_color = sky_color.darkened(0.2)
+			env.background_mode = Environment.BG_SKY

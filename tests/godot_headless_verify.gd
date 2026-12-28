@@ -27,6 +27,8 @@ func _run_suite() -> void:
 	var travel := root.get_node_or_null("GlobalTravelManager")
 	var audio := root.get_node_or_null("AmbientAudioManager")
 	var acts := root.get_node_or_null("LifeActivitiesSystem")
+	var stew := root.get_node_or_null("StewardshipSystem")
+	var objs := root.get_node_or_null("ObjectiveSystem")
 
 	_check("All 10 autoload singletons initialized",
 		save_mgr != null and civ != null and inv != null and mkt != null and disc != null and myst != null and atlas != null and travel != null and audio != null and acts != null)
@@ -429,6 +431,47 @@ func _run_suite() -> void:
 		_check("Weather nudges harvest and NPC rumours mention civic/weather conditions",
 			harvest_after_rain > harvest_before_rain and harvest_after_dust < harvest_after_rain and bool(rumour_res.get("ok", false)) and str(rumour_res.get("reply", "")).find("dust haze") != -1,
 			"harvest %.2f->%.2f->%.2f rumour=%s" % [harvest_before_rain, harvest_after_rain, harvest_after_dust, str(rumour_res.get("reply", "")).substr(0, 72)])
+
+		# 21. Additional authored branches and civic errands; NPC counts unchanged
+		var clerk = npc_mgr.get_npc_by_id("npc_02")
+		hud.open_dialogue(clerk)
+		var clerk_parent: Dictionary = hud.dialogue_panel.select_topic("branch_charter_gap")
+		var clerk_follow: Dictionary = hud.dialogue_panel.select_topic("branch_charter_gap_copy")
+		hud.close_all_panels()
+		var new_act_ok: bool = bool(acts.accept_activity("act_m4_charter_blank_index").get("ok", false)) and bool(acts.complete_activity("act_m4_charter_blank_index").get("ok", false))
+		_check("New NPC branches and civic errands work; named counts stay 30 + 12",
+			npc_mgr.named_agents.size() == 30 and npc_mgr.regional_named_agents.size() == 12 and bool(clerk_parent.get("ok", false)) and bool(clerk_follow.get("ok", false)) and str(clerk_follow.get("reply", "")).find("blank") != -1 and new_act_ok and acts.get_all_activities().size() >= 21,
+			"named=%d regional=%d acts=%d" % [npc_mgr.named_agents.size(), npc_mgr.regional_named_agents.size(), acts.get_all_activities().size()])
+
+		# 22. Slot rename and delete; Slot 0 backup remains
+		save_mgr.save_slot(1, {
+			"player": player.get_save_state(),
+			"world": {"time_of_day": 12.0, "day_count": 5, "weather": "clear"},
+			"npc_states": npc_mgr.serialize_states(),
+		})
+		var renamed: bool = save_mgr.rename_slot(1, "Harbour Run")
+		var renamed_peek: Dictionary = save_mgr.peek_save_file(save_mgr.get_slot_path(1))
+		var deleted: bool = save_mgr.delete_slot(1)
+		var deleted_peek: Dictionary = save_mgr.peek_save_file(save_mgr.get_slot_path(1))
+		var backup_still: bool = FileAccess.file_exists(save_mgr.get_legacy_backup_path(0))
+		_check("Save slots can be renamed and deleted without removing the Slot 0 backup",
+			renamed and str(renamed_peek.get("slot_label", "")) == "Harbour Run" and deleted and not bool(deleted_peek.get("exists", true)) and backup_still,
+			"label=%s deleted=%s backup=%s" % [str(renamed_peek.get("slot_label", "")), str(deleted), str(backup_still)])
+
+		# 23. Articulated humans, customizer, dressing, stewardship loop
+		var npc_fig = sample_npc.get_node_or_null("HumanFigure") if sample_npc != null else null
+		var dressed = builder.get_node_or_null("CityDressing") if builder != null else null
+		var customizer_ok: bool = hud.customizer_panel != null
+		player.apply_appearance({"skin": 5, "hair_style": "braids", "outfit": "apron", "primary": 2, "accent": 4, "silhouette": "tall"})
+		var player_fig = player.get_node_or_null("BodyMesh/HumanFigure") if player != null else null
+		var saved_look: Dictionary = player.get_save_state().get("appearance", {})
+		var forage_res: Dictionary = stew.forage("forage_grand_square", player.global_position) if stew != null else {}
+		var garden_res: Dictionary = stew.tend_plot("garden_plot_0", player.global_position) if stew != null else {}
+		if objs != null:
+			objs.notify("talk", "npc_01")
+		_check("Player and NPCs use articulated human figures; customizer, dressing, stewardship work",
+			player_fig != null and npc_fig != null and dressed != null and customizer_ok and stew != null and objs != null and int(saved_look.get("skin", -1)) == 5 and str(saved_look.get("hair_style", "")) == "braids" and bool(forage_res.get("ok", false)) and bool(garden_res.get("ok", false)) and objs.completed_ids.has("obj_meet_steward"),
+			"player_fig=%s npc_fig=%s dressed=%s vitality=%s" % [str(player_fig != null), str(npc_fig != null), str(dressed != null), str(stew.vitality if stew != null else -1)])
 
 		main_node.queue_free()
 

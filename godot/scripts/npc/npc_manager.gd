@@ -215,6 +215,15 @@ func deserialize_states(states: Dictionary) -> void:
 			agent.apply_dialogue_state(states[nid])
 
 
+func bind_player_look(player_node: Node3D) -> void:
+	for a in named_agents:
+		a.set_look_target_node(player_node)
+	for ra in regional_named_agents:
+		ra.set_look_target_node(player_node)
+	for r in routine_agents:
+		r.set_look_target_node(player_node)
+
+
 func _on_settings_changed(s: Dictionary) -> void:
 	var preset: String = str(s.get("graphics_preset", "medium"))
 	var visible_ratio: float = 1.0

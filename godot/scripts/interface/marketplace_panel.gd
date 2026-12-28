@@ -46,7 +46,7 @@ func _build_ui() -> void:
 
 	var close_btn := Button.new()
 	close_btn.text = "Close"
-	close_btn.custom_minimum_size = Vector2(76, 36)
+	close_btn.custom_minimum_size = Vector2(88, 44)
 	close_btn.pressed.connect(close_panel)
 	header.add_child(close_btn)
 
@@ -62,7 +62,7 @@ func _build_ui() -> void:
 		var cid: String = str(cat[0])
 		var cb := Button.new()
 		cb.text = str(cat[1])
-		cb.custom_minimum_size = Vector2(76, 34)
+		cb.custom_minimum_size = Vector2(76, 44)
 		cb.pressed.connect(func():
 			active_category = cid
 			refresh_listings()
@@ -176,14 +176,14 @@ func refresh_listings() -> void:
 
 		var bbtn := Button.new()
 		bbtn.text = "Buy (%d)" % buy_p
-		bbtn.custom_minimum_size = Vector2(96, 36)
+		bbtn.custom_minimum_size = Vector2(104, 44)
 		bbtn.disabled = InventorySystem.coins < buy_p
 		bbtn.pressed.connect(func(): execute_buy(item_id, 1))
 		hbox.add_child(bbtn)
 
 		var sbtn := Button.new()
 		sbtn.text = "Sell (%d)" % sell_p
-		sbtn.custom_minimum_size = Vector2(96, 36)
+		sbtn.custom_minimum_size = Vector2(104, 44)
 		sbtn.disabled = owned <= 0
 		sbtn.pressed.connect(func(): execute_sell(item_id, 1))
 		hbox.add_child(sbtn)

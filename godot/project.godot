@@ -8,6 +8,7 @@ config_version=5
 config/name="THE WORLD BEFORE"
 config/description="Offline-playable, Android-first 3D open-world exploration, life-simulation, and alternative-history adventure."
 run/main_scene="res://scenes/main.tscn"
+config/icon="res://icon.png"
 config/features=PackedStringArray("4.4", "Mobile")
 
 [autoload]
@@ -22,6 +23,8 @@ AtlasJournalSystem="*res://scripts/narrative/atlas_journal_system.gd"
 GlobalTravelManager="*res://scripts/world/global_travel_manager.gd"
 AmbientAudioManager="*res://scripts/audio/ambient_audio_manager.gd"
 LifeActivitiesSystem="*res://scripts/gameplay/life_activities_system.gd"
+StewardshipSystem="*res://scripts/gameplay/stewardship_system.gd"
+ObjectiveSystem="*res://scripts/gameplay/objective_system.gd"
 
 [display]
 
