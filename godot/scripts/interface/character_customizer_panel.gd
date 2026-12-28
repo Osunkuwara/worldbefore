@@ -10,7 +10,7 @@ var _preview_root: Node3D
 var _figure_host: Node3D
 var _viewport: SubViewport
 var _built: Dictionary = {}
-var _spin: float = 0.4
+var _spin: float = 0.55
 var _status: Label
 var _confirm_label: String = "Begin Journey"
 
@@ -42,10 +42,10 @@ func _process(delta: float) -> void:
 
 
 func _build_ui() -> void:
-	anchor_left = 0.06
-	anchor_right = 0.94
-	anchor_top = 0.08
-	anchor_bottom = 0.94
+	anchor_left = 0.05
+	anchor_right = 0.95
+	anchor_top = 0.16
+	anchor_bottom = 0.985
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color(0.10, 0.09, 0.08, 0.97)
 	style.border_color = Color(0.78, 0.62, 0.34, 0.95)
@@ -71,7 +71,7 @@ func _build_ui() -> void:
 	var vp_container := SubViewportContainer.new()
 	vp_container.stretch = true
 	vp_container.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	vp_container.custom_minimum_size = Vector2(260, 280)
+	vp_container.custom_minimum_size = Vector2(260, 240)
 	preview_box.add_child(vp_container)
 
 	_viewport = SubViewport.new()
@@ -84,9 +84,9 @@ func _build_ui() -> void:
 	_preview_root = Node3D.new()
 	_viewport.add_child(_preview_root)
 	var cam := Camera3D.new()
-	cam.position = Vector3(0.0, 1.15, 2.6)
-	cam.look_at_from_position(cam.position, Vector3(0.0, 0.95, 0.0), Vector3.UP)
-	cam.fov = 38.0
+	cam.position = Vector3(1.15, 1.05, 3.15)
+	cam.look_at_from_position(cam.position, Vector3(0.0, 0.88, 0.0), Vector3.UP)
+	cam.fov = 40.0
 	_preview_root.add_child(cam)
 	var light := DirectionalLight3D.new()
 	light.rotation_degrees = Vector3(-35.0, 40.0, 0.0)
@@ -138,7 +138,7 @@ func _build_ui() -> void:
 	options.add_child(scroll)
 	var list := VBoxContainer.new()
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	list.add_theme_constant_override("separation", 8)
+	list.add_theme_constant_override("separation", 4)
 	scroll.add_child(list)
 
 	_add_cycle_row(list, "Skin", "skin", AppearanceCatalog.SKIN_LABELS)

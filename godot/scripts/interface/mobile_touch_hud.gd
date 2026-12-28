@@ -606,6 +606,12 @@ func _sync_play_controls() -> void:
 		_right_cluster.visible = show_controls
 	if _context_label != null:
 		_context_label.visible = show_controls
+	if _top_bar != null:
+		_top_bar.visible = show_controls
+	if _objective_label != null:
+		_objective_label.visible = show_controls
+	if _compass_label != null:
+		_compass_label.visible = show_controls
 
 
 func _touch_hits_blocking_ui(pos: Vector2) -> bool:

@@ -518,16 +518,16 @@ func build_structure(spec: Dictionary) -> Dictionary:
 		_add_box(root, "Body", size, Vector3(0.0, 0.45 + size.y * 0.5, 0.0), wall_mat, true, stats, lod_tier)
 		_add_box(root, "BandTrim", Vector3(size.x + 0.25, 0.28, size.z + 0.25), Vector3(0.0, 0.45 + size.y * 0.55, 0.0), accent_mat, false, stats, "ornament")
 		_add_box(root, "Cornice", Vector3(size.x + 0.55, 0.4, size.z + 0.55), Vector3(0.0, 0.45 + size.y + 0.2, 0.0), roof_mat, false, stats, lod_tier)
-		_add_box(root, "Door", Vector3(1.15, 2.05, 0.08), Vector3(0.0, 1.48, size.z * 0.5 + 0.06), trim_mat, false, stats, lod_tier)
-		_add_window(root, Vector3(-size.x * 0.28, 2.35, size.z * 0.5 + 0.05), accent_mat, stats)
-		_add_window(root, Vector3(size.x * 0.28, 2.35, size.z * 0.5 + 0.05), accent_mat, stats)
+		_add_box(root, "Door", Vector3(1.15, 2.05, 0.08), Vector3(0.0, 1.48, size.z * 0.5 + 0.20), trim_mat, false, stats, lod_tier)
 
 	# Pitched roof planes and a warm doorway lantern keep silhouettes readable at dusk.
 	var roof_y: float = 0.45 + (max(size.y, MIN_DOOR_HEIGHT + 1.8) + 0.55 if hollow else size.y + 0.55)
 	_add_pitched_roof(root, size, roof_y, roof_mat, stats)
-	_add_window(root, Vector3(-size.x * 0.22, 2.6 if hollow else 2.2, size.z * 0.5 + 0.08), accent_mat, stats)
-	_add_window(root, Vector3(size.x * 0.22, 2.6 if hollow else 2.2, size.z * 0.5 + 0.08), accent_mat, stats)
-	_add_box(root, "DoorLantern", Vector3(0.18, 0.24, 0.18), Vector3(size.x * 0.22, 2.55, size.z * 0.5 + 0.28), accent_mat, false, stats, "ornament")
+	# Windows sit fully proud of the wall and trim so panes never share a face with the facade.
+	var wall_front: float = size.z * 0.5 + 0.22
+	_add_window(root, Vector3(-size.x * 0.26, 2.55 if hollow else 2.25, wall_front), accent_mat, stats)
+	_add_window(root, Vector3(size.x * 0.26, 2.55 if hollow else 2.25, wall_front), accent_mat, stats)
+	_add_box(root, "DoorLantern", Vector3(0.18, 0.24, 0.18), Vector3(size.x * 0.22, 2.55, size.z * 0.5 + 0.32), accent_mat, false, stats, "ornament")
 
 	# 3. Family-specific ornament & silhouette crown.
 	var top_y: float = 0.45 + (max(size.y, MIN_DOOR_HEIGHT + 1.8) + 0.5 if hollow else size.y + 0.4)
@@ -645,8 +645,12 @@ func _add_window(parent: Node3D, pos: Vector3, accent_mat: StandardMaterial3D, s
 	glass.emission_enabled = true
 	glass.emission = Color(1.0, 0.78, 0.40)
 	glass.emission_energy_multiplier = 0.45
-	_add_box(parent, "Window", Vector3(0.72, 0.86, 0.06), pos, glass, false, stats, "ornament")
-	_add_box(parent, "Sill", Vector3(0.84, 0.08, 0.12), pos + Vector3(0.0, -0.48, 0.02), accent_mat, false, stats, "ornament")
+	# Frame sits in front of the wall; pane sits in front of the frame. No coplanar faces.
+	_add_box(parent, "WindowFrame", Vector3(0.86, 1.00, 0.05), pos, accent_mat, false, stats, "ornament")
+	_add_box(parent, "Window", Vector3(0.68, 0.80, 0.04), pos + Vector3(0.0, 0.0, 0.05), glass, false, stats, "ornament")
+	_add_box(parent, "Sill", Vector3(0.94, 0.08, 0.14), pos + Vector3(0.0, -0.54, 0.04), accent_mat, false, stats, "ornament")
+	_add_box(parent, "ShutterL", Vector3(0.10, 0.86, 0.04), pos + Vector3(-0.50, 0.0, 0.03), accent_mat, false, stats, "ornament")
+	_add_box(parent, "ShutterR", Vector3(0.10, 0.86, 0.04), pos + Vector3(0.50, 0.0, 0.03), accent_mat, false, stats, "ornament")
 
 
 func _add_pitched_roof(parent: Node3D, size: Vector3, roof_y: float, roof_mat: StandardMaterial3D, stats: Dictionary) -> void:

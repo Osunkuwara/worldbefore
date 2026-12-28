@@ -23,10 +23,10 @@ func _ready() -> void:
 
 
 func _build_ui() -> void:
-	anchor_left = 0.12
-	anchor_right = 0.88
-	anchor_top = 0.12
-	anchor_bottom = 0.88
+	anchor_left = 0.10
+	anchor_right = 0.90
+	anchor_top = 0.16
+	anchor_bottom = 0.92
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color(0.11, 0.10, 0.09, 0.96)
 	style.border_color = Color(0.76, 0.61, 0.34, 0.95)

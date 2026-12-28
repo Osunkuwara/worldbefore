@@ -334,13 +334,15 @@ func _house(pos: Vector3, wall: Color, yaw: float) -> void:
 	root.get_node("RoofA").rotation.x = 0.45
 	_box(root, "RoofB", Vector3(5.8, 0.18, 2.8), Vector3(0.0, 3.7, -0.9), _mat(wall.darkened(0.25), 0.8), false)
 	root.get_node("RoofB").rotation.x = -0.45
-	_box(root, "Door", Vector3(1.0, 1.8, 0.08), Vector3(0.0, 0.9, 2.22), _mat(Color(0.32, 0.22, 0.14), 0.74), false)
-	_window(root, Vector3(-1.5, 2.0, 2.22))
-	_window(root, Vector3(1.5, 2.0, 2.22))
+	_box(root, "Door", Vector3(1.0, 1.8, 0.08), Vector3(0.0, 0.9, 2.28), _mat(Color(0.32, 0.22, 0.14), 0.74), false)
+	_window(root, Vector3(-1.5, 2.0, 2.30))
+	_window(root, Vector3(1.5, 2.0, 2.30))
 
 
 func _window(parent: Node3D, pos: Vector3) -> void:
-	var mi := _box(parent, "Window", Vector3(0.7, 0.8, 0.06), pos, _mat(Color(0.95, 0.82, 0.48), 0.25), false)
+	_box(parent, "WindowFrame", Vector3(0.86, 0.96, 0.05), pos, _mat(Color(0.42, 0.28, 0.18), 0.7), false)
+	var mi := _box(parent, "Window", Vector3(0.68, 0.76, 0.04), pos + Vector3(0.0, 0.0, 0.05), _mat(Color(0.95, 0.82, 0.48), 0.25), false)
+	_box(parent, "Sill", Vector3(0.94, 0.08, 0.12), pos + Vector3(0.0, -0.52, 0.03), _mat(Color(0.42, 0.28, 0.18), 0.7), false)
 	if mi.material_override is StandardMaterial3D:
 		var mat: StandardMaterial3D = mi.material_override
 		mat.emission_enabled = true

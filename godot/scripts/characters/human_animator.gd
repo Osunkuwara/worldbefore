@@ -73,7 +73,7 @@ func _process(delta: float) -> void:
 	if walking:
 		swing = sin(_time * cadence) * (0.62 if sprinting else 0.46)
 		if hips != null:
-			hips.position.y = 0.92 + abs(sin(_time * cadence)) * 0.025
+			hips.position.y = 0.90 + abs(sin(_time * cadence)) * 0.025
 			hips.rotation.z = sin(_time * cadence) * 0.04
 		if ual != null:
 			ual.rotation.x = swing
@@ -93,7 +93,7 @@ func _process(delta: float) -> void:
 			sr.rotation.x = max(0.0, -swing) * 0.45
 	else:
 		if hips != null:
-			hips.position.y = 0.92 + breath * 0.4
+			hips.position.y = 0.90 + breath * 0.4
 			hips.rotation.z = sin(_time * 0.7) * 0.015
 		if ual != null:
 			ual.rotation.x = sin(_time * 1.5) * 0.05
