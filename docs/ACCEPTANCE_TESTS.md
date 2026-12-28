@@ -10,7 +10,7 @@ Every test maps to automated checks in `tests/run_qa_audit.py` (`QA-01..30`), `t
 | AT-05 | Architecture | AGE supports all 8 families, 18 PBR textures, triplanar UV, LOD & tri/dc budgets | `QA-05`, `QA-23`, `QA-25`, Headless | Pass (60 structs, 8,792 tris, 549 dc) |
 | AT-06 | NPCs | 30 First City named + 12 regional named (2/outer territory) + 16 routine + 24 crowd | `QA-06`, `QA-21`, Headless | Pass (82 total NPCs) |
 | AT-07 | Mystery | Optional Reset mystery: 4 stages, 12 balanced clues, 3 interpretations, no forced ending | `QA-07`, `QA-19`, Headless | Pass |
-| AT-08 | Offline | Zero network/telemetry calls; `permissions/internet=false` | `QA-08`, `QA-09` | Pass |
+| AT-08 | Offline-first | Solo play makes zero network/telemetry calls; online is opt-in; Android `INTERNET` enabled for Connect | `QA-08`, `QA-09` | Pass |
 | AT-09 | Mobile | Landscape locked (`orientation=4`), Mobile renderer, repositionable HUD, 5 UI panels | `QA-13`, `QA-16`, Headless | Pass |
 | AT-10 | Economy | 6-system sim cascade, trade-route ripple & cross-territory arbitrage | Headless | Pass (`arb=+10 CM`) |
 | AT-11 | Activities | 5 non-combat professions, 21 civic contracts (18 M3 + 3 M4 errands), zero combat XP | `QA-14`, `QA-17`, `QA-30`, Headless | Pass |

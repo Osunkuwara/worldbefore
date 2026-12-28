@@ -25,6 +25,7 @@ AmbientAudioManager="*res://scripts/audio/ambient_audio_manager.gd"
 LifeActivitiesSystem="*res://scripts/gameplay/life_activities_system.gd"
 StewardshipSystem="*res://scripts/gameplay/stewardship_system.gd"
 ObjectiveSystem="*res://scripts/gameplay/objective_system.gd"
+OnlineSession="*res://scripts/online/online_session.gd"
 
 [display]
 

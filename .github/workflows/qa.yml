@@ -20,6 +20,9 @@ jobs:
       - name: Run Python QA audit
         run: python3 tests/run_qa_audit.py
 
+      - name: Run relay protocol tests
+        run: python3 tests/test_relay_protocol.py
+
       - name: Install Godot 4.4.1
         run: |
           curl -fsSL -o /tmp/godot.zip "https://github.com/godotengine/godot/releases/download/4.4.1-stable/Godot_v4.4.1-stable_linux.x86_64.zip"
