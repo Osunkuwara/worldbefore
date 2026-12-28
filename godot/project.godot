@@ -23,6 +23,8 @@ AtlasJournalSystem="*res://scripts/narrative/atlas_journal_system.gd"
 GlobalTravelManager="*res://scripts/world/global_travel_manager.gd"
 AmbientAudioManager="*res://scripts/audio/ambient_audio_manager.gd"
 LifeActivitiesSystem="*res://scripts/gameplay/life_activities_system.gd"
+StewardshipSystem="*res://scripts/gameplay/stewardship_system.gd"
+ObjectiveSystem="*res://scripts/gameplay/objective_system.gd"
 
 [display]
 

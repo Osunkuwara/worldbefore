@@ -124,6 +124,8 @@ func build_save_payload(extra_state: Dictionary = {}) -> Dictionary:
 		"trade_stats": trade_ser,
 		"visited_outer_settlements": travel_ser.get("visited_outer_settlements", []),
 		"unlocked_outer_interiors": travel_ser.get("unlocked_outer_interiors", []),
+		"stewardship": extra_state.get("stewardship", {}),
+		"objectives": extra_state.get("objectives", {}),
 	}
 	return payload
 

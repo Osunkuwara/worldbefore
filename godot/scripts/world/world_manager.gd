@@ -13,14 +13,27 @@ extends Node3D
 var _active_interactable: Dictionary = {}
 var _active_npc: NPCAgent = null
 var _ui_refresh_timer: float = 0.0
+var atmosphere: AtmosphereFX = null
 
 
 func _ready() -> void:
 	builder.build_all()
 	npc_manager.spawn_all()
+	npc_manager.bind_player_look(player)
 	npc_manager.update_all_schedules(int(floor(day_night.time_of_day)))
+	atmosphere = AtmosphereFX.new()
+	atmosphere.name = "AtmosphereFX"
+	add_child(atmosphere)
+	atmosphere.setup(player)
 	hud.bind_player(player)
 	hud.request_interact.connect(_on_interact)
+	hud.request_new_journey.connect(_on_new_journey)
+	hud.request_continue.connect(_on_continue_requested)
+	hud.appearance_confirmed.connect(_on_appearance_confirmed)
+	if has_node("/root/StewardshipSystem"):
+		StewardshipSystem.feedback.connect(_on_steward_feedback)
+		StewardshipSystem.stewardship_changed.connect(_refresh_restoration_visuals)
+		_refresh_restoration_visuals()
 	hud.request_travel.connect(_on_travel_requested)
 	hud.request_district_travel.connect(_on_district_travel_requested)
 	hud.request_save.connect(_on_save_requested)
@@ -48,6 +61,7 @@ func _process(delta: float) -> void:
 		_ui_refresh_timer = 0.0
 		_update_proximity_prompt()
 		_refresh_status_bar()
+		_update_atmosphere()
 
 
 func _notification(what: int) -> void:
@@ -114,6 +128,8 @@ func enter_interior(id_or_district: String) -> Dictionary:
 	var int_id: String = str(info.get("interior_id", ""))
 	if has_node("/root/LifeActivitiesSystem"):
 		LifeActivitiesSystem.mark_interior_visited(int_id)
+	if has_node("/root/ObjectiveSystem"):
+		ObjectiveSystem.notify("interior", id_or_district)
 	var is_outer_territory: bool = builder.outer_interiors.has(id_or_district) or (id_or_district.begins_with("outer_") and builder.outer_interiors.has(id_or_district.substr(6)))
 	if is_outer_territory:
 		if has_node("/root/GlobalTravelManager"):
@@ -150,6 +166,8 @@ func exit_interior(id_or_district: String) -> Dictionary:
 func _on_interact() -> void:
 	if _active_npc != null:
 		hud.open_dialogue(_active_npc)
+		if has_node("/root/ObjectiveSystem"):
+			ObjectiveSystem.notify("talk", _active_npc.npc_id)
 		return
 	if not _active_interactable.is_empty():
 		var did: String = str(_active_interactable.get("id", "unknown"))
@@ -182,6 +200,23 @@ func _on_interact() -> void:
 			buttons.append({"label": "Open Reset Investigation (Optional)", "callback": func(): hud.open_atlas_tab(2)})
 		elif hint == "open_map":
 			buttons.append({"label": "Open World Map", "callback": func(): hud.open_map_tab(0)})
+		elif hint == "open_customizer":
+			buttons.append({"label": "Restyle Appearance", "callback": func(): hud.open_customizer()})
+		elif hint == "forage":
+			buttons.append({"label": "Gather Herbs", "callback": func(): _do_forage(did)})
+		elif hint == "garden":
+			buttons.append({"label": "Tend / Water / Harvest", "callback": func(): _do_garden(did)})
+		elif hint == "open_crafting":
+			buttons.append({"label": "Craft Herb Bundle", "callback": func(): _do_craft("herb_bundle")})
+			buttons.append({"label": "Craft Timber Pegs", "callback": func(): _do_craft("timber_peg")})
+			buttons.append({"label": "Press Lantern Oil", "callback": func(): _do_craft("lantern_oil")})
+			buttons.append({"label": "Fit Brass Hardware", "callback": func(): _do_craft("brass_fitting")})
+			buttons.append({"label": "Restore Market Stalls", "callback": func(): _do_restore("restore_market")})
+			buttons.append({"label": "Restore Gardens", "callback": func(): _do_restore("restore_gardens")})
+			buttons.append({"label": "Relight Lanterns", "callback": func(): _do_restore("restore_lanterns")})
+		elif hint == "discover":
+			if has_node("/root/ObjectiveSystem"):
+				ObjectiveSystem.notify("interior", "")
 		hud.show_modal(title, desc, buttons)
 
 
@@ -236,6 +271,8 @@ func _collect_save_extra_state() -> Dictionary:
 			"weather": day_night.current_weather,
 		},
 		"npc_states": npc_manager.serialize_states(),
+		"stewardship": StewardshipSystem.serialize() if has_node("/root/StewardshipSystem") else {},
+		"objectives": ObjectiveSystem.serialize() if has_node("/root/ObjectiveSystem") else {},
 	}
 
 
@@ -251,7 +288,12 @@ func _apply_loaded_world_state(data: Dictionary) -> void:
 			CivilisationSim.set_weather_context(day_night.current_weather)
 	if data.has("npc_states") and typeof(data["npc_states"]) == TYPE_DICTIONARY:
 		npc_manager.deserialize_states(data["npc_states"])
+	if data.has("stewardship") and has_node("/root/StewardshipSystem") and typeof(data["stewardship"]) == TYPE_DICTIONARY:
+		StewardshipSystem.deserialize(data["stewardship"])
+	if data.has("objectives") and has_node("/root/ObjectiveSystem") and typeof(data["objectives"]) == TYPE_DICTIONARY:
+		ObjectiveSystem.deserialize(data["objectives"])
 	npc_manager.update_all_schedules(int(floor(day_night.time_of_day)))
+	_refresh_restoration_visuals()
 
 
 func _on_save_requested() -> void:
@@ -282,4 +324,102 @@ func _on_rename_slot_requested(slot_index: int, new_label: String) -> void:
 
 func _on_delete_slot_requested(slot_index: int) -> void:
 	SaveManager.delete_slot(slot_index)
+
+
+func _on_new_journey() -> void:
+	if has_node("/root/StewardshipSystem"):
+		StewardshipSystem.reset_defaults()
+	if has_node("/root/ObjectiveSystem"):
+		ObjectiveSystem.reset_defaults()
+	hud.open_customizer()
+
+
+func _on_continue_requested() -> void:
+	_on_load_requested()
+
+
+func _on_appearance_confirmed(look: Dictionary) -> void:
+	player.apply_appearance(look)
+	hud.show_feedback("Appearance saved.")
+
+
+func _on_steward_feedback(text: String, world_pos: Vector3) -> void:
+	hud.show_feedback(text)
+	if atmosphere != null and world_pos != Vector3.ZERO:
+		atmosphere.burst_sparkle(world_pos)
+	if has_node("/root/AmbientAudioManager"):
+		AmbientAudioManager.play_ui_chime(1.08)
+
+
+func _do_forage(spot_id: String) -> void:
+	hud.hide_modal()
+	var res: Dictionary = StewardshipSystem.forage(spot_id, player.global_position)
+	if bool(res.get("ok", false)):
+		player.play_action("harvest")
+		ObjectiveSystem.notify("forage")
+		if has_node("/root/AmbientAudioManager"):
+			AmbientAudioManager.play_harvest_cue()
+
+
+func _do_garden(plot_id: String) -> void:
+	hud.hide_modal()
+	var res: Dictionary = StewardshipSystem.tend_plot(plot_id, player.global_position)
+	var action: String = str(res.get("action", ""))
+	if action == "water":
+		player.play_action("water")
+	elif action == "harvest" or action == "plant":
+		player.play_action("tend")
+	if bool(res.get("ok", false)):
+		ObjectiveSystem.notify("garden")
+		if has_node("/root/AmbientAudioManager"):
+			AmbientAudioManager.play_harvest_cue()
+
+
+func _do_craft(recipe_id: String) -> void:
+	var res: Dictionary = StewardshipSystem.craft(recipe_id)
+	if bool(res.get("ok", false)):
+		player.play_action("tend")
+		ObjectiveSystem.notify("craft")
+	else:
+		hud.show_feedback(str(res.get("reason", "Cannot craft yet.")))
+
+
+func _do_restore(project_id: String) -> void:
+	var res: Dictionary = StewardshipSystem.restore_project(project_id)
+	if bool(res.get("ok", false)):
+		ObjectiveSystem.notify("restore")
+		_refresh_restoration_visuals()
+		if atmosphere != null:
+			atmosphere.burst_sparkle(player.global_position + Vector3(0.0, 1.4, 0.0))
+	else:
+		hud.show_feedback(str(res.get("reason", "Need more materials.")))
+
+
+func _refresh_restoration_visuals() -> void:
+	if builder == null or builder.dressing == null:
+		return
+	if not has_node("/root/StewardshipSystem"):
+		return
+	builder.dressing.apply_restoration("restore_market", StewardshipSystem.is_restored("restore_market"))
+	builder.dressing.apply_restoration("restore_gardens", StewardshipSystem.is_restored("restore_gardens"))
+	# Lanterns stay visible; restoration raises night glow through vitality.
+	var night: float = 0.0
+	if day_night.time_of_day < 6.0 or day_night.time_of_day >= 18.5:
+		night = 1.0
+	elif day_night.time_of_day >= 17.0:
+		night = (day_night.time_of_day - 17.0) / 1.5
+	if StewardshipSystem.is_restored("restore_lanterns"):
+		night = max(night, 0.55)
+	builder.dressing.set_night_amount(night)
+
+
+func _update_atmosphere() -> void:
+	var preset: String = "medium"
+	if has_node("/root/SaveManager"):
+		preset = str(SaveManager.settings.get("graphics_preset", "medium"))
+	if atmosphere != null:
+		atmosphere.update_mood(day_night.time_of_day, day_night.current_weather, preset)
+	_refresh_restoration_visuals()
+	if has_node("/root/AmbientAudioManager"):
+		AmbientAudioManager.set_weather_bed(day_night.current_weather, day_night.time_of_day)
 

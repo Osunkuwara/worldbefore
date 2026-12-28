@@ -59,10 +59,19 @@ func _build_ui() -> void:
 	close_btn.pressed.connect(close_panel)
 	header.add_child(close_btn)
 
+	var identity := HBoxContainer.new()
+	identity.add_theme_constant_override("separation", 10)
+	root_v.add_child(identity)
+	var badge := ColorRect.new()
+	badge.name = "PortraitBadge"
+	badge.custom_minimum_size = Vector2(52, 52)
+	badge.color = Color(0.42, 0.32, 0.24)
+	identity.add_child(badge)
 	_meta_label = Label.new()
 	_meta_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_meta_label.add_theme_color_override("font_color", Color(0.82, 0.79, 0.72))
-	root_v.add_child(_meta_label)
+	_meta_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	identity.add_child(_meta_label)
 
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -228,6 +237,11 @@ func _refresh_view() -> void:
 		active_npc.current_activity,
 		str(d.get("economic_status", "")),
 	]
+	var badge: ColorRect = find_child("PortraitBadge", true, false) as ColorRect
+	if badge != null:
+		var look: Dictionary = active_npc.appearance
+		var cloth_i: int = int(look.get("primary", 1))
+		badge.color = AppearanceCatalog.CLOTH_COLORS[clampi(cloth_i, 0, AppearanceCatalog.CLOTH_COLORS.size() - 1)]
 	_log_view.text = "\n\n".join(_transcript_lines)
 
 	for child in _choices_box.get_children():

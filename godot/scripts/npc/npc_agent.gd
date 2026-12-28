@@ -18,6 +18,10 @@ var _home_pos: Vector3 = Vector3.ZERO
 var _district_center: Vector3 = Vector3.ZERO
 var _phase_positions: Dictionary = {}
 var _patrol_phase: float = 0.0
+var appearance: Dictionary = {}
+var _animator: HumanAnimator = null
+var _figure: Node3D = null
+var _look_player: Node3D = null
 
 
 func setup(profile: Dictionary, spawn_pos: Vector3, npc_tier: String = "named", district_center: Vector3 = Vector3.ZERO) -> void:
@@ -53,30 +57,27 @@ func _build_phase_positions(work_pos: Vector3, d_center: Vector3) -> void:
 
 
 func _build_visual() -> void:
-	var body := MeshInstance3D.new()
-	var cap := CapsuleMesh.new()
-	cap.radius = 0.30 if tier != "crowd" else 0.25
-	cap.height = 1.65
-	cap.radial_segments = 8
-	body.mesh = cap
-	body.position = Vector3(0.0, 0.85, 0.0)
-
-	var mat := StandardMaterial3D.new()
-	match tier:
-		"named":
-			mat.albedo_color = Color(0.24, 0.56, 0.72)
-		"routine":
-			mat.albedo_color = Color(0.68, 0.56, 0.38)
-		_:
-			mat.albedo_color = Color(0.56, 0.54, 0.50)
-	body.material_override = mat
-	add_child(body)
+	appearance = AppearanceCatalog.appearance_for_npc(data, tier)
+	var lod: String = HumanFigureBuilder.LOD_FULL if tier == "named" else (HumanFigureBuilder.LOD_MID if tier == "routine" else HumanFigureBuilder.LOD_CROWD)
+	var built: Dictionary = HumanFigureBuilder.build(appearance, lod)
+	_figure = built["root"]
+	_figure.name = "HumanFigure"
+	add_child(_figure)
+	_animator = HumanAnimator.new()
+	_animator.name = "Animator"
+	add_child(_animator)
+	_animator.bind(built)
+	var job: String = str(data.get("occupation", "")).to_lower()
+	if job.contains("garden") or job.contains("herb") or job.contains("botan"):
+		_animator.play_action("tend", 9999.0)
+	elif job.contains("smith") or job.contains("potter") or job.contains("weaver"):
+		_animator.play_action("harvest", 9999.0)
 
 	if tier == "named":
 		var badge := MeshInstance3D.new()
 		var sph := SphereMesh.new()
-		sph.radius = 0.14
-		sph.height = 0.28
+		sph.radius = 0.08
+		sph.height = 0.16
 		sph.radial_segments = 6
 		sph.rings = 4
 		badge.mesh = sph
@@ -85,8 +86,25 @@ func _build_visual() -> void:
 		bmat.emission_enabled = true
 		bmat.emission = Color(0.85, 0.68, 0.20)
 		badge.material_override = bmat
-		badge.position = Vector3(0.0, 2.05, 0.0)
+		badge.position = Vector3(0.0, 2.12, 0.0)
 		add_child(badge)
+
+	var view_end: float = 90.0 if tier == "crowd" else (140.0 if tier == "routine" else 180.0)
+	_apply_view_range(_figure, view_end)
+
+
+func _apply_view_range(node: Node, view_end: float) -> void:
+	if node is GeometryInstance3D:
+		var gi: GeometryInstance3D = node
+		gi.visibility_range_end = view_end
+		gi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
+		gi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if tier != "named" else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	for child in node.get_children():
+		_apply_view_range(child, view_end)
+
+
+func set_look_target_node(player_node: Node3D) -> void:
+	_look_player = player_node
 
 
 func update_schedule(hour: int) -> void:
@@ -221,9 +239,25 @@ func apply_dialogue_state(state: Dictionary) -> void:
 
 
 func _process(delta: float) -> void:
+	var moving: bool = false
 	if tier == "crowd":
 		_patrol_phase += delta * 0.45
 		position = _home_pos + Vector3(cos(_patrol_phase) * 1.4, 0.0, sin(_patrol_phase) * 1.4)
+		moving = true
+		rotation.y = _patrol_phase + PI * 0.5
 	elif tier == "routine":
 		_patrol_phase += delta * 0.30
 		position = _home_pos + Vector3(sin(_patrol_phase) * 2.5, 0.0, cos(_patrol_phase * 0.5) * 1.8)
+		moving = true
+		rotation.y = atan2(cos(_patrol_phase), -sin(_patrol_phase * 0.5) * 0.5)
+	if _animator != null:
+		_animator.set_locomotion(1.2 if moving else 0.0, false)
+		if _look_player != null and is_instance_valid(_look_player):
+			var dist: float = global_position.distance_to(_look_player.global_position)
+			if dist < 7.5:
+				_animator.look_at_world(_look_player.global_position + Vector3(0.0, 1.5, 0.0))
+				if dist < 4.8 and tier == "named":
+					_animator.play_action("talk", 0.4)
+			else:
+				_animator.clear_look()
+

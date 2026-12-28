@@ -17,6 +17,8 @@ var interiors: Dictionary = {} # district_id -> interior metadata dict
 var outer_interiors: Dictionary = {} # territory_id -> interior metadata dict
 var interior_portals: Array = []
 var district_centers: Dictionary = {}
+var dressing: CityDressing = null
+var territories_data: Array = []
 
 
 ## Milestone 4: example authored GLB overrides for First City landmarks.
@@ -45,6 +47,7 @@ func build_all() -> Dictionary:
 	_build_ground()
 	_load_and_build_first_city()
 	_load_and_build_outer_hubs()
+	_dress_world()
 	age_budget_summary = age.get_budget_summary(age_validations)
 	return {
 		"districts_built": districts_data.size(),
@@ -93,8 +96,13 @@ func get_district_center(district_id: String) -> Vector3:
 
 func _build_ground() -> void:
 	var ground_mat := StandardMaterial3D.new()
-	ground_mat.albedo_color = Color(0.50, 0.48, 0.38)
+	ground_mat.albedo_color = Color(0.42, 0.50, 0.32)
 	ground_mat.roughness = 0.96
+	var plaza_tex: Dictionary = age.get_family_textures("plaza_stone")
+	if plaza_tex["albedo"] != null:
+		ground_mat.albedo_texture = plaza_tex["albedo"]
+		ground_mat.uv1_triplanar = true
+		ground_mat.uv1_scale = Vector3(0.08, 0.08, 0.08)
 
 	var mi := MeshInstance3D.new()
 	mi.name = "WorldGround"
@@ -124,10 +132,10 @@ func _load_and_build_first_city() -> void:
 	if typeof(parsed) != TYPE_DICTIONARY:
 		return
 	districts_data = parsed.get("districts", [])
+	territories_data = []
 
-	var road_mat := StandardMaterial3D.new()
-	road_mat.albedo_color = Color(0.66, 0.62, 0.54)
-	road_mat.roughness = 0.90
+	var road_mat: StandardMaterial3D = age.get_plaza_material().duplicate()
+	road_mat.albedo_color = Color(0.78, 0.74, 0.66)
 
 	for d in districts_data:
 		var c: Dictionary = d.get("center", {})
@@ -218,6 +226,7 @@ func _load_and_build_outer_hubs() -> void:
 	if typeof(parsed) != TYPE_DICTIONARY:
 		return
 	var terrs: Array = parsed.get("territories", [])
+	territories_data = terrs
 	settlement_builder = TerritorySettlementBuilder.new()
 	settlement_builder.name = "OuterTerritorySettlements"
 	add_child(settlement_builder)
@@ -230,6 +239,16 @@ func _load_and_build_outer_hubs() -> void:
 		var oinfo: Dictionary = outer_interiors[tid]
 		interior_portals.append(oinfo["portal_enter"])
 		interior_portals.append(oinfo["portal_exit"])
+
+
+func _dress_world() -> void:
+	if dressing != null and is_instance_valid(dressing):
+		dressing.queue_free()
+	dressing = CityDressing.new()
+	dressing.name = "CityDressing"
+	add_child(dressing)
+	dressing.dress_world(districts_data, district_centers, territories_data)
+	interactables.append_array(dressing.interactables)
 
 
 func _add_marker(parent: Node3D, local_pos: Vector3, col: Color) -> void:

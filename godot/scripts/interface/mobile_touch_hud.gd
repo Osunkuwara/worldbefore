@@ -14,6 +14,9 @@ signal request_rename_slot(slot_index: int, new_label: String)
 signal request_delete_slot(slot_index: int)
 signal request_trigger_event(event_id: String)
 signal request_background_change(bg_id: String)
+signal request_new_journey()
+signal request_continue()
+signal appearance_confirmed(appearance: Dictionary)
 
 var player: PlayerController = null
 var dialogue_panel: DialoguePanel
@@ -21,6 +24,7 @@ var marketplace_panel: MarketplacePanel
 var atlas_journal_panel: AtlasJournalPanel
 var world_map_panel: WorldMapPanel
 var activities_inventory_panel: ActivitiesInventoryPanel
+var customizer_panel: CharacterCustomizerPanel
 
 var _status_label: Label
 var _context_label: Label
@@ -39,6 +43,14 @@ var _look_touch_id: int = -1
 var _joy_origin: Vector2 = Vector2.ZERO
 var _last_look_pos: Vector2 = Vector2.ZERO
 var _saved_offsets: Dictionary = {}
+var _objective_label: Label
+var _compass_label: Label
+var _feedback_label: Label
+var _journal_panel: PanelContainer
+var _journal_body: RichTextLabel
+var _title_panel: PanelContainer
+var _feedback_timer: float = 0.0
+var title_active: bool = false
 
 
 func _ready() -> void:
@@ -85,6 +97,10 @@ func close_all_panels() -> void:
 		world_map_panel.visible = false
 	if activities_inventory_panel != null:
 		activities_inventory_panel.visible = false
+	if customizer_panel != null:
+		customizer_panel.visible = false
+	if _journal_panel != null:
+		_journal_panel.visible = false
 	_sync_play_controls()
 
 
@@ -100,6 +116,12 @@ func is_any_panel_open() -> bool:
 	if world_map_panel != null and world_map_panel.visible:
 		return true
 	if activities_inventory_panel != null and activities_inventory_panel.visible:
+		return true
+	if customizer_panel != null and customizer_panel.visible:
+		return true
+	if _journal_panel != null and _journal_panel.visible:
+		return true
+	if title_active:
 		return true
 	return false
 
@@ -205,7 +227,43 @@ func _build_hud() -> void:
 	_add_util_btn(top_hbox, "Tasks", func(): open_activities_tab(1))
 	_add_util_btn(top_hbox, "Atlas", func(): open_atlas_tab(0))
 	_add_util_btn(top_hbox, "Mystery", func(): open_atlas_tab(2))
+	_add_util_btn(top_hbox, "Journal", func(): toggle_journal())
+	_add_util_btn(top_hbox, "Look", func(): open_customizer())
 	_add_util_btn(top_hbox, "Settings", func(): open_activities_tab(2))
+
+	_objective_label = Label.new()
+	_objective_label.anchor_left = 0.18
+	_objective_label.anchor_right = 0.82
+	_objective_label.offset_top = 100
+	_objective_label.offset_bottom = 128
+	_objective_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_objective_label.add_theme_color_override("font_color", Color(0.96, 0.90, 0.72))
+	add_child(_objective_label)
+
+	_compass_label = Label.new()
+	_compass_label.anchor_left = 0.5
+	_compass_label.anchor_right = 0.5
+	_compass_label.offset_left = -160
+	_compass_label.offset_right = 160
+	_compass_label.offset_top = 128
+	_compass_label.offset_bottom = 152
+	_compass_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	add_child(_compass_label)
+
+	_feedback_label = Label.new()
+	_feedback_label.anchor_left = 0.5
+	_feedback_label.anchor_right = 0.5
+	_feedback_label.anchor_top = 0.42
+	_feedback_label.anchor_bottom = 0.42
+	_feedback_label.offset_left = -220
+	_feedback_label.offset_right = 220
+	_feedback_label.offset_top = -18
+	_feedback_label.offset_bottom = 18
+	_feedback_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_feedback_label.add_theme_font_size_override("font_size", 20)
+	_feedback_label.add_theme_color_override("font_color", Color(1.0, 0.90, 0.55))
+	_feedback_label.visible = false
+	add_child(_feedback_label)
 
 	_context_label = Label.new()
 	_context_label.anchor_left = 0.5
@@ -363,6 +421,173 @@ func _build_panels() -> void:
 	activities_inventory_panel.background_change_requested.connect(func(bg: String): request_background_change.emit(bg))
 	activities_inventory_panel.closed.connect(_sync_play_controls)
 	add_child(activities_inventory_panel)
+
+	customizer_panel = CharacterCustomizerPanel.new()
+	customizer_panel.name = "CharacterCustomizerPanel"
+	customizer_panel.closed.connect(_sync_play_controls)
+	customizer_panel.appearance_confirmed.connect(func(look: Dictionary): appearance_confirmed.emit(look))
+	add_child(customizer_panel)
+
+	_build_journal_panel()
+	_build_title_panel()
+	if DisplayServer.get_name() == "headless":
+		dismiss_title()
+	else:
+		show_title()
+
+
+func open_customizer() -> void:
+	close_all_panels()
+	if customizer_panel != null:
+		var look: Dictionary = player.appearance if player != null else AppearanceCatalog.default_player_appearance()
+		customizer_panel.open_customizer(look, "Save Appearance")
+	_sync_play_controls()
+
+
+func toggle_journal() -> void:
+	if _journal_panel == null:
+		return
+	var opening: bool = not _journal_panel.visible
+	close_all_panels()
+	if opening:
+		refresh_journal()
+		_journal_panel.visible = true
+	_sync_play_controls()
+
+
+func refresh_journal() -> void:
+	if _journal_body == null:
+		return
+	if has_node("/root/ObjectiveSystem"):
+		_journal_body.text = ObjectiveSystem.get_journal_text()
+	else:
+		_journal_body.text = "Journal unavailable."
+
+
+func update_objective_hud(player_pos: Vector3) -> void:
+	if _objective_label == null or not has_node("/root/ObjectiveSystem"):
+		return
+	var active: Dictionary = ObjectiveSystem.get_active()
+	if active.is_empty():
+		_objective_label.text = "All current civic objectives complete. Explore freely."
+		if _compass_label != null:
+			_compass_label.text = ""
+		return
+	_objective_label.text = "Objective: " + str(active.get("title", ""))
+	if _compass_label != null:
+		var wp: Vector3 = active.get("waypoint", Vector3.ZERO)
+		var delta: Vector3 = wp - player_pos
+		var dist: float = Vector2(delta.x, delta.z).length()
+		var dir: String = "ahead"
+		if abs(delta.x) > abs(delta.z):
+			dir = "east" if delta.x > 0.0 else "west"
+		else:
+			dir = "south" if delta.z > 0.0 else "north"
+		_compass_label.text = "Waypoint %dm %s" % [int(dist), dir]
+
+
+func show_feedback(text: String) -> void:
+	if _feedback_label == null:
+		return
+	_feedback_label.text = text
+	_feedback_label.visible = true
+	_feedback_timer = 2.2
+
+
+func show_title() -> void:
+	title_active = true
+	if _title_panel != null:
+		_title_panel.visible = true
+	_sync_play_controls()
+
+
+func dismiss_title() -> void:
+	title_active = false
+	if _title_panel != null:
+		_title_panel.visible = false
+	_sync_play_controls()
+
+
+func _build_journal_panel() -> void:
+	_journal_panel = PanelContainer.new()
+	_journal_panel.visible = false
+	_journal_panel.anchor_left = 0.14
+	_journal_panel.anchor_right = 0.86
+	_journal_panel.anchor_top = 0.14
+	_journal_panel.anchor_bottom = 0.86
+	add_child(_journal_panel)
+	var v := VBoxContainer.new()
+	_journal_panel.add_child(v)
+	var h := HBoxContainer.new()
+	v.add_child(h)
+	var title := Label.new()
+	title.text = "Journal & Objectives"
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	h.add_child(title)
+	var close_btn := Button.new()
+	close_btn.text = "Close"
+	close_btn.custom_minimum_size = Vector2(88, 44)
+	close_btn.pressed.connect(func():
+		_journal_panel.visible = false
+		_sync_play_controls()
+	)
+	h.add_child(close_btn)
+	_journal_body = RichTextLabel.new()
+	_journal_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_journal_body.fit_content = false
+	v.add_child(_journal_body)
+
+
+func _build_title_panel() -> void:
+	_title_panel = PanelContainer.new()
+	_title_panel.visible = false
+	_title_panel.anchor_left = 0.18
+	_title_panel.anchor_right = 0.82
+	_title_panel.anchor_top = 0.16
+	_title_panel.anchor_bottom = 0.84
+	add_child(_title_panel)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 10)
+	_title_panel.add_child(v)
+	var title := Label.new()
+	title.text = "THE WORLD BEFORE"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_size_override("font_size", 28)
+	v.add_child(title)
+	var sub := Label.new()
+	sub.text = "A Civilization Lost to History"
+	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(sub)
+	var blurb := Label.new()
+	blurb.text = "Walk a living city of gardens, workshops, and quiet civic work. Offline. Non-combat."
+	blurb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	blurb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(blurb)
+	var new_btn := Button.new()
+	new_btn.text = "New Journey"
+	new_btn.custom_minimum_size = Vector2(0, 48)
+	new_btn.pressed.connect(func():
+		dismiss_title()
+		request_new_journey.emit()
+	)
+	v.add_child(new_btn)
+	var cont := Button.new()
+	cont.text = "Continue"
+	cont.custom_minimum_size = Vector2(0, 48)
+	cont.pressed.connect(func():
+		dismiss_title()
+		request_continue.emit()
+	)
+	v.add_child(cont)
+
+
+func _process(delta: float) -> void:
+	if _feedback_timer > 0.0:
+		_feedback_timer -= delta
+		if _feedback_timer <= 0.0 and _feedback_label != null:
+			_feedback_label.visible = false
+	if player != null:
+		update_objective_hud(player.global_position)
 
 
 func _add_util_btn(parent: Control, label: String, cb: Callable) -> void:

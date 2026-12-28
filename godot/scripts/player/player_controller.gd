@@ -1,10 +1,11 @@
 class_name PlayerController
 extends CharacterBody3D
-## 3D player character with smooth 1st-person / 3rd-person camera toggle,
+## 3D player character with an articulated human figure, smooth 1st/3rd person camera,
 ## sprint, jump, desktop WASD/mouse input, and mobile touch joystick/look pad input.
 
 signal camera_mode_changed(mode: String)
 signal interact_requested()
+signal appearance_changed(appearance: Dictionary)
 
 const WALK_SPEED: float = 6.2
 const SPRINT_SPEED: float = 10.6
@@ -14,10 +15,14 @@ const GRAVITY: float = 14.0
 var camera_mode: String = "third_person" # first_person | third_person
 var touch_move_input: Vector2 = Vector2.ZERO
 var touch_sprint: bool = false
+var appearance: Dictionary = AppearanceCatalog.default_player_appearance()
 var _pitch: float = -0.22
 var _sensitivity: float = 0.0055
+var _animator: HumanAnimator = null
+var _figure_built: Dictionary = {}
+var _step_timer: float = 0.0
 
-@onready var visual_mesh: MeshInstance3D = $BodyMesh
+@onready var visual_mesh: Node3D = $BodyMesh
 @onready var camera_pivot: Node3D = $CameraPivot
 @onready var fp_camera: Camera3D = $CameraPivot/FirstPersonCamera
 @onready var tp_arm: SpringArm3D = $CameraPivot/ThirdPersonArm
@@ -29,6 +34,22 @@ func _ready() -> void:
 		camera_mode = str(SaveManager.settings.get("camera_mode", "third_person"))
 		_sensitivity = float(SaveManager.settings.get("touch_sensitivity", 0.0055))
 		SaveManager.settings_changed.connect(_on_settings_changed)
+	apply_appearance(appearance)
+	apply_camera_mode(camera_mode)
+
+
+func apply_appearance(next: Dictionary) -> void:
+	appearance = AppearanceCatalog.sanitize(next)
+	if visual_mesh == null:
+		return
+	_figure_built = HumanFigureBuilder.rebuild_into(visual_mesh, appearance, HumanFigureBuilder.LOD_FULL)
+	if _animator != null and is_instance_valid(_animator):
+		_animator.queue_free()
+	_animator = HumanAnimator.new()
+	_animator.name = "PlayerAnimator"
+	visual_mesh.add_child(_animator)
+	_animator.bind(_figure_built)
+	appearance_changed.emit(appearance.duplicate(true))
 	apply_camera_mode(camera_mode)
 
 
@@ -65,6 +86,11 @@ func trigger_jump() -> void:
 		velocity.y = JUMP_VELOCITY
 
 
+func play_action(action_id: String, duration: float = 1.2) -> void:
+	if _animator != null:
+		_animator.play_action(action_id, duration)
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:
 		apply_look_delta(event.relative.x, event.relative.y)
@@ -91,6 +117,9 @@ func _physics_process(delta: float) -> void:
 	if direction != Vector3.ZERO:
 		velocity.x = direction.x * speed
 		velocity.z = direction.z * speed
+		var face := Vector3(direction.x, 0.0, direction.z)
+		if face.length() > 0.05 and visual_mesh != null:
+			visual_mesh.rotation.y = lerp_angle(visual_mesh.rotation.y, atan2(face.x, face.z) - rotation.y, clampf(delta * 10.0, 0.0, 1.0))
 	else:
 		velocity.x = move_toward(velocity.x, 0.0, speed * 4.0 * delta)
 		velocity.z = move_toward(velocity.z, 0.0, speed * 4.0 * delta)
@@ -100,12 +129,24 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 
+	var planar: float = Vector2(velocity.x, velocity.z).length()
+	if _animator != null:
+		_animator.set_locomotion(planar, sprinting)
+	if planar > 0.6 and is_on_floor():
+		_step_timer += delta
+		var interval: float = 0.32 if sprinting else 0.46
+		if _step_timer >= interval:
+			_step_timer = 0.0
+			if has_node("/root/AmbientAudioManager"):
+				AmbientAudioManager.play_footstep(0.92 if sprinting else 1.0)
+
 
 func get_save_state() -> Dictionary:
 	return {
 		"position": {"x": position.x, "y": position.y, "z": position.z},
 		"rotation_y": rotation.y,
 		"camera_mode": camera_mode,
+		"appearance": appearance.duplicate(true),
 	}
 
 
@@ -116,6 +157,10 @@ func apply_save_state(state: Dictionary) -> void:
 	rotation.y = float(state.get("rotation_y", 0.0))
 	if state.has("camera_mode"):
 		apply_camera_mode(str(state["camera_mode"]))
+	if state.has("appearance") and typeof(state["appearance"]) == TYPE_DICTIONARY:
+		apply_appearance(state["appearance"])
+	else:
+		apply_appearance(AppearanceCatalog.default_player_appearance())
 
 
 func _on_settings_changed(s: Dictionary) -> void:

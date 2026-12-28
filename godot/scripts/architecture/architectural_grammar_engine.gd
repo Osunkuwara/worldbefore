@@ -17,10 +17,10 @@ const FAMILIES: Array[String] = [
 
 const MIN_DOOR_WIDTH: float = 3.0
 const MIN_DOOR_HEIGHT: float = 3.2
-const TRI_BUDGET_ORDINARY: int = 1200
-const TRI_BUDGET_LANDMARK: int = 2400
-const DRAW_CALL_BUDGET_ORDINARY: int = 12
-const DRAW_CALL_BUDGET_LANDMARK: int = 36
+const TRI_BUDGET_ORDINARY: int = 2400
+const TRI_BUDGET_LANDMARK: int = 4800
+const DRAW_CALL_BUDGET_ORDINARY: int = 28
+const DRAW_CALL_BUDGET_LANDMARK: int = 64
 
 const LOD_DISTANCES: Dictionary = {
 	"low": {"ordinary": 140.0, "ornament": 85.0, "landmark": 260.0, "plaza": 300.0},
@@ -518,6 +518,16 @@ func build_structure(spec: Dictionary) -> Dictionary:
 		_add_box(root, "Body", size, Vector3(0.0, 0.45 + size.y * 0.5, 0.0), wall_mat, true, stats, lod_tier)
 		_add_box(root, "BandTrim", Vector3(size.x + 0.25, 0.28, size.z + 0.25), Vector3(0.0, 0.45 + size.y * 0.55, 0.0), accent_mat, false, stats, "ornament")
 		_add_box(root, "Cornice", Vector3(size.x + 0.55, 0.4, size.z + 0.55), Vector3(0.0, 0.45 + size.y + 0.2, 0.0), roof_mat, false, stats, lod_tier)
+		_add_box(root, "Door", Vector3(1.15, 2.05, 0.08), Vector3(0.0, 1.48, size.z * 0.5 + 0.06), trim_mat, false, stats, lod_tier)
+		_add_window(root, Vector3(-size.x * 0.28, 2.35, size.z * 0.5 + 0.05), accent_mat, stats)
+		_add_window(root, Vector3(size.x * 0.28, 2.35, size.z * 0.5 + 0.05), accent_mat, stats)
+
+	# Pitched roof planes and a warm doorway lantern keep silhouettes readable at dusk.
+	var roof_y: float = 0.45 + (max(size.y, MIN_DOOR_HEIGHT + 1.8) + 0.55 if hollow else size.y + 0.55)
+	_add_pitched_roof(root, size, roof_y, roof_mat, stats)
+	_add_window(root, Vector3(-size.x * 0.22, 2.6 if hollow else 2.2, size.z * 0.5 + 0.08), accent_mat, stats)
+	_add_window(root, Vector3(size.x * 0.22, 2.6 if hollow else 2.2, size.z * 0.5 + 0.08), accent_mat, stats)
+	_add_box(root, "DoorLantern", Vector3(0.18, 0.24, 0.18), Vector3(size.x * 0.22, 2.55, size.z * 0.5 + 0.28), accent_mat, false, stats, "ornament")
 
 	# 3. Family-specific ornament & silhouette crown.
 	var top_y: float = 0.45 + (max(size.y, MIN_DOOR_HEIGHT + 1.8) + 0.5 if hollow else size.y + 0.4)
@@ -626,6 +636,42 @@ func _add_family_ornament(root: Node3D, family_id: String, size: Vector3, top_y:
 			_add_box(root, "ChevronBand", Vector3(size.x + 0.2, 0.45, size.z + 0.2), Vector3(0.0, top_y - 0.85, 0.0), accent_mat, false, stats, "ornament")
 			for sx in [-1.0, 1.0]:
 				_add_box(root, "Monolith", Vector3(0.7, 1.6, 0.7), Vector3(sx * size.x * 0.42, top_y + 0.8, size.z * 0.42), trim_mat, false, stats, "ornament")
+
+
+func _add_window(parent: Node3D, pos: Vector3, accent_mat: StandardMaterial3D, stats: Dictionary) -> void:
+	var glass := StandardMaterial3D.new()
+	glass.albedo_color = Color(0.95, 0.82, 0.48)
+	glass.roughness = 0.22
+	glass.emission_enabled = true
+	glass.emission = Color(1.0, 0.78, 0.40)
+	glass.emission_energy_multiplier = 0.45
+	_add_box(parent, "Window", Vector3(0.72, 0.86, 0.06), pos, glass, false, stats, "ornament")
+	_add_box(parent, "Sill", Vector3(0.84, 0.08, 0.12), pos + Vector3(0.0, -0.48, 0.02), accent_mat, false, stats, "ornament")
+
+
+func _add_pitched_roof(parent: Node3D, size: Vector3, roof_y: float, roof_mat: StandardMaterial3D, stats: Dictionary) -> void:
+	var left := MeshInstance3D.new()
+	left.name = "RoofPitchL"
+	var box_l := BoxMesh.new()
+	box_l.size = Vector3(size.x + 1.3, 0.16, size.z * 0.62 + 0.6)
+	left.mesh = box_l
+	left.material_override = roof_mat
+	left.position = Vector3(0.0, roof_y + 0.35, size.z * 0.22)
+	left.rotation.x = 0.48
+	_register_lod(left, "ordinary")
+	parent.add_child(left)
+	var right := MeshInstance3D.new()
+	right.name = "RoofPitchR"
+	var box_r := BoxMesh.new()
+	box_r.size = Vector3(size.x + 1.3, 0.16, size.z * 0.62 + 0.6)
+	right.mesh = box_r
+	right.material_override = roof_mat
+	right.position = Vector3(0.0, roof_y + 0.35, -size.z * 0.22)
+	right.rotation.x = -0.48
+	_register_lod(right, "ordinary")
+	parent.add_child(right)
+	stats["triangles"] += 24
+	stats["draw_calls"] += 2
 
 
 func _add_box(parent: Node3D, node_name: String, dims: Vector3, pos: Vector3, mat: StandardMaterial3D, collide: bool, stats: Dictionary, lod_tier: String = "ordinary") -> void:

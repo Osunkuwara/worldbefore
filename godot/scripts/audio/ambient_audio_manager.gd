@@ -35,6 +35,10 @@ var _sfx_streams: Dictionary = {}      # key -> AudioStream
 var _player_a: AudioStreamPlayer = null
 var _player_b: AudioStreamPlayer = null
 var _sfx_player: AudioStreamPlayer = null
+var _bed_player: AudioStreamPlayer = null
+var _harvest_stream: AudioStreamWAV = null
+var _rain_stream: AudioStreamWAV = null
+var _birds_stream: AudioStreamWAV = null
 var _active_slot: int = 0
 var _crossfade_tween: Tween = null
 
@@ -52,6 +56,14 @@ func _ready() -> void:
 	_sfx_player = AudioStreamPlayer.new()
 	_sfx_player.name = "SFXPlayer"
 	add_child(_sfx_player)
+
+	_bed_player = AudioStreamPlayer.new()
+	_bed_player.name = "WeatherBedPlayer"
+	add_child(_bed_player)
+
+	_harvest_stream = _synth_chime(740.0, 0.22)
+	_rain_stream = _synth_noise(0.55, 1.6, true)
+	_birds_stream = _synth_chime(1180.0, 0.18)
 
 	_preload_offline_streams()
 	if has_node("/root/SaveManager"):
@@ -150,6 +162,84 @@ func play_portal_cue() -> void:
 
 func play_footstep(pitch_scale: float = 1.0) -> void:
 	_play_sfx("footstep", pitch_scale)
+
+
+func play_harvest_cue() -> void:
+	_play_generated(_harvest_stream, 1.0)
+
+
+func set_weather_bed(weather_state: String, hour: float) -> void:
+	if _bed_player == null or muted:
+		return
+	var night: bool = hour < 6.0 or hour >= 20.0
+	var target: AudioStreamWAV = null
+	if weather_state == "highland_rain":
+		target = _rain_stream
+	elif not night:
+		target = _birds_stream
+	if target == null:
+		if _bed_player.playing:
+			_bed_player.stop()
+		return
+	if _bed_player.stream != target:
+		_bed_player.stream = target
+		_bed_player.volume_db = linear_to_db(max(0.0001, ambient_volume * 0.35))
+		if not is_headless_driver:
+			_bed_player.play()
+
+
+func _play_generated(stream: AudioStreamWAV, pitch_scale: float) -> void:
+	if muted or _sfx_player == null or stream == null:
+		return
+	_sfx_player.stream = stream
+	_sfx_player.pitch_scale = clampf(pitch_scale, 0.75, 1.35)
+	_sfx_player.volume_db = linear_to_db(max(0.0001, sfx_volume))
+	if not is_headless_driver:
+		_sfx_player.play()
+
+
+func _synth_chime(freq: float, seconds: float) -> AudioStreamWAV:
+	var rate: int = 22050
+	var frames: int = int(float(rate) * seconds)
+	var data := PackedByteArray()
+	data.resize(frames * 2)
+	for i in range(frames):
+		var t: float = float(i) / float(rate)
+		var env: float = exp(-t * 8.0)
+		var sample: float = sin(TAU * freq * t) * env * 0.35
+		var s16: int = int(clamp(sample, -1.0, 1.0) * 32767.0)
+		data[i * 2] = s16 & 0xFF
+		data[i * 2 + 1] = (s16 >> 8) & 0xFF
+	var stream := AudioStreamWAV.new()
+	stream.format = AudioStreamWAV.FORMAT_16_BITS
+	stream.mix_rate = rate
+	stream.stereo = false
+	stream.data = data
+	return stream
+
+
+func _synth_noise(volume: float, seconds: float, loop: bool) -> AudioStreamWAV:
+	var rate: int = 16000
+	var frames: int = int(float(rate) * seconds)
+	var data := PackedByteArray()
+	data.resize(frames * 2)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 17
+	for i in range(frames):
+		var sample: float = (rng.randf() * 2.0 - 1.0) * volume * 0.18
+		var s16: int = int(clamp(sample, -1.0, 1.0) * 32767.0)
+		data[i * 2] = s16 & 0xFF
+		data[i * 2 + 1] = (s16 >> 8) & 0xFF
+	var stream := AudioStreamWAV.new()
+	stream.format = AudioStreamWAV.FORMAT_16_BITS
+	stream.mix_rate = rate
+	stream.stereo = false
+	stream.data = data
+	if loop:
+		stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
+		stream.loop_begin = 0
+		stream.loop_end = frames
+	return stream
 
 
 func _play_sfx(key: String, pitch_scale: float = 1.0) -> void:

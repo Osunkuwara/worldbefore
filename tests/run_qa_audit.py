@@ -555,6 +555,58 @@ record("QA-30", "M4 dialogue/errands expand, slot rename/delete exist, CI workfl
        and ci_ok,
        f"branches={len(named_branch_ids)}, activities={len(acts)}, ci_ok={ci_ok}")
 
+# QA-31: articulated humans, customizer, dressing, objectives, stewardship
+human_src = ""
+custom_src = ""
+dress_src = ""
+obj_src = ""
+stew_src = ""
+player_src = ""
+npc_src = ""
+for rel, bucket in [
+    ("scripts/characters/human_figure_builder.gd", "human"),
+    ("scripts/interface/character_customizer_panel.gd", "custom"),
+    ("scripts/world/city_dressing.gd", "dress"),
+    ("scripts/gameplay/objective_system.gd", "obj"),
+    ("scripts/gameplay/stewardship_system.gd", "stew"),
+    ("scripts/player/player_controller.gd", "player"),
+    ("scripts/npc/npc_agent.gd", "npc"),
+]:
+    p = os.path.join(GODOT, rel)
+    txt = ""
+    if os.path.isfile(p):
+        with open(p, "r", encoding="utf-8") as f:
+            txt = f.read()
+    if bucket == "human":
+        human_src = txt
+    elif bucket == "custom":
+        custom_src = txt
+    elif bucket == "dress":
+        dress_src = txt
+    elif bucket == "obj":
+        obj_src = txt
+    elif bucket == "stew":
+        stew_src = txt
+    elif bucket == "player":
+        player_src = txt
+    else:
+        npc_src = txt
+proj_ok_overhaul = (
+    'StewardshipSystem="*res://scripts/gameplay/stewardship_system.gd"' in proj_txt and
+    'ObjectiveSystem="*res://scripts/gameplay/objective_system.gd"' in proj_txt
+)
+qa31_ok = (
+    "HumanFigureBuilder" in human_src and "Shoulder_" in human_src and "PupilL" in human_src and
+    "CharacterCustomizerPanel" in custom_src and "SubViewport" in custom_src and
+    "CityDressing" in dress_src and "LanternPost" in dress_src and "CropBed_" in dress_src and
+    "obj_meet_steward" in obj_src and "restore_market" in stew_src and
+    "apply_appearance" in player_src and "appearance" in player_src and
+    "HumanFigureBuilder" in npc_src and "CapsuleMesh" not in npc_src and
+    named_count == 30 and regional_count == 12 and proj_ok_overhaul
+)
+record("QA-31", "Articulated humans, customizer, city dressing, objectives & stewardship wired; NPC counts unchanged",
+       qa31_ok, f"named={named_count}, regional={regional_count}")
+
 passed = sum(1 for _, _, ok, _ in results if ok)
 total = len(results)
 print(f"\nSUMMARY: {passed}/{total} QA checks PASSED.")
