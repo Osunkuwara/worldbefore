@@ -135,6 +135,11 @@ func select_topic(topic_id: String) -> Dictionary:
 				var acts: Array = LifeActivitiesSystem.get_activities_for_npc(active_npc.npc_id)
 				if not acts.is_empty():
 					reply += " I have %d practical task(s) listed below if you wish to help." % acts.size()
+			if has_node("/root/CivilisationSim"):
+				var work_tid: String = str(d.get("territory_id", "terraced_kingdoms"))
+				var food_now: float = float(CivilisationSim.get_territory_state(work_tid).get("economy", {}).get("food_supply", 80.0))
+				if food_now < 55.0:
+					reply += " The district is stretched thin, so any honest help matters more than usual."
 			if active_npc.record_dialogue_flag("asked_work"):
 				rel_delta = 3
 		"rumour":
@@ -143,6 +148,12 @@ func select_topic(topic_id: String) -> Dictionary:
 			var p_idx: float = CivilisationSim.get_price_index(tid) if has_node("/root/CivilisationSim") else 1.0
 			var civic_note: String = CivilisationSim.get_civic_rumour_note(tid) if has_node("/root/CivilisationSim") else ""
 			reply = "Trade stands around %.2fx normal rates right now. %s %s" % [p_idx, sim_text, civic_note]
+			if active_npc.relationship_score >= 30:
+				reply += " Because we have spoken plainly before, I will add this: I would rather you hear the awkward tally than a polished rumour."
+			elif has_node("/root/CivilisationSim"):
+				var trust_now: float = float(CivilisationSim.get_territory_state(tid).get("social_political", {}).get("civic_trust", 50.0))
+				if trust_now < 40.0:
+					reply += " People are measuring their words until the square feels steadier."
 			if active_npc.record_dialogue_flag("asked_rumour"):
 				rel_delta = 2
 		"mystery":

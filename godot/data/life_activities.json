@@ -334,6 +334,57 @@
       "atlas_unlock_id": "reg_sn_vault",
       "optional_clue_id": "clue_station_seal",
       "required_item_id": ""
+    },
+    {
+      "id": "act_m4_charter_blank_index",
+      "title": "Charter Blank-Index Filing",
+      "profession": "scholarship",
+      "npc_id": "npc_02",
+      "district_id": "grand_square",
+      "territory_id": "terraced_kingdoms",
+      "difficulty": "apprentice",
+      "summary": "Help Marcus Valen file a ruled blank for the skipped year-mark without inventing a missing season.",
+      "steps_text": "Copy the gap as a gap, date the blank, and lodge the duplicate slip with the Rotunda clerks.",
+      "coin_reward": 22,
+      "skill_xp": 40,
+      "reputation_gain": 9,
+      "atlas_unlock_id": "arch_classical",
+      "optional_clue_id": "clue_charter_gap",
+      "required_item_id": ""
+    },
+    {
+      "id": "act_m4_foundation_trace",
+      "title": "Dry-Stone Foundation Trace",
+      "profession": "craftsmanship",
+      "npc_id": "npc_04",
+      "district_id": "grand_square",
+      "territory_id": "terraced_kingdoms",
+      "difficulty": "journeyman",
+      "summary": "Trace older terrace foundations that no longer follow the re-laid plaza lines.",
+      "steps_text": "Walk the dry-stone edges with Hana Takahashi and mark both grids on the survey sheet.",
+      "coin_reward": 28,
+      "skill_xp": 55,
+      "reputation_gain": 11,
+      "atlas_unlock_id": "arch_east_asian",
+      "optional_clue_id": "",
+      "required_item_id": ""
+    },
+    {
+      "id": "act_m4_dual_weight_slip",
+      "title": "Dual-Standard Weight Slip",
+      "profession": "trading",
+      "npc_id": "npc_07",
+      "district_id": "merchant_quarter",
+      "territory_id": "terraced_kingdoms",
+      "difficulty": "apprentice",
+      "summary": "Record old bronze and new guild weights on one assay slip without averaging the two standards.",
+      "steps_text": "Weigh the sample twice with Amina Yusuf and name the standard used on each line.",
+      "coin_reward": 26,
+      "skill_xp": 48,
+      "reputation_gain": 10,
+      "atlas_unlock_id": "terr_terraced_kingdoms",
+      "optional_clue_id": "",
+      "required_item_id": ""
     }
   ]
 }

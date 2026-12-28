@@ -7,6 +7,8 @@ signal save_requested()
 signal load_requested()
 signal save_slot_requested(slot_index: int)
 signal load_slot_requested(slot_index: int)
+signal rename_slot_requested(slot_index: int, new_label: String)
+signal delete_slot_requested(slot_index: int)
 signal trigger_event_requested(event_id: String)
 signal background_change_requested(bg_id: String)
 signal closed()
@@ -18,6 +20,7 @@ var _skills_view: RichTextLabel
 var _activities_box: VBoxContainer
 var _settings_info: RichTextLabel
 var _settings_box: VBoxContainer
+var _pending_delete_slot: int = -1
 
 
 func _ready() -> void:
@@ -286,7 +289,9 @@ func _slot_summary(peek: Dictionary) -> String:
 	var schema_v: int = int(peek.get("schema_version", 0))
 	var mig: String = " · needs migration" if bool(peek.get("needs_migration", false)) else ""
 	var active: String = " · Active" if bool(peek.get("active", false)) else ""
-	return "Slot %d — Day %d · %s · %d CM · v%d%s%s" % [slot_n, day_n, terr.capitalize(), coins, schema_v, mig, active]
+	var custom: String = str(peek.get("slot_label", "")).strip_edges()
+	var prefix: String = custom if custom != "" else ("Slot %d" % slot_n)
+	return "%s — Day %d · %s · %d CM · v%d%s%s" % [prefix, day_n, terr.capitalize(), coins, schema_v, mig, active]
 
 
 func _add_save_slot_controls() -> void:
@@ -324,6 +329,45 @@ func _add_save_slot_controls() -> void:
 			refresh_all()
 		)
 		row.add_child(load_btn)
+
+		var occupied: bool = bool(peek.get("exists", false)) and not bool(peek.get("corrupt", false))
+		var rename_row := HBoxContainer.new()
+		rename_row.add_theme_constant_override("separation", 8)
+		_settings_box.add_child(rename_row)
+		var name_edit := LineEdit.new()
+		name_edit.placeholder_text = "Rename Slot %d" % (slot_index + 1)
+		name_edit.text = str(peek.get("slot_label", ""))
+		name_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		name_edit.custom_minimum_size = Vector2(0, 44)
+		name_edit.editable = occupied
+		rename_row.add_child(name_edit)
+		var rename_btn := Button.new()
+		rename_btn.text = "Rename"
+		rename_btn.custom_minimum_size = Vector2(96, 44)
+		rename_btn.disabled = not occupied
+		rename_btn.pressed.connect(func():
+			rename_slot_requested.emit(slot_index, name_edit.text)
+			refresh_all()
+		)
+		rename_row.add_child(rename_btn)
+
+		var delete_btn := Button.new()
+		delete_btn.custom_minimum_size = Vector2(0, 44)
+		delete_btn.disabled = not bool(peek.get("exists", false))
+		if _pending_delete_slot == slot_index:
+			delete_btn.text = "Confirm delete Slot %d" % (slot_index + 1)
+			delete_btn.pressed.connect(func():
+				delete_slot_requested.emit(slot_index)
+				_pending_delete_slot = -1
+				refresh_all()
+			)
+		else:
+			delete_btn.text = "Delete Slot %d" % (slot_index + 1)
+			delete_btn.pressed.connect(func():
+				_pending_delete_slot = slot_index
+				refresh_all()
+			)
+		_settings_box.add_child(delete_btn)
 
 
 func _shift_controls_inward() -> void:

@@ -212,6 +212,28 @@
         "mystery_stance": [
           "deliberate_erasure",
           "lost_continuum"
+        ],
+        "branches": [
+          {
+            "id": "branch_charter_gap",
+            "label": "Ask why the year-mark skips a season",
+            "reply": "The seal is sound, but the year-mark jumps. I copy the gap as a gap. Filling it from memory would make a cleaner page and a worse record.",
+            "relationship_delta": 2,
+            "followups": [
+              {
+                "id": "branch_charter_gap_copy",
+                "label": "Ask how clerks handle a missing season",
+                "reply": "We leave a ruled blank, date the blank, and note who last held the folio. Later readers can argue about the missing season without mistaking our guess for the original hand.",
+                "relationship_delta": 2
+              },
+              {
+                "id": "branch_charter_gap_treaty",
+                "label": "Ask whether the skipped season affects treaties",
+                "reply": "A treaty dated inside the skip is copied twice: once as written, once with the gap marked. Merchants dislike the delay. I prefer a delayed copy to a confident error.",
+                "relationship_delta": 1
+              }
+            ]
+          }
         ]
       },
       "current_activity": "Morning duties at Council Rotunda"
@@ -399,6 +421,28 @@
         "attitude": 0,
         "mystery_stance": [
           "lost_continuum"
+        ],
+        "branches": [
+          {
+            "id": "branch_foundation_survey",
+            "label": "Ask why older foundations ignore the new plaza lines",
+            "reply": "The plaza was re-laid for carts and processions. The older stone still follows the terrace slope. When the two disagree I draw both, labelled, rather than force one grid over the other.",
+            "relationship_delta": 2,
+            "followups": [
+              {
+                "id": "branch_foundation_survey_load",
+                "label": "Ask how bridge load limits relate to those foundations",
+                "reply": "A bridge that looks modern may still sit on the older abutment. I mark the load from the weaker of the two, even if that slows the heavier carts.",
+                "relationship_delta": 2
+              },
+              {
+                "id": "branch_foundation_survey_copy",
+                "label": "Ask who receives the finished street survey",
+                "reply": "The Rotunda keeps one copy, the works yard keeps another, and I keep a third with the dry-stone notes. If one sheet is lost, the foundations are still recoverable.",
+                "relationship_delta": 1
+              }
+            ]
+          }
         ]
       },
       "current_activity": "Morning duties at Rotunda Drafting Room"
@@ -683,6 +727,28 @@
         "attitude": 0,
         "mystery_stance": [
           "lost_continuum"
+        ],
+        "branches": [
+          {
+            "id": "branch_bronze_weights",
+            "label": "Ask why older bronze weights run light",
+            "reply": "Two official sets sit on my bench. The older bronze marks run about two percent light against the newer guild standards. I record both readings. I do not average them into a prettier number.",
+            "relationship_delta": 2,
+            "followups": [
+              {
+                "id": "branch_bronze_weights_market",
+                "label": "Ask how merchants should trade while the sets disagree",
+                "reply": "Name the set on the slip. A price weighed on old bronze is honest if everyone knows which bronze. Trouble starts when a seller quotes one standard and weighs on the other.",
+                "relationship_delta": 2
+              },
+              {
+                "id": "branch_bronze_weights_purity",
+                "label": "Ask whether coin purity is part of the same problem",
+                "reply": "Sometimes. A light coin and a light weight can hide each other. I test them separately, then write both results on the same assay slip.",
+                "relationship_delta": 1
+              }
+            ]
+          }
         ]
       },
       "current_activity": "Morning duties at Maritime Exchange Hall"

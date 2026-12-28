@@ -430,6 +430,32 @@ func _run_suite() -> void:
 			harvest_after_rain > harvest_before_rain and harvest_after_dust < harvest_after_rain and bool(rumour_res.get("ok", false)) and str(rumour_res.get("reply", "")).find("dust haze") != -1,
 			"harvest %.2f->%.2f->%.2f rumour=%s" % [harvest_before_rain, harvest_after_rain, harvest_after_dust, str(rumour_res.get("reply", "")).substr(0, 72)])
 
+		# 21. Additional authored branches and civic errands; NPC counts unchanged
+		var clerk = npc_mgr.get_npc_by_id("npc_02")
+		hud.open_dialogue(clerk)
+		var clerk_parent: Dictionary = hud.dialogue_panel.select_topic("branch_charter_gap")
+		var clerk_follow: Dictionary = hud.dialogue_panel.select_topic("branch_charter_gap_copy")
+		hud.close_all_panels()
+		var new_act_ok: bool = bool(acts.accept_activity("act_m4_charter_blank_index").get("ok", false)) and bool(acts.complete_activity("act_m4_charter_blank_index").get("ok", false))
+		_check("New NPC branches and civic errands work; named counts stay 30 + 12",
+			npc_mgr.named_agents.size() == 30 and npc_mgr.regional_named_agents.size() == 12 and bool(clerk_parent.get("ok", false)) and bool(clerk_follow.get("ok", false)) and str(clerk_follow.get("reply", "")).find("blank") != -1 and new_act_ok and acts.get_all_activities().size() >= 21,
+			"named=%d regional=%d acts=%d" % [npc_mgr.named_agents.size(), npc_mgr.regional_named_agents.size(), acts.get_all_activities().size()])
+
+		# 22. Slot rename and delete; Slot 0 backup remains
+		save_mgr.save_slot(1, {
+			"player": player.get_save_state(),
+			"world": {"time_of_day": 12.0, "day_count": 5, "weather": "clear"},
+			"npc_states": npc_mgr.serialize_states(),
+		})
+		var renamed: bool = save_mgr.rename_slot(1, "Harbour Run")
+		var renamed_peek: Dictionary = save_mgr.peek_save_file(save_mgr.get_slot_path(1))
+		var deleted: bool = save_mgr.delete_slot(1)
+		var deleted_peek: Dictionary = save_mgr.peek_save_file(save_mgr.get_slot_path(1))
+		var backup_still: bool = FileAccess.file_exists(save_mgr.get_legacy_backup_path(0))
+		_check("Save slots can be renamed and deleted without removing the Slot 0 backup",
+			renamed and str(renamed_peek.get("slot_label", "")) == "Harbour Run" and deleted and not bool(deleted_peek.get("exists", true)) and backup_still,
+			"label=%s deleted=%s backup=%s" % [str(renamed_peek.get("slot_label", "")), str(deleted), str(backup_still)])
+
 		main_node.queue_free()
 
 	print("HEADLESS SUMMARY: %d passed, %d failed." % [_passed, _failed])
