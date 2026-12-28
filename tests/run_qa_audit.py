@@ -138,38 +138,55 @@ record("QA-07", "Optional Reset mystery seeds all 3 interpretations with no forc
        myst.get("optional") is True and myst.get("forced_ending") is False and interps == expected_interps and len(clues) >= 6,
        f"clues={len(clues)}, optional={myst.get('optional')}, forced_ending={myst.get('forced_ending')}")
 
-# QA-08: Offline-first audit (zero network/telemetry/login/account calls in godot/)
+# QA-08: Offline-first with optional online — no telemetry; sockets only after Connect
 banned_patterns = [
-    r"\bHTTPRequest\b", r"\bHTTPClient\b", r"\bWebSocketPeer\b",
+    r"\bHTTPRequest\b", r"\bHTTPClient\b",
     r"\bENetMultiplayerPeer\b", r"\bMultiplayerAPI\b", r"https?://",
     r"OS\.shell_open", r"analytics", r"telemetry", r"oauth",
 ]
 violations = []
+ws_files = []
 for root_dir, _, files in os.walk(GODOT):
     for fn in files:
         if fn.endswith((".gd", ".tscn", ".godot", ".cfg")):
             fp = os.path.join(root_dir, fn)
+            rel = os.path.relpath(fp, GODOT)
             with open(fp, "r", encoding="utf-8", errors="ignore") as f:
                 content = f.read()
             for pat in banned_patterns:
                 m = re.search(pat, content, re.IGNORECASE)
                 if m:
-                    violations.append(f"{os.path.relpath(fp, GODOT)}:{m.group(0)}")
-record("QA-08", "Offline-first audit (zero network/telemetry/account requirements in godot/)",
-       len(violations) == 0,
-       "clean" if not violations else f"violations={violations}")
+                    violations.append(f"{rel}:{m.group(0)}")
+            if re.search(r"\bWebSocketPeer\b", content):
+                ws_files.append(rel)
+online_session_path = os.path.join(GODOT, "scripts/online/online_session.gd")
+online_src = ""
+if os.path.isfile(online_session_path):
+    with open(online_session_path, "r", encoding="utf-8") as f:
+        online_src = f.read()
+ready_auto_connect = False
+if "func _ready()" in online_src:
+    ready_block = online_src.split("func _ready()", 1)[1].split("func ", 1)[0]
+    ready_auto_connect = "connect_to_url" in ready_block or "connect_to_relay" in ready_block
+ws_ok = ws_files == ["scripts/online/online_session.gd"] and "func connect_to_relay" in online_src and not ready_auto_connect
+record("QA-08", "Offline-first audit: solo play has no telemetry; WebSocketPeer only in optional OnlineSession",
+       len(violations) == 0 and ws_ok,
+       "clean" if not violations and ws_ok else f"violations={violations}, ws_files={ws_files}, auto={ready_auto_connect}")
 
-# QA-09: Android export preset enforces offline INTERNET=false
+# QA-09: Android INTERNET enabled for optional online; Web export is single-threaded
 preset_path = os.path.join(GODOT, "export_presets.cfg")
 with open(preset_path, "r", encoding="utf-8") as f:
     preset_txt = f.read()
-android_offline_ok = (
+android_online_ok = (
     'platform="Android"' in preset_txt and
-    "permissions/internet=false" in preset_txt and
+    "permissions/internet=true" in preset_txt and
+    "permissions/internet=false" not in preset_txt and
     "architectures/arm64-v8a=true" in preset_txt and
-    "architectures/armeabi-v7a=true" in preset_txt
+    "architectures/armeabi-v7a=true" in preset_txt and
+    'platform="Web"' in preset_txt and
+    "variant/thread_support=false" in preset_txt
 )
-record("QA-09", "Android export preset configured for offline-only ARM64+ARMv7", android_offline_ok)
+record("QA-09", "Android INTERNET enabled for optional online; Web export is single-threaded ARM-ready", android_online_ok)
 
 # QA-10: All .tscn and project.godot res:// paths resolve to existing files
 res_refs = set()
@@ -606,6 +623,44 @@ qa31_ok = (
 )
 record("QA-31", "Articulated humans, customizer, city dressing, objectives & stewardship wired; NPC counts unchanged",
        qa31_ok, f"named={named_count}, regional={regional_count}")
+
+# QA-32: optional online multiplayer client + unified relay/web server
+online_files = [
+    "scripts/online/online_session.gd",
+    "scripts/online/remote_avatar.gd",
+    "scripts/online/presence_manager.gd",
+    "scripts/interface/online_panel.gd",
+    "scripts/interface/private_chat_panel.gd",
+]
+online_missing = [rel for rel in online_files if not os.path.isfile(os.path.join(GODOT, rel))]
+with open(os.path.join(GODOT, "scripts/interface/mobile_touch_hud.gd"), "r", encoding="utf-8") as f:
+    hud_online_src = f.read()
+with open(os.path.join(GODOT, "project.godot"), "r", encoding="utf-8") as f:
+    proj_online = f.read()
+server_ok = all(os.path.isfile(os.path.join(ROOT, rel)) for rel in [
+    "server/relay.py", "server/ws_lite.py", "server/Dockerfile", "server/README.md"
+])
+qa32_ok = (
+    len(online_missing) == 0 and
+    'OnlineSession="*res://scripts/online/online_session.gd"' in proj_online and
+    "OnlinePanel" in hud_online_src and
+    "PrivateChatPanel" in hud_online_src and
+    "open_online" in hud_online_src and
+    "toggle_touch_controls" in hud_online_src and
+    server_ok and
+    named_count == 30 and regional_count == 12
+)
+record("QA-32", "Optional online panel, private chat, remote avatars & unified relay/web server present",
+       qa32_ok, f"missing={online_missing}, server_ok={server_ok}")
+
+# QA-33: committed Web export carries no private-key PEM labels
+wasm_path = os.path.join(ROOT, "server/web/index.wasm")
+wasm_ok = False
+if os.path.isfile(wasm_path):
+    with open(wasm_path, "rb") as f:
+        wasm_bytes = f.read()
+    wasm_ok = wasm_bytes[:4] == b"\x00asm" and b"PRIVATE KEY-----" not in wasm_bytes
+record("QA-33", "Web export is a WebAssembly module without private-key PEM labels", wasm_ok)
 
 passed = sum(1 for _, _, ok, _ in results if ok)
 total = len(results)

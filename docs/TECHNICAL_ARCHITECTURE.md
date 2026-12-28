@@ -34,8 +34,10 @@ Zero world lore, NPC bios, or price tables are hardcoded in rendering logic. All
 - `atlas_entries.json` — historical periods, territories, architectural families, cultural records, evidence labels
 - `mystery_clues.json` — 9 optional Reset clues mapped to 3 interpretations & 5 layers
 
-## 3. Autoload Ordering & Zero-Network Guarantee
-`SaveManager` initializes first so settings/saved state can be read cleanly. Data-only autoloads (`CivilisationSim`, `InventorySystem`, `MarketplaceSystem`, `DiscoverySystem`, `ResetMysterySystem`, `AtlasJournalSystem`, `GlobalTravelManager`, `AmbientAudioManager`) have **zero** dependencies on `HTTPRequest`, `WebSocketPeer`, `ENetMultiplayerPeer`, `OS.shell_open`, or external URLs.
+## 3. Autoload Ordering & Offline-First Guarantee
+`SaveManager` initializes first so settings/saved state can be read cleanly. Simulation autoloads have **zero** dependencies on `HTTPRequest`, `ENetMultiplayerPeer`, `OS.shell_open`, or external URLs. `OnlineSession` is optional: it creates a `WebSocketPeer` only after the player taps Connect. Solo play never opens a socket.
+
+The unified `server/` process serves the Godot Web export at `/`, health at `/health`, and the multiplayer relay at `/ws`.
 
 ## 4. Compatibility & Portability Note
 - Engine choice (Godot 4.4.1) remains open for re-evaluation if physical Android hardware testing surfaces Vulkan/GLES3 driver issues.

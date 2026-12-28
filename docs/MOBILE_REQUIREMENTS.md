@@ -20,12 +20,12 @@ All HUD controls are implemented in `godot/scripts/interface/mobile_touch_hud.gd
 - **No HUD Clutter:** Secondary panels (Map, Inventory, Market, Atlas, Journal, Mystery, Dialogue, Settings) open as clean modal drawers and close in one tap.
 
 ## 3. Offline, Battery & Storage Constraints
-- **Zero Network Permission:** Android export preset disables `INTERNET` permission entirely for v1.0 offline guarantee.
+- **Offline-first, optional online:** Solo play makes zero network calls. Android `INTERNET` is enabled so a player can opt into First City rooms. The game never auto-connects.
 - **Local Save Footprint:** Up to 3 compact JSON save slots under `user://` (`twb_save_slot_0.json` remains the original default).
 - **No Mandatory Downloads:** All core scenes, scripts, and JSON registries ship inside the APK/AAB package.
 - **Pause/Background Safety:** Auto-save hook triggers on `NOTIFICATION_APPLICATION_PAUSED` and `NOTIFICATION_WM_CLOSE_REQUEST`.
 
 ## 4. Verification Disclaimer (Mandatory Honest Reporting)
-- **APK compilation:** A signed debug APK was produced with official Godot 4.4.1, OpenJDK 17, and Android SDK 34. Signature verification passed. The package requests no INTERNET permission.
+- **APK compilation:** Signed debug APKs request `INTERNET` so optional online can work. Solo play still makes no network calls until Connect. Physical device testing remains pending.
 - **Not Yet Verified:** Installation, launch, thermal throttling, battery drain, Vulkan vs. GLES3 driver bugs, touch latency, and 30/60 FPS targets have **not** been tested on physical Android hardware.
 - **Desktop HUD check:** Landscape window inspection covered the utility bar, joystick, action buttons, and modal panels. That is not a substitute for a phone playtest.

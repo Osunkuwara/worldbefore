@@ -8,7 +8,7 @@
 
 ## 1. Protected Decisions Verification (Zero Regressions)
 - [x] Android-first target: `window/handheld/orientation=4` (sensor landscape), Mobile renderer (`rendering_method="mobile"`), `import_etc2_astc=true`, ARM64 + ARMv7 export preset.
-- [x] 100% offline-playable: zero network/HTTP/WebSocket/telemetry calls across `godot/`; `permissions/internet=false`.
+- [x] Offline-first: solo play makes zero network calls. Optional online uses `WebSocketPeer` only after Connect. Android `INTERNET` is enabled for that opt-in path.
 - [x] Both 1st-person and 3rd-person camera modes verified in Godot headless runtime.
 - [x] All 7 territories geographically accessible & honestly labelled: First City (`terraced_kingdoms`) = `authored_full_m1` (deepest 8-district hub); all 6 outer territories upgraded to `settlement_m3` (substantial 6-building regional settlements with lower density than First City).
 - [x] Non-combat progression ONLY: zero combat XP, kill counts, weapon damage, or combat loops across all scripts and 18 activities.

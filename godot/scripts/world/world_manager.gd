@@ -12,8 +12,10 @@ extends Node3D
 
 var _active_interactable: Dictionary = {}
 var _active_npc: NPCAgent = null
+var _active_remote: RemoteAvatar = null
 var _ui_refresh_timer: float = 0.0
 var atmosphere: AtmosphereFX = null
+var presence: PresenceManager = null
 
 
 func _ready() -> void:
@@ -26,6 +28,13 @@ func _ready() -> void:
 	add_child(atmosphere)
 	atmosphere.setup(player)
 	hud.bind_player(player)
+	presence = PresenceManager.new()
+	presence.name = "PresenceManager"
+	add_child(presence)
+	presence.bind_player(player)
+	if has_node("/root/OnlineSession"):
+		OnlineSession.bind_local_appearance(player.appearance)
+		player.appearance_changed.connect(func(look: Dictionary): OnlineSession.bind_local_appearance(look))
 	hud.request_interact.connect(_on_interact)
 	hud.request_new_journey.connect(_on_new_journey)
 	hud.request_continue.connect(_on_continue_requested)
@@ -99,7 +108,18 @@ func _refresh_status_bar() -> void:
 
 
 func _update_proximity_prompt() -> void:
+	_active_remote = null
+	if presence != null and has_node("/root/OnlineSession") and OnlineSession.is_online():
+		_active_remote = presence.find_nearest(player.global_position, 4.8)
 	_active_npc = npc_manager.find_nearest_named_npc(player.global_position, 4.8)
+	if _active_remote != null:
+		var remote_d: float = player.global_position.distance_to(_active_remote.global_position)
+		var npc_d: float = 999.0 if _active_npc == null else player.global_position.distance_to(_active_npc.global_position)
+		if remote_d <= npc_d:
+			hud.set_context_prompt("Private Chat with %s" % _active_remote.display_name)
+			_active_npc = null
+			return
+		_active_remote = null
 	if _active_npc != null:
 		hud.set_context_prompt("Talk to %s (%s)" % [_active_npc.display_name, str(_active_npc.data.get("occupation", ""))])
 		return
@@ -164,6 +184,10 @@ func exit_interior(id_or_district: String) -> Dictionary:
 
 
 func _on_interact() -> void:
+	if _active_remote != null and has_node("/root/OnlineSession"):
+		OnlineSession.send_invite(_active_remote.player_id)
+		hud.show_feedback("Private chat invite sent to %s" % _active_remote.display_name)
+		return
 	if _active_npc != null:
 		hud.open_dialogue(_active_npc)
 		if has_node("/root/ObjectiveSystem"):

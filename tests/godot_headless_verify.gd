@@ -29,9 +29,12 @@ func _run_suite() -> void:
 	var acts := root.get_node_or_null("LifeActivitiesSystem")
 	var stew := root.get_node_or_null("StewardshipSystem")
 	var objs := root.get_node_or_null("ObjectiveSystem")
+	var online := root.get_node_or_null("OnlineSession")
 
 	_check("All 10 autoload singletons initialized",
 		save_mgr != null and civ != null and inv != null and mkt != null and disc != null and myst != null and atlas != null and travel != null and audio != null and acts != null)
+	_check("OnlineSession starts offline and does not open a socket during solo boot",
+		online != null and str(online.status) == "offline" and online._socket == null and not bool(online.is_online()))
 
 	# 1. Load main scene and verify full 3D world build
 	var packed: PackedScene = load("res://scenes/main.tscn")
@@ -472,6 +475,12 @@ func _run_suite() -> void:
 		_check("Player and NPCs use articulated human figures; customizer, dressing, stewardship work",
 			player_fig != null and npc_fig != null and dressed != null and customizer_ok and stew != null and objs != null and int(saved_look.get("skin", -1)) == 5 and str(saved_look.get("hair_style", "")) == "braids" and bool(forage_res.get("ok", false)) and bool(garden_res.get("ok", false)) and objs.completed_ids.has("obj_meet_steward"),
 			"player_fig=%s npc_fig=%s dressed=%s vitality=%s" % [str(player_fig != null), str(npc_fig != null), str(dressed != null), str(stew.vitality if stew != null else -1)])
+
+		# 24. Optional online UI exists; solo boot still has no remote avatars
+		var presence = main_node.get_node_or_null("PresenceManager")
+		_check("Optional Online panel and private chat exist; solo world has no remote avatars",
+			hud.online_panel != null and hud.private_chat_panel != null and presence != null and presence.avatars.size() == 0 and str(online.status) == "offline",
+			"panel=%s chat=%s remotes=%d" % [str(hud.online_panel != null), str(hud.private_chat_panel != null), presence.avatars.size() if presence != null else -1])
 
 		main_node.queue_free()
 

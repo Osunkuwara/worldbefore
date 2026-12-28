@@ -25,6 +25,8 @@ var atlas_journal_panel: AtlasJournalPanel
 var world_map_panel: WorldMapPanel
 var activities_inventory_panel: ActivitiesInventoryPanel
 var customizer_panel: CharacterCustomizerPanel
+var online_panel: OnlinePanel
+var private_chat_panel: PrivateChatPanel
 
 var _status_label: Label
 var _context_label: Label
@@ -51,6 +53,13 @@ var _journal_body: RichTextLabel
 var _title_panel: PanelContainer
 var _feedback_timer: float = 0.0
 var title_active: bool = false
+var touch_controls_enabled: bool = true
+var _invite_banner: PanelContainer
+var _invite_label: Label
+var _online_chip: Label
+var _touch_toggle_btn: Button
+var _keyboard_look_id: int = -1
+var _last_keyboard_look: Vector2 = Vector2.ZERO
 
 
 func _ready() -> void:
@@ -99,6 +108,10 @@ func close_all_panels() -> void:
 		activities_inventory_panel.visible = false
 	if customizer_panel != null:
 		customizer_panel.visible = false
+	if online_panel != null:
+		online_panel.visible = false
+	if private_chat_panel != null:
+		private_chat_panel.visible = false
 	if _journal_panel != null:
 		_journal_panel.visible = false
 	_sync_play_controls()
@@ -118,6 +131,10 @@ func is_any_panel_open() -> bool:
 	if activities_inventory_panel != null and activities_inventory_panel.visible:
 		return true
 	if customizer_panel != null and customizer_panel.visible:
+		return true
+	if online_panel != null and online_panel.visible:
+		return true
+	if private_chat_panel != null and private_chat_panel.visible:
 		return true
 	if _journal_panel != null and _journal_panel.visible:
 		return true
@@ -229,7 +246,13 @@ func _build_hud() -> void:
 	_add_util_btn(top_hbox, "Mystery", func(): open_atlas_tab(2))
 	_add_util_btn(top_hbox, "Journal", func(): toggle_journal())
 	_add_util_btn(top_hbox, "Look", func(): open_customizer())
+	_add_util_btn(top_hbox, "Online", func(): open_online())
 	_add_util_btn(top_hbox, "Settings", func(): open_activities_tab(2))
+	_touch_toggle_btn = Button.new()
+	_touch_toggle_btn.text = "Touch"
+	_touch_toggle_btn.custom_minimum_size = Vector2(72, 44)
+	_touch_toggle_btn.pressed.connect(toggle_touch_controls)
+	top_hbox.add_child(_touch_toggle_btn)
 
 	_objective_label = Label.new()
 	_objective_label.anchor_left = 0.18
@@ -249,6 +272,18 @@ func _build_hud() -> void:
 	_compass_label.offset_bottom = 152
 	_compass_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(_compass_label)
+
+	_online_chip = Label.new()
+	_online_chip.anchor_left = 0.5
+	_online_chip.anchor_right = 0.5
+	_online_chip.offset_left = -180
+	_online_chip.offset_right = 180
+	_online_chip.offset_top = 152
+	_online_chip.offset_bottom = 174
+	_online_chip.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_online_chip.add_theme_color_override("font_color", Color(0.78, 0.90, 0.96))
+	_online_chip.visible = false
+	add_child(_online_chip)
 
 	_feedback_label = Label.new()
 	_feedback_label.anchor_left = 0.5
@@ -428,12 +463,42 @@ func _build_panels() -> void:
 	customizer_panel.appearance_confirmed.connect(func(look: Dictionary): appearance_confirmed.emit(look))
 	add_child(customizer_panel)
 
+	online_panel = OnlinePanel.new()
+	online_panel.name = "OnlinePanel"
+	online_panel.closed.connect(_sync_play_controls)
+	online_panel.invite_requested.connect(_on_roster_invite)
+	add_child(online_panel)
+
+	private_chat_panel = PrivateChatPanel.new()
+	private_chat_panel.name = "PrivateChatPanel"
+	private_chat_panel.closed.connect(_sync_play_controls)
+	add_child(private_chat_panel)
+
+	_build_invite_banner()
 	_build_journal_panel()
 	_build_title_panel()
+	_detect_control_mode()
+	if has_node("/root/OnlineSession"):
+		OnlineSession.status_changed.connect(_on_online_status)
+		OnlineSession.invite_received.connect(_on_invite_received)
+		OnlineSession.chat_started.connect(_on_chat_started)
+		OnlineSession.invite_declined.connect(func(_id: String): _hide_invite_banner())
 	if DisplayServer.get_name() == "headless":
 		dismiss_title()
 	else:
 		show_title()
+
+
+func open_online() -> void:
+	close_all_panels()
+	if online_panel != null:
+		online_panel.open_panel()
+	_sync_play_controls()
+
+
+func toggle_touch_controls() -> void:
+	touch_controls_enabled = not touch_controls_enabled
+	_sync_play_controls()
 
 
 func open_customizer() -> void:
@@ -559,7 +624,7 @@ func _build_title_panel() -> void:
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(sub)
 	var blurb := Label.new()
-	blurb.text = "Walk a living city of gardens, workshops, and quiet civic work. Offline. Non-combat."
+	blurb.text = "Walk a living city of gardens, workshops, and quiet civic work. Offline-first. Optional online. Non-combat."
 	blurb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	blurb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(blurb)
@@ -579,6 +644,104 @@ func _build_title_panel() -> void:
 		request_continue.emit()
 	)
 	v.add_child(cont)
+	var online_btn := Button.new()
+	online_btn.text = "Online"
+	online_btn.custom_minimum_size = Vector2(0, 48)
+	online_btn.pressed.connect(func():
+		dismiss_title()
+		open_online()
+	)
+	v.add_child(online_btn)
+
+
+func _build_invite_banner() -> void:
+	_invite_banner = PanelContainer.new()
+	_invite_banner.visible = false
+	_invite_banner.anchor_left = 0.22
+	_invite_banner.anchor_right = 0.78
+	_invite_banner.offset_top = 178
+	_invite_banner.offset_bottom = 268
+	add_child(_invite_banner)
+	var v := VBoxContainer.new()
+	_invite_banner.add_child(v)
+	_invite_label = Label.new()
+	_invite_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_invite_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	v.add_child(_invite_label)
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_child(row)
+	var accept := Button.new()
+	accept.text = "Accept"
+	accept.custom_minimum_size = Vector2(110, 44)
+	accept.pressed.connect(func():
+		if has_node("/root/OnlineSession") and not OnlineSession.pending_invite.is_empty():
+			OnlineSession.respond_invite(str(OnlineSession.pending_invite.get("invite_id", "")), true)
+		_hide_invite_banner()
+	)
+	row.add_child(accept)
+	var decline := Button.new()
+	decline.text = "Decline"
+	decline.custom_minimum_size = Vector2(110, 44)
+	decline.pressed.connect(func():
+		if has_node("/root/OnlineSession") and not OnlineSession.pending_invite.is_empty():
+			OnlineSession.respond_invite(str(OnlineSession.pending_invite.get("invite_id", "")), false)
+		_hide_invite_banner()
+	)
+	row.add_child(decline)
+
+
+func _on_invite_received(invite: Dictionary) -> void:
+	if _invite_banner == null:
+		return
+	_invite_label.text = "%s invites you to a private conversation." % str(invite.get("from_name", "A traveller"))
+	_invite_banner.visible = true
+
+
+func _hide_invite_banner() -> void:
+	if _invite_banner != null:
+		_invite_banner.visible = false
+
+
+func _on_chat_started(session: Dictionary) -> void:
+	close_all_panels()
+	_hide_invite_banner()
+	if private_chat_panel != null:
+		private_chat_panel.open_chat(session)
+	_sync_play_controls()
+
+
+func _on_roster_invite(player_id: String) -> void:
+	if has_node("/root/OnlineSession"):
+		OnlineSession.send_invite(player_id)
+
+
+func _on_online_status(_status: String, _detail: String) -> void:
+	_refresh_online_chip()
+
+
+func _refresh_online_chip() -> void:
+	if _online_chip == null:
+		return
+	if has_node("/root/OnlineSession") and OnlineSession.is_online():
+		_online_chip.text = OnlineSession.status_label()
+		_online_chip.visible = not is_any_panel_open()
+	else:
+		_online_chip.visible = false
+
+
+func _detect_control_mode() -> void:
+	var touchy: bool = DisplayServer.is_touchscreen_available()
+	if OS.has_feature("android") or OS.has_feature("ios") or OS.has_feature("mobile"):
+		touchy = true
+	if OS.has_feature("web"):
+		var detected: Variant = JavaScriptBridge.eval("('ontouchstart' in window) || (navigator.maxTouchPoints > 0)", true)
+		touchy = bool(detected) or touchy
+	elif not OS.has_feature("android"):
+		# Native desktop keeps the Android-first touch HUD, with a toggle for keyboard play.
+		touchy = true
+	touch_controls_enabled = touchy
+	_sync_play_controls()
 
 
 func _process(delta: float) -> void:
@@ -588,6 +751,9 @@ func _process(delta: float) -> void:
 			_feedback_label.visible = false
 	if player != null:
 		update_objective_hud(player.global_position)
+	_refresh_online_chip()
+	if _touch_toggle_btn != null:
+		_touch_toggle_btn.text = "Touch" if touch_controls_enabled else "Keys"
 
 
 func _add_util_btn(parent: Control, label: String, cb: Callable) -> void:
@@ -599,19 +765,22 @@ func _add_util_btn(parent: Control, label: String, cb: Callable) -> void:
 
 
 func _sync_play_controls() -> void:
-	var show_controls: bool = not is_any_panel_open()
+	var show_hud: bool = not is_any_panel_open()
+	var show_touch: bool = show_hud and touch_controls_enabled
 	if _left_cluster != null:
-		_left_cluster.visible = show_controls
+		_left_cluster.visible = show_touch
 	if _right_cluster != null:
-		_right_cluster.visible = show_controls
+		_right_cluster.visible = show_touch
 	if _context_label != null:
-		_context_label.visible = show_controls
+		_context_label.visible = show_hud
 	if _top_bar != null:
-		_top_bar.visible = show_controls
+		_top_bar.visible = show_hud
 	if _objective_label != null:
-		_objective_label.visible = show_controls
+		_objective_label.visible = show_hud
 	if _compass_label != null:
-		_compass_label.visible = show_controls
+		_compass_label.visible = show_hud
+	if _online_chip != null and has_node("/root/OnlineSession") and OnlineSession.is_online():
+		_online_chip.visible = show_hud
 
 
 func _touch_hits_blocking_ui(pos: Vector2) -> bool:
@@ -626,6 +795,9 @@ func _touch_hits_blocking_ui(pos: Vector2) -> bool:
 
 func _input(event: InputEvent) -> void:
 	if is_any_panel_open():
+		return
+	if not touch_controls_enabled:
+		_handle_keyboard_mouse_look(event)
 		return
 	if event is InputEventScreenTouch:
 		if event.pressed:
@@ -659,6 +831,20 @@ func _input(event: InputEvent) -> void:
 			_last_look_pos = event.position
 			if player != null:
 				player.apply_look_delta(d.x, d.y)
+
+
+func _handle_keyboard_mouse_look(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		if event.pressed and not _touch_hits_blocking_ui(event.position):
+			_keyboard_look_id = 1
+			_last_keyboard_look = event.position
+		elif not event.pressed:
+			_keyboard_look_id = -1
+	elif event is InputEventMouseMotion and _keyboard_look_id == 1:
+		var d: Vector2 = event.position - _last_keyboard_look
+		_last_keyboard_look = event.position
+		if player != null:
+			player.apply_look_delta(d.x, d.y)
 
 
 func _unhandled_input(event: InputEvent) -> void:
