@@ -1,0 +1,11 @@
+{
+  "name": "the-world-before-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The World Before — web edition: voxel relic expedition with societies, in-world save objects, media players and optional online rooms",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs"
+  }
+}
