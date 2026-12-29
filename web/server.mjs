@@ -127,7 +127,7 @@ function processEvents(room,peer,evs){
 }
 
 // ---------- static + uploads ----------
-const ALLOWED_STATIC=/^\/(index\.html|js\/[A-Za-z0-9_.-]+\.js|assets\/audio\/[A-Za-z0-9_.-]+\.ogg|favicon\.ico)$/;
+const ALLOWED_STATIC=/^\/(index\.html|expedition\.html|js\/[A-Za-z0-9_.-]+\.js|assets\/audio\/[A-Za-z0-9_.-]+\.ogg|assets\/img\/[A-Za-z0-9_.-]+\.(png|jpg|webp)|favicon\.ico)$/;
 const HTML_CSP="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self'; object-src 'none'; base-uri 'self'";
 async function serveStatic(req,res,pathname){
  let rel=pathname==='/'?'/index.html':pathname;

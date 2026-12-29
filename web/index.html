@@ -1,223 +1,360 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#12262b">
-<title>The World Before — Codex of the Old World</title>
-<meta name="description" content="A voxel exploration game with research fragments, living societies, in-world save objects, media players and optional online rooms. Wander an endless block world, mine glowing relics, talk to residents of ten societies and explore together.">
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0b0f14">
+<title>The World Before: Vesper City — open-world crime sandbox</title>
+<meta name="description" content="The World Before: Vesper City. An open-world crime sandbox in your browser: steal cars, drive a living city, outrun the cops, run jobs for Mara and climb from nobody to kingpin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%230b0f14%22/><path d=%22M7 22V10h4l2 5 2-5h4v12h-3v-7l-2 5h-2l-2-5v7z%22 fill=%22%23f3c14b%22/></svg>">
 <style>
-:root{color-scheme:dark;--stone:#e9e2cf;--deep:#12262b;--relic:#4dfbe8;--gold:#e2b95a;--claim:#f0a36b;--record:#8fc7ff;--question:#d9b8ff;
- --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
+:root{
+  --ink:#0b0f14; --panel:#0e141aee; --line:#ffffff26;
+  --text:#f1eee6; --muted:#a7adb4;
+  --amber:#f3c14b; --money:#86e08b; --health:#57d46b; --armor:#5aa9ff; --crime:#ff5a4f;
+  --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px); --sal:env(safe-area-inset-left,0px); --sar:env(safe-area-inset-right,0px);
+}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;overflow:hidden;background:var(--deep);color:var(--stone);font:15px system-ui,sans-serif;user-select:none;-webkit-user-select:none}
-canvas{display:block;touch-action:none}
-.o{position:fixed;text-shadow:0 1px 3px #000;pointer-events:none}
-#hud{margin-top:52px;display:none;top:calc(10px + var(--sat));left:calc(12px + var(--sal));right:calc(12px + var(--sar));line-height:1.45;max-width:62vw}
-#hudTitle{font:400 17px Marcellus,serif;color:var(--gold);letter-spacing:.04em}
-#signal{color:var(--relic);font-weight:600}
-#near{color:var(--gold);font-weight:600;min-height:1.2em}
-#status{font-size:13px;opacity:.92}
-#cross{top:50%;left:50%;transform:translate(-50%,-50%);font-size:22px}
-button{font:inherit;color:var(--stone);background:#12262bcc;border:1px solid #e9e2cf66;border-radius:6px;touch-action:manipulation;cursor:pointer}
-button:focus-visible{outline:2px solid var(--relic);outline-offset:2px}
-#menu{flex-wrap:wrap;justify-content:flex-end;max-width:62vw;position:fixed;top:calc(10px + var(--sat));right:calc(12px + var(--sar));display:none;gap:8px;z-index:5}
-#menu button{padding:8px 12px;min-height:40px}
-#menu .badge{display:inline-block;min-width:1.4em;padding:0 4px;border-radius:8px;background:var(--relic);color:var(--deep);font-size:12px;margin-left:4px}
-#pad{position:fixed;right:calc(12px + var(--sar));bottom:calc(14px + var(--sab));display:none;grid-template-columns:76px 76px;gap:10px;z-index:4}
-#pad button{height:58px}
-#toast{left:50%;bottom:calc(90px + var(--sab));transform:translateX(-50%);background:#12262bd9;border:1px solid #e2b95a88;border-radius:8px;padding:6px 12px;font-size:13px;opacity:0;transition:opacity .3s;max-width:90vw;text-align:center}
-#toast.on{opacity:1}
-@media (pointer:coarse){#toast{bottom:calc(230px + var(--sab))}}
-#start{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:safe flex-end;padding:6vh calc(7vw + var(--sar)) calc(6vh + var(--sab)) calc(7vw + var(--sal));background:linear-gradient(transparent 15%,#12262bee 55%);overflow:auto;z-index:6}
-h1{font:400 clamp(38px,10vw,84px)/1 Marcellus,serif;margin:0 0 6px}
-.sub{font:400 clamp(16px,3.6vw,24px) Marcellus,serif;color:var(--gold);margin:0 0 10px}
-#start p{max-width:40em;line-height:1.5;margin:6px 0}
-#start .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;padding:0;margin:6px 0;list-style:none}
-#start .legend li::before{content:"◆ ";color:var(--relic)}
-#help{font-size:14px;opacity:.9}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
-#start button{padding:13px 26px}
-#go{background:var(--stone);color:var(--deep);font-weight:600}
-#notice{color:var(--gold);font-size:13px}
-a{color:var(--relic)}
-.panel{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#06141aaa;z-index:10;padding:calc(10px + var(--sat)) calc(10px + var(--sar)) calc(10px + var(--sab)) calc(10px + var(--sal))}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--ink);color:var(--text);font:15px/1.5 Inter,system-ui,sans-serif;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+.hidden{display:none!important}
+#game{position:fixed;inset:0}
+#gl{display:block;width:100%;height:100%;touch-action:none}
+.oswald{font-family:Oswald,Impact,sans-serif}
+
+/* ---------- title screen ---------- */
+#start{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;background:#070a0e url("assets/img/hero.png") center/cover no-repeat;overflow:hidden}
+#start::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,8,12,.94) 0%,rgba(5,8,12,.78) 34%,rgba(5,8,12,.25) 66%,rgba(5,8,12,.55) 100%),linear-gradient(0deg,rgba(5,8,12,.96) 0%,rgba(5,8,12,.2) 42%,rgba(5,8,12,.65) 100%)}
+.startInner{position:relative;z-index:1;display:flex;flex-direction:column;height:100%;padding:calc(20px + var(--sat)) calc(26px + var(--sar)) calc(18px + var(--sab)) calc(26px + var(--sal));max-width:1280px}
+.startTop{display:flex;justify-content:space-between;align-items:center;font-family:Oswald,sans-serif;letter-spacing:.22em;font-size:12px;color:#d9d4c7;opacity:.85}
+.startTop .brand{color:var(--amber);font-weight:600}
+.startHero{margin-top:auto;max-width:640px}
+.kicker{font-family:Oswald,sans-serif;font-weight:600;letter-spacing:.28em;font-size:13px;color:var(--amber);margin:0 0 6px}
+#start h1{font-family:Oswald,sans-serif;font-weight:700;font-size:clamp(46px,9vw,108px);line-height:.92;margin:0;letter-spacing:.01em;text-transform:uppercase;text-shadow:0 3px 24px rgba(0,0,0,.55)}
+#start h1 span{display:block;color:var(--amber);font-size:.44em;letter-spacing:.34em;margin-top:12px;font-weight:600}
+.tag{font-family:Oswald,sans-serif;font-weight:400;font-size:clamp(17px,2.4vw,24px);color:#efe9da;margin:14px 0 10px;letter-spacing:.02em}
+.blurb{color:#cdd2d6;max-width:36em;margin:0 0 18px;font-size:15px;line-height:1.6}
+.startBtns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+button.big{font-family:Oswald,sans-serif;font-weight:600;font-size:19px;letter-spacing:.09em;text-transform:uppercase;padding:14px 30px;border-radius:6px;border:1px solid #ffffff3d;background:rgba(10,14,19,.72);color:var(--text);transition:transform .12s,background .12s,border-color .12s}
+button.big:hover{background:rgba(255,255,255,.14);border-color:#fff9;transform:translateY(-1px)}
+button.big.primary{background:var(--amber);color:#15110a;border-color:transparent}
+button.big.primary:hover{background:#ffd166}
+button.big:focus-visible,.ghost:focus-visible,.sheet button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.ghost{font-family:Oswald,sans-serif;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#c9ced3;text-decoration:none;border-bottom:1px dashed #ffffff55;padding:6px 2px}
+.ghost:hover{color:var(--amber);border-color:var(--amber)}
+.startFoot{margin-top:22px;padding-top:12px;border-top:1px solid #ffffff1f;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:#b9c0c6}
+.startFoot kbd{font-family:Oswald,sans-serif;font-size:12px;letter-spacing:.06em;background:#ffffff14;border:1px solid #ffffff2b;border-radius:4px;padding:1px 6px;margin-right:4px;color:#f1eee6}
+
+/* ---------- HUD ---------- */
+#hud{position:fixed;inset:0;z-index:6;pointer-events:none;font-family:Oswald,sans-serif;text-shadow:0 1px 3px rgba(0,0,0,.85)}
+#missionBox{position:absolute;top:calc(16px + var(--sat));left:calc(18px + var(--sal));max-width:min(370px,56vw);background:linear-gradient(90deg,rgba(10,14,19,.82),rgba(10,14,19,.5));border-left:3px solid var(--amber);padding:8px 14px 9px 12px;border-radius:0 6px 6px 0;opacity:0;transform:translateX(-8px);transition:opacity .25s,transform .25s}
+#missionBox.on{opacity:1;transform:none}
+#missionTitle{font-weight:600;font-size:13px;letter-spacing:.2em;color:var(--amber)}
+#missionObj{font:500 15px/1.35 Inter,system-ui,sans-serif;color:#f4f1e8;margin-top:2px;text-shadow:0 1px 2px #000}
+#notifs{position:absolute;top:calc(16px + var(--sat));left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;width:max-content;max-width:92vw}
+.notif{font:500 13.5px Inter,system-ui,sans-serif;background:rgba(10,14,19,.86);border:1px solid #ffffff24;border-left:3px solid #cfd5da;padding:6px 12px;border-radius:5px;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:90vw}
+.notif.on{opacity:1;transform:none}
+.notif.cash{border-left-color:var(--money);color:#c9f5cd}
+.notif.crime{border-left-color:var(--crime);color:#ffd7d3}
+.notif.mission,.notif.warn{border-left-color:var(--amber);color:#ffe9b8}
+.notif.good{border-left-color:var(--health);color:#d5f7da}
+.notif.radio{border-left-color:#5ad7e8;color:#c9f2f8}
+.notif.weapon,.notif.car{border-left-color:#cfd5da}
+#topRight{position:absolute;top:calc(14px + var(--sat));right:calc(18px + var(--sar));text-align:right}
+#cash{font-weight:700;font-size:30px;line-height:1;color:var(--money);letter-spacing:.02em;text-shadow:0 2px 0 rgba(0,0,0,.7),0 0 14px rgba(0,0,0,.5)}
+#stars{margin-top:4px;display:flex;gap:2px;justify-content:flex-end;font-size:24px;line-height:1}
+.star{color:rgba(255,255,255,.18);transition:color .2s}
+.star.lit{color:var(--amber);text-shadow:0 0 10px rgba(243,193,75,.65),0 1px 2px #000}
+#stars.active .star.pulse{animation:starp .9s infinite}
+#stars.flash{animation:starflash .45s 2}
+@keyframes starp{50%{opacity:.45}}
+@keyframes starflash{50%{color:#fff;text-shadow:0 0 18px #ff5a4f}}
+#radioTag{margin-top:2px;font-weight:500;font-size:11px;letter-spacing:.12em;color:#7fd9e6;text-transform:uppercase;max-width:60vw}
+#bottomLeft{position:absolute;left:calc(16px + var(--sal));bottom:calc(14px + var(--sab))}
+#district{font-weight:600;font-size:15px;letter-spacing:.16em;color:#f1eee6;margin:0 0 4px 4px;opacity:0;transition:opacity .5s;text-transform:uppercase}
+#district.on{opacity:1}
+#radar{display:block;width:132px;height:132px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+#bottomRight{position:absolute;right:calc(18px + var(--sar));bottom:calc(16px + var(--sab));text-align:right}
+#weaponName{font-weight:500;font-size:13px;letter-spacing:.2em;color:#d9dee2}
+#ammo{font-weight:600;font-size:24px;line-height:1.1;color:#f4f1e8}
+#ammo b{font-weight:700;font-size:30px}
+#ammo em{font-style:normal;font-size:12px;letter-spacing:.16em;color:var(--amber);animation:starp .6s infinite}
+#carBox{margin-top:4px}
+#carName{font-weight:500;font-size:12px;letter-spacing:.16em;color:#d9dee2;text-transform:uppercase}
+#speedo{font-weight:700;font-size:26px;line-height:1.1;color:#f4f1e8}
+#prompt{position:absolute;left:50%;bottom:calc(146px + var(--sab));transform:translateX(-50%) translateY(6px);background:rgba(10,14,19,.88);border:1px solid var(--amber);border-radius:999px;padding:7px 16px;font:600 13.5px Inter,system-ui,sans-serif;letter-spacing:.04em;color:#ffe9b8;opacity:0;transition:opacity .18s,transform .18s;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+#prompt.on{opacity:1;transform:translateX(-50%)}
+#crosshair{position:absolute;left:50%;top:50%;width:24px;height:24px;margin:-12px 0 0 -12px;display:none}
+#crosshair.on{display:block}
+#crosshair b{position:absolute;left:50%;top:50%;width:3px;height:3px;margin:-1.5px;border-radius:50%;background:#fff;box-shadow:0 0 3px #000}
+#crosshair i{position:absolute;background:#fff;box-shadow:0 0 2px #000;transition:opacity .1s}
+#crosshair i:nth-child(1){left:50%;top:0;width:2px;height:7px;margin-left:-1px}
+#crosshair i:nth-child(2){left:50%;bottom:0;width:2px;height:7px;margin-left:-1px}
+#crosshair i:nth-child(3){top:50%;left:0;height:2px;width:7px;margin-top:-1px}
+#crosshair i:nth-child(4){top:50%;right:0;height:2px;width:7px;margin-top:-1px}
+#crosshair.aim i:nth-child(1){opacity:0}#crosshair.aim i:nth-child(2){opacity:0}
+#crosshair.aim i:nth-child(3){opacity:0}#crosshair.aim i:nth-child(4){opacity:0}
+#crosshair.aim b{width:5px;height:5px;margin:-2.5px;background:var(--amber)}
+#crosshair.melee i{opacity:.35}
+#hitmark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(1.3);font:700 30px Oswald,sans-serif;color:#ff8a6a;opacity:0;pointer-events:none;text-shadow:0 0 8px #000}
+#hitmark.on{animation:hit .28s ease-out}
+@keyframes hit{0%{opacity:1;transform:translate(-50%,-50%) scale(1.5)}100%{opacity:0;transform:translate(-50%,-50%) scale(.9)}}
+#vignette{position:fixed;inset:0;z-index:4;pointer-events:none;background:radial-gradient(ellipse at center,rgba(180,20,10,0) 42%,rgba(190,24,12,.85) 100%);opacity:0;transition:opacity .12s}
+#banner{position:absolute;right:calc(22px + var(--sar));bottom:calc(200px + var(--sab));text-align:right;opacity:0;transform:translateX(18px);transition:opacity .4s,transform .4s}
+#banner.on{opacity:1;transform:none}
+#bannerTag{font-weight:700;font-size:34px;letter-spacing:.08em;color:var(--money);text-shadow:0 2px 0 #000,0 0 18px rgba(0,0,0,.6)}
+#bannerTitle{font-weight:500;font-size:17px;letter-spacing:.1em;color:#f4f1e8;text-transform:uppercase}
+#bannerReward{font:600 14px Inter,sans-serif;color:#d5f7da;margin-top:2px}
+#bigOverlay{position:fixed;inset:0;z-index:12;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;font-family:Oswald,sans-serif;pointer-events:none}
+#bigOverlay.on{display:flex;animation:ovin .5s ease-out}
+#bigOverlay.wasted{background:radial-gradient(ellipse at center,rgba(40,0,0,.35),rgba(12,0,0,.86))}
+#bigOverlay.busted{background:radial-gradient(ellipse at center,rgba(0,10,40,.35),rgba(0,6,20,.86))}
+#ovTitle{font-weight:700;font-size:clamp(64px,15vw,170px);letter-spacing:.1em;line-height:1;color:#ff4d3d;text-shadow:0 4px 0 #3a0500,0 0 40px rgba(255,60,40,.5)}
+#bigOverlay.busted #ovTitle{color:#6aa6ff;text-shadow:0 4px 0 #041233,0 0 40px rgba(80,140,255,.5)}
+#ovSub{font:500 16px Inter,sans-serif;color:#e9e4d8;margin-top:10px;background:rgba(0,0,0,.45);padding:6px 14px;border-radius:4px}
+@keyframes ovin{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:none}}
+
+/* ---------- panels ---------- */
+.panel{position:fixed;inset:0;z-index:14;display:none;align-items:center;justify-content:center;background:rgba(4,7,10,.72);padding:14px}
 .panel.on{display:flex}
-.sheet{background:#12262bf5;border:1px solid #e9e2cf55;border-radius:12px;max-width:860px;width:100%;max-height:100%;display:flex;flex-direction:column;box-shadow:0 10px 40px #000a}
-.sheet header{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #e9e2cf33}
-.sheet header h2{font:400 24px Marcellus,serif;margin:0;flex:1;color:var(--gold)}
-.sheet .body{overflow:auto;padding:12px 16px 16px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
-.x{min-width:40px;min-height:40px}
-.kick{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
-.meta{font-size:13px;opacity:.85;margin:2px 0 10px}
-.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.cmp section,.oq{border-radius:8px;padding:8px 10px;background:#ffffff0a}
-.cmp h3,.oq h3{margin:0 0 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
-.cmp p,.oq p{margin:0;line-height:1.45;font-size:14px}
-.claim{border-left:3px solid var(--claim)}.claim h3{color:var(--claim)}
-.record{border-left:3px solid var(--record)}.record h3{color:var(--record)}
-.oq{border-left:3px solid var(--question);margin-top:10px}.oq h3{color:var(--question)}
-.srcs{font-size:12px;opacity:.85;margin:8px 0 0;padding-left:18px;line-height:1.5}
-.note{font-size:12px;opacity:.75;margin-top:10px;line-height:1.4}
-#card h2{font:400 22px Marcellus,serif;margin:2px 0}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.tabs button{padding:6px 10px;font-size:13px}
-.tabs button[aria-pressed=true]{background:var(--stone);color:var(--deep)}
-details.entry{border:1px solid #e9e2cf33;border-radius:8px;margin:6px 0;background:#ffffff06}
-details.entry summary{padding:10px 12px;cursor:pointer;list-style:none;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
-details.entry summary::-webkit-details-marker{display:none}
-details.entry summary b{font-weight:600}
-details.entry .in{padding:0 12px 12px}
-details.locked summary{opacity:.55}
-.pill{font-size:11px;border:1px solid #e9e2cf55;border-radius:10px;padding:1px 7px;opacity:.9}
-.bar{height:6px;background:#ffffff1a;border-radius:3px;overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;background:var(--relic)}
-.tl{margin:0;padding-left:18px;line-height:1.45}.tl li{margin:6px 0}.tl .y{color:var(--gold);font-weight:600}
-.quiz-opt{display:block;width:100%;text-align:left;padding:10px 12px;margin:6px 0;min-height:44px}
-.quiz-opt.correct{border-color:#7fe08a;background:#2d6b3a88}.quiz-opt.wrong{border-color:#e08a7f;background:#6b2d2d88}
-.quiz-opt:disabled{opacity:.9;cursor:default}
-#quizBox h3{font:400 20px/1.35 Marcellus,serif;margin:6px 0 10px}
-.score{font:400 40px Marcellus,serif;color:var(--gold)}
-@media (max-width:640px){.cmp{grid-template-columns:1fr}#hud{max-width:58vw}#menu button{padding:7px 9px;font-size:13px}.sheet header h2{font-size:20px}}
-@media (max-height:480px) and (orientation:landscape){#start{justify-content:flex-start;padding-top:calc(8px + var(--sat))}h1{font-size:36px}#pad button{height:48px}}
+.sheet{background:var(--panel);border:1px solid var(--line);border-radius:10px;width:min(620px,96vw);max-height:94vh;display:flex;flex-direction:column;box-shadow:0 24px 70px rgba(0,0,0,.7);backdrop-filter:blur(6px)}
+.sheet header{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.sheet header h2{font-family:Oswald,sans-serif;font-weight:600;font-size:22px;letter-spacing:.12em;margin:0;flex:1;color:var(--amber);text-transform:uppercase}
+.sheet .body{padding:14px 18px 18px;overflow:auto}
+.x{width:36px;height:36px;border-radius:6px;border:1px solid var(--line);background:#ffffff0d;font-size:20px;line-height:1}
+.x:hover{background:#ffffff1c}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{font-family:Oswald,sans-serif;font-weight:500;letter-spacing:.08em;font-size:15px;padding:10px 16px;border-radius:6px;border:1px solid var(--line);background:#ffffff0d;text-transform:uppercase}
+.btn:hover{background:#ffffff1c;border-color:#fff6}
+.btn.primary{background:var(--amber);color:#171207;border-color:transparent}
+.btn.primary:hover{background:#ffd166}
+.btn.warn{border-color:#ff5a4f66;color:#ffd0cb}
+.hint{font-size:13px;color:var(--muted);line-height:1.55}
+.pstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:12px 0}
+.pstats div{background:#ffffff08;border:1px solid var(--line);border-radius:6px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+.pstats span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-family:Oswald,sans-serif}
+.pstats b{font-family:Oswald,sans-serif;font-weight:600;font-size:20px;color:#f4f1e8}
+.ctrls{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;font-size:13px;margin-top:6px}
+.ctrls kbd{font-family:Oswald,sans-serif;font-size:12.5px;background:#ffffff12;border:1px solid var(--line);border-radius:4px;padding:1px 7px;justify-self:start;letter-spacing:.05em}
+#shopCash{font-family:Oswald,sans-serif;font-weight:700;font-size:22px;color:var(--money)}
+.shopRow{display:flex;align-items:center;gap:10px;padding:9px 10px;border:1px solid var(--line);border-radius:7px;margin-bottom:7px;background:#ffffff06}
+.shopRow.off{opacity:.55}
+.shopInfo{flex:1;display:flex;flex-direction:column}
+.shopInfo b{font-weight:600;font-size:14.5px}
+.shopInfo span{font-size:12px;color:var(--muted)}
+.shopRow button{font-family:Oswald,sans-serif;font-weight:600;font-size:15px;padding:8px 14px;border-radius:6px;border:1px solid transparent;background:var(--amber);color:#171207;min-width:82px}
+.shopRow button:disabled{background:#ffffff14;color:#9aa2a9;border-color:var(--line)}
+#mapBig{display:block;width:min(86vw,560px);height:min(86vw,560px);border-radius:8px;border:1px solid var(--line);background:#10171b}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:#cfd4d8;margin-top:10px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:1px}
 
-/* ---------- expanded edition UI ---------- */
-#menu{align-content:flex-start}
-#hud{max-width:66vw}
-#tourText{font-size:13px;color:var(--relic);min-height:1.2em}
-#prompt{left:50%;bottom:calc(150px + var(--sab));transform:translateX(-50%);background:#0d2026ee;border:1px solid var(--relic);border-radius:999px;padding:8px 16px;font-size:14px;opacity:0;display:none;max-width:92vw;text-align:center;z-index:3}
-#prompt.on{display:block;opacity:1}
-@media (pointer:coarse){#prompt{bottom:calc(340px + var(--sab))}}
-input,select{font:inherit;color:var(--stone);background:#0a1a1f;border:1px solid #e9e2cf55;border-radius:6px;padding:8px 10px;min-height:38px;max-width:100%}
-input[type=range]{padding:0;min-height:0;accent-color:var(--relic)}
-input:focus-visible,select:focus-visible{outline:2px solid var(--relic);outline-offset:1px}
-label{font-size:13px;display:flex;flex-direction:column;gap:4px}
-.row.tight{gap:6px;margin-top:6px}
-button.primary{background:var(--stone);color:var(--deep);font-weight:600;border-color:transparent;padding:9px 14px}
-button.mini{padding:5px 11px;font-size:13px;min-height:32px}
-button.mini.danger{border-color:#e08a7f88;color:#ffd4ce}
-a.mini.linkbtn{display:inline-flex;align-items:center;text-decoration:none;border:1px solid #e9e2cf66;border-radius:6px;padding:5px 11px;font-size:13px;color:var(--stone);min-height:32px}
-a.mini.linkbtn:hover{border-color:var(--relic)}
-.btnlike{display:inline-flex;align-items:center;gap:6px;border:1px solid #e9e2cf66;border-radius:6px;padding:7px 12px;cursor:pointer;font-size:14px;background:#12262bcc}
-.btnlike:hover{border-color:var(--relic)}
-h3.sub{font:400 12px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:14px 0 6px}
-.sheet .body h2{font:400 22px Marcellus,serif;margin:2px 0 4px;color:var(--stone)}
-.tdot{display:inline-block;width:11px;height:11px;border-radius:50%;flex:none;box-shadow:0 0 8px currentColor}
-.pill.live{background:var(--relic);color:var(--deep);border-color:transparent;font-weight:600}
-.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 4px}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.nowplay{display:flex;align-items:center;gap:10px;border:1px solid #e9e2cf33;border-radius:10px;padding:10px 12px;background:#ffffff08;margin:8px 0 4px}
-.nowplay.on{border-color:var(--relic);background:#4dfbe814}
-.nowplay .dot{width:10px;height:10px;border-radius:50%;background:#63707a;flex:none}
-.nowplay.on .dot{background:var(--relic);box-shadow:0 0 12px var(--relic);animation:pulse 1.4s infinite}
-.nowplay>div{flex:1;min-width:0}
-@keyframes pulse{50%{opacity:.35}}
-.chanlist{display:flex;flex-direction:column;gap:6px}
-.chan{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:1px;padding:8px 10px;min-height:44px;width:100%}
-.chan b{font-weight:600;font-size:13px}
-.chan span{font-size:12px;opacity:.72}
-.chan.on{border-color:var(--relic);background:#4dfbe81f}
-.chan:hover{border-color:#e9e2cf88}
-.filelist,.objlist,.soclist,.peerlist,.roomlist{display:flex;flex-direction:column;gap:8px;margin-top:6px}
-.filecard{border:1px solid #e9e2cf33;border-radius:10px;padding:9px 11px;background:#ffffff06}
-.filecard .fmeta,.objrow .fmeta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.filecard .fmeta b{font-weight:600;word-break:break-word}
-.filecard audio,.filecard video{width:100%;margin-top:8px;border-radius:6px;max-height:240px;background:#000}
-.thumb{display:block;max-width:100%;max-height:190px;border-radius:6px;margin-top:8px;object-fit:contain;background:#0006}
-.filelink{display:inline-block;margin-top:6px;font-size:13px}
-.objrow,.peerrow,.roomrow,.socrow{display:flex;align-items:center;gap:8px;border:1px solid #e9e2cf26;border-radius:10px;padding:8px 10px;background:#ffffff05;flex-wrap:wrap}
-.objrow .fmeta,.peerrow b{flex:1;min-width:0}
-.soccard{border:1px solid #e9e2cf33;border-left:3px solid var(--soc);border-radius:10px;padding:10px 12px;background:#ffffff06}
-.soccard header{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.soccard header>div{flex:1;min-width:0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.soccard header b{font-family:Marcellus,serif;font-weight:400;font-size:18px;color:var(--soc)}
-.soccard p{font-size:13.5px;line-height:1.5;margin:8px 0}
-.socmeta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;opacity:.85}
-.proj{margin-top:8px}
-.projrow{display:flex;justify-content:space-between;gap:8px;align-items:center}
-.proj .bar{margin:4px 0}
-.socentry{margin-top:8px;font-size:13px}
-.socentry summary{cursor:pointer;color:var(--gold)}
-.socentry .in p{margin:6px 0;line-height:1.5}
-.chatlog{height:150px;overflow:auto;border:1px solid #e9e2cf26;border-radius:8px;padding:8px 10px;background:#0a181d;font-size:13px;line-height:1.5}
-.chatline{margin:2px 0;word-break:break-word}
-.chatline b{color:var(--gold);font-weight:600}
-.chatline.mine b{color:var(--relic)}
-#chatForm{margin-top:6px;flex-wrap:nowrap}
-#chatForm input{flex:1;min-width:0}
-#onlineStatus{color:var(--gold);font-size:13px;margin:6px 0}
-.vol{flex-direction:row;align-items:center;gap:8px;font-size:13px}
-.vol input{width:150px}
-.hero-extra{max-width:42em}
-#start .legend li{font-size:13px}
-.dlgpanel{align-items:flex-end;padding-bottom:calc(22px + var(--sab))}
-.speechbox{position:relative;background:#0f242af7;border:1px solid #e9e2cf55;border-radius:14px;max-width:720px;width:100%;padding:14px 16px 12px;box-shadow:0 12px 40px #000c}
-.speechbox .who{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 36px 8px 0}
-.speechbox .who b{font-family:Marcellus,serif;font-weight:400;font-size:19px;color:var(--gold)}
-.speechbox p{margin:0 0 10px;line-height:1.55;white-space:pre-line}
-.speechbox .x{position:absolute;top:10px;right:10px}
-.choices{display:flex;flex-direction:column;gap:6px}
-button.choice{text-align:left;padding:9px 12px;min-height:42px;font-size:14px}
-button.choice:hover{border-color:var(--relic)}
-@media (max-width:640px){.cols,.formgrid{grid-template-columns:1fr}#hud{max-width:60vw}}
-</style></head><body>
-<div class="o" id="hud"><div id="hudTitle">The World Before</div><div id="signal"></div><div id="near"></div><div id="status"></div><div id="tourText"></div></div>
-<div class="o" id="cross">+</div>
-<div class="o" id="prompt" role="status" aria-live="polite"></div>
-<div class="o" id="toast" role="status" aria-live="polite"></div>
-<div id="menu">
- <button id="codexBtn" aria-haspopup="dialog">Codex <span class="badge" id="codexCount">0</span></button>
- <button id="quizBtn" aria-haspopup="dialog">Quiz</button>
- <button id="mapb">Map</button>
- <button id="objectsBtn" aria-haspopup="dialog">Build</button>
- <button id="societyBtn" aria-haspopup="dialog">Societies</button>
- <button id="friends" aria-haspopup="dialog">Online</button>
- <button id="fly">Fly</button>
- <button id="auto">Auto</button>
- <button id="tourNext" style="display:none">Next stop</button>
+/* dialogue */
+#dialogPanel{align-items:flex-end;background:linear-gradient(0deg,rgba(0,0,0,.72),rgba(0,0,0,.15));padding-bottom:calc(26px + var(--sab))}
+.speech{position:relative;width:min(720px,94vw);background:rgba(11,16,22,.95);border:1px solid #ffffff30;border-left:3px solid var(--amber);border-radius:8px;padding:14px 18px 14px}
+.who{display:flex;align-items:center;gap:8px;font-family:Oswald,sans-serif;font-weight:600;font-size:17px;letter-spacing:.16em;color:var(--amber);text-transform:uppercase}
+.whoDot{width:9px;height:9px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px var(--amber)}
+#dlgText{margin:8px 0 14px;font-size:16px;line-height:1.6;color:#f1eee6;min-height:3.2em}
+.dlgBtns{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+
+/* touch */
+#touch{position:fixed;inset:0;z-index:8;pointer-events:none;font-family:Oswald,sans-serif}
+#stick{position:absolute;left:calc(18px + var(--sal));bottom:calc(24px + var(--sab));width:128px;height:128px;border-radius:50%;background:rgba(12,17,23,.42);border:2px solid rgba(255,255,255,.22);pointer-events:auto;touch-action:none}
+#stickKnob{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(243,193,75,.72);box-shadow:0 2px 10px rgba(0,0,0,.5)}
+.tbtn{position:absolute;pointer-events:auto;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(12,17,23,.6);color:#f1eee6;font-family:Oswald,sans-serif;font-weight:600;letter-spacing:.06em;text-transform:uppercase;touch-action:none;display:flex;align-items:center;justify-content:center}
+.tbtn:active{background:rgba(243,193,75,.4)}
+#tFire{right:calc(18px + var(--sar));bottom:calc(96px + var(--sab));width:74px;height:74px;font-size:17px;border-color:var(--amber)}
+#tAim{right:calc(100px + var(--sar));bottom:calc(124px + var(--sab));width:56px;height:56px;font-size:12px}
+#tJump{right:calc(100px + var(--sar));bottom:calc(58px + var(--sab));width:56px;height:56px;font-size:12px}
+#tRun{right:calc(26px + var(--sar));bottom:calc(184px + var(--sab));width:50px;height:50px;font-size:11px}
+#tCar{right:calc(166px + var(--sar));bottom:calc(84px + var(--sab));width:56px;height:56px;font-size:12px}
+#tUse{right:calc(172px + var(--sar));bottom:calc(148px + var(--sab));width:56px;height:56px;font-size:12px}
+#tPause{right:calc(18px + var(--sar));top:calc(92px + var(--sat));width:44px;height:44px;font-size:13px;display:none}
+body.touch #tPause{display:flex}
+body.touch #bottomRight{bottom:calc(244px + var(--sab))}
+body.touch #prompt{bottom:calc(290px + var(--sab))}
+body.touch #banner{bottom:calc(348px + var(--sab))}
+body.touch #bottomLeft{top:calc(78px + var(--sat));bottom:auto;left:calc(12px + var(--sal))}
+body.touch #radar{width:112px;height:112px}
+body.touch #district{display:none}
+body.touch #missionBox{max-width:58vw}
+body.touch #notifs{top:calc(204px + var(--sat));max-width:92vw}
+body.touch #stick{width:136px;height:136px}
+
+#fatal{position:fixed;inset:0;z-index:99;background:#07090c;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}
+#fatal h1{font-family:Oswald,sans-serif;color:var(--amber);letter-spacing:.12em}
+
+@media (max-width:700px){
+  #notifs{top:calc(104px + var(--sat));max-width:94vw}
+  #missionBox{max-width:50vw}
+  .notif{white-space:normal;text-align:center}
+}
+@media (max-width:640px){
+  #cash{font-size:24px}
+  #stars{font-size:20px}
+  #weaponName{font-size:12px}
+  #ammo{font-size:20px}#ammo b{font-size:24px}
+  #missionBox{max-width:58vw}
+  .startFoot{font-size:11.5px;gap:4px 12px}
+}
+@media (max-height:620px){
+  .blurb{font-size:13.5px;margin-bottom:10px}
+  #start h1{font-size:clamp(38px,8vw,72px)}
+  .startFoot{display:none}
+}
+</style>
+</head>
+<body>
+<div id="game"></div>
+
+<div id="start">
+  <div class="startInner">
+    <div class="startTop"><span class="brand">THE WORLD BEFORE PRESENTS</span><span>OPEN-WORLD CRIME SANDBOX</span></div>
+    <div class="startHero">
+      <p class="kicker">VESPER CITY STORIES</p>
+      <h1>The World Before<span>Vesper City</span></h1>
+      <p class="tag">The old world is buried. The new one is for sale.</p>
+      <p class="blurb">You are Rook, fresh off the bus with bus fare and a bad attitude. Steal cars, run jobs for Mara, shake the cops, and climb from nobody to kingpin across five districts of a city built on ruins.</p>
+      <div class="startBtns">
+        <button id="btnContinue" class="big primary hidden">Continue</button>
+        <button id="btnNew" class="big primary">Enter Vesper City</button>
+        <a class="ghost" href="expedition.html">Classic Expedition</a>
+      </div>
+    </div>
+    <div class="startFoot">
+      <span><kbd>WASD</kbd>Move / Drive</span>
+      <span><kbd>Mouse</kbd>Look · Aim</span>
+      <span><kbd>Click</kbd>Fire / Punch</span>
+      <span><kbd>F</kbd>Steal / Exit car</span>
+      <span><kbd>E</kbd>Interact</span>
+      <span><kbd>R</kbd>Reload / Radio</span>
+      <span><kbd>M</kbd>Map</span>
+      <span><kbd>Esc</kbd>Pause</span>
+    </div>
+  </div>
 </div>
-<div id="pad"><button data-a="view">View</button><button data-a="block">Block</button><button data-a="place">Place</button><button data-a="mine">Mine</button><button data-a="use">Use</button><button data-a="object">Object</button><button id="down">Down</button><button data-a="jump">Jump</button></div>
 
-<div id="start"><h1>The World Before</h1>
-<p class="sub">Codex of the Old World · an evidence expedition</p>
-<p>Wake the great tower of the Ancestral Capital by finding its five relics, then travel the planet. Someone built here long ago, or so the ruins suggest. Follow the relic signal to themed ruins, mine the glowing relics, and recover research fragments about Tartaria, the Old World and alternative histories. Each fragment sets the <b style="color:var(--claim)">claim</b> beside the <b style="color:var(--record)">record</b>, then leaves an <b style="color:var(--question)">open question</b>. Nothing here decides the answer for you.</p>
-<p class="hero-extra">Beyond the ruins the world is lived in: ten <b>societies</b> keep the ten great places with named residents, daily projects and standing you can earn. Save notes, pictures, audio and video inside in-world <b>Memory Vaults</b>, and let <b>Media Players</b> installed in the great buildings — or placed by you — fill the halls with sound. Open an <b>online room</b> to share a world, its edits, objects, channels and chat with other explorers.</p>
-<ul class="legend"><li>World's-fair white halls: exposition claims</li><li>Domed rotundas: grand architecture</li><li>Star forts: fortification claims</li><li>Odd Fellows Temple ruin, Ferry Building clock tower, Hibernia Bank domed corner, Palace of Fine Arts rotunda, Sutro Baths glass halls: Old World San Francisco</li><li>Richmond 1865, Charleston, Columbia: burned masonry shells and chimneys</li><li>Map terraces: California as an island (1625), Quivira &amp; Cíbola</li><li>Colonnades: photographs</li><li>Spires: energy claims</li><li>Memory Vaults: save files inside objects</li><li>Media Players: building channels, audio &amp; video</li><li>Societies: ten peoples, named residents, living projects</li></ul>
-<p id="help"></p>
-<p id="notice"></p>
-<div class="row"><button id="go">Enter the world</button><button id="newWorld">New world</button>
-<span class="note">Research companion: <a href="https://github.com/Osunkuwara/tartaria-investigation-atlas" target="_blank" rel="noopener noreferrer">The Forbidden Atlas</a></span></div></div>
+<div id="hud" class="hidden">
+  <div id="missionBox"><div id="missionTitle"></div><div id="missionObj"></div></div>
+  <div id="notifs" aria-live="polite"></div>
+  <div id="topRight">
+    <div id="cash">$500</div>
+    <div id="stars" aria-label="Wanted level"></div>
+  </div>
+  <div id="crosshair" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
+  <div id="hitmark">&#215;</div>
+  <div id="bottomLeft">
+    <div id="district"></div>
+    <canvas id="radar" width="264" height="264" aria-hidden="true"></canvas>
+  </div>
+  <div id="bottomRight">
+    <div id="weaponName"></div>
+    <div id="ammo"></div>
+    <div id="carBox" class="hidden"><div id="carName"></div><div id="speedo"></div><div id="radioTag" class="hidden"></div></div>
+  </div>
+  <div id="prompt" role="status"></div>
+  <div id="banner"><div id="bannerTag">MISSION PASSED</div><div id="bannerTitle"></div><div id="bannerReward"></div></div>
+</div>
+<div id="vignette"></div>
+<div id="bigOverlay"><div id="ovTitle">WASTED</div><div id="ovSub"></div></div>
 
-<div class="panel" id="reveal" role="dialog" aria-modal="true" aria-labelledby="cardTitle"><div class="sheet" id="card"><header><h2 id="cardTitle">Relic recovered</h2><button class="x" data-close aria-label="Close">×</button></header><div class="body" id="cardBody"></div></div></div>
+<div id="touch" class="hidden">
+  <div id="stick"><div id="stickKnob"></div></div>
+  <button class="tbtn" id="tFire">Fire</button>
+  <button class="tbtn" id="tAim">Aim</button>
+  <button class="tbtn" id="tJump">Jump</button>
+  <button class="tbtn" id="tRun">Run</button>
+  <button class="tbtn" id="tCar">Car</button>
+  <button class="tbtn" id="tUse">Use</button>
+  <button class="tbtn" id="tPause">II</button>
+</div>
 
-<div class="panel" id="codex" role="dialog" aria-modal="true" aria-labelledby="codexTitle"><div class="sheet"><header><h2 id="codexTitle">Codex</h2><button class="x" data-close aria-label="Close">×</button></header><div class="body">
-<div class="tabs" role="tablist"><button data-t="relics" aria-pressed="true">Relics</button><button data-t="timeline" aria-pressed="false">Timeline</button><button data-t="societies" aria-pressed="false">Societies</button><button data-t="about" aria-pressed="false">About</button></div>
-<div id="codexBody"></div></div></div></div>
+<div class="panel" id="pausePanel" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+  <div class="sheet">
+    <header><h2 id="pauseTitle">Paused</h2><button class="x" id="pauseResume" aria-label="Resume">&#9654;</button></header>
+    <div class="body">
+      <div class="row">
+        <button class="btn primary" id="pauseResumeBtn" onclick="document.getElementById('pauseResume').click()">Resume</button>
+        <button class="btn" id="pauseMap">City Map</button>
+        <button class="btn" id="pauseMute">Sound: ON</button>
+        <button class="btn warn" id="pauseRestart">New Game</button>
+      </div>
+      <h3 class="oswald" style="letter-spacing:.16em;color:#a7adb4;font-size:13px;margin:16px 0 0">ROOK'S RECORD</h3>
+      <div id="pauseStats" class="pstats"></div>
+      <h3 class="oswald" style="letter-spacing:.16em;color:#a7adb4;font-size:13px;margin:8px 0 0">CONTROLS</h3>
+      <div id="pauseControls" class="ctrls">
+        <kbd>W A S D</kbd><span>Move on foot · drive (W throttle, S brake/reverse, A/D steer)</span>
+        <kbd>Mouse</kbd><span>Look around · hold right button to aim</span>
+        <kbd>Left click</kbd><span>Fire weapon / punch</span>
+        <kbd>Shift / Space</kbd><span>Sprint · jump (on foot) — handbrake (in a car)</span>
+        <kbd>F</kbd><span>Steal the nearest car / exit the car</span>
+        <kbd>E</kbd><span>Talk to Mara · shops · safehouse · hospital · respray (in car at Customs)</span>
+        <kbd>R</kbd><span>Reload (on foot) · next radio station (in car)</span>
+        <kbd>1 – 4 / Q</kbd><span>Fists · Pistol · SMG · Shotgun</span>
+        <kbd>H</kbd><span>Horn</span>
+        <kbd>M / Tab</kbd><span>City map &amp; blips</span>
+        <kbd>Esc</kbd><span>Pause · close panels</span>
+      </div>
+      <p class="hint" style="margin-top:12px">Lose the cops by breaking line of sight for a few seconds. Respray at Dockside Customs in the Docks to clear your stars. Wasted: hospital bill. Busted: bail.</p>
+    </div>
+  </div>
+</div>
 
-<div class="panel" id="quiz" role="dialog" aria-modal="true" aria-labelledby="quizTitle"><div class="sheet"><header><h2 id="quizTitle">Evidence Detective</h2><button class="x" data-close aria-label="Close">×</button></header><div class="body" id="quizBox"></div></div></div>
+<div class="panel" id="mapPanel" role="dialog" aria-modal="true" aria-labelledby="mapTitle">
+  <div class="sheet" style="width:auto;max-width:96vw">
+    <header><h2 id="mapTitle">Vesper City</h2><button class="x" id="mapClose" aria-label="Close map">&#215;</button></header>
+    <div class="body">
+      <canvas id="mapBig" width="560" height="560"></canvas>
+      <div class="legend">
+        <span><i style="background:#f3c14b"></i>Mission / Mara</span>
+        <span><i style="background:#ff5a4f"></i>Ironworks Arms</span>
+        <span><i style="background:#e8ecef"></i>Vesper General</span>
+        <span><i style="background:#5a9bff"></i>VCPD Precinct 9</span>
+        <span><i style="background:#6fd47a"></i>Safehouse</span>
+        <span><i style="background:#ffd24a"></i>Dockside Customs</span>
+        <span><i style="background:#ffffff"></i>You</span>
+      </div>
+    </div>
+  </div>
+</div>
 
-<div class="panel" id="atlas" role="dialog" aria-modal="true" aria-labelledby="atlasTitle"><div class="sheet" style="width:auto"><header><h2 id="atlasTitle">Tap to travel</h2><button class="x" data-close aria-label="Close">×</button></header><div class="body"><canvas id="map" width="640" height="640" style="width:min(86vw,70vh);height:min(86vw,70vh)"></canvas></div></div></div>
+<div class="panel" id="dialogPanel" role="dialog" aria-modal="true" aria-labelledby="dlgWho">
+  <div class="speech">
+    <div id="dlgWho" class="who"></div>
+    <p id="dlgText"></p>
+    <div class="dlgBtns">
+      <button class="btn" id="dlgDecline">Not now</button>
+      <button class="btn primary" id="dlgNext">Continue</button>
+    </div>
+  </div>
+</div>
 
-<div class="panel" id="objects" role="dialog" aria-modal="true" aria-labelledby="objectsTitle"><div class="sheet"><header><h2 id="objectsTitle">Build &amp; objects</h2><button class="x" data-close aria-label="Close">×</button></header><div class="body" id="objectsBody"></div></div></div>
+<div class="panel" id="shopPanel" role="dialog" aria-modal="true" aria-labelledby="shopTitle">
+  <div class="sheet" style="width:min(540px,96vw)">
+    <header><h2 id="shopTitle">Ironworks Arms</h2><span id="shopCash">$500</span><button class="x" id="shopClose" aria-label="Close shop">&#215;</button></header>
+    <div class="body">
+      <p class="hint" style="margin-top:0">No papers, no questions. Cash up front.</p>
+      <div id="shopBody"></div>
+    </div>
+  </div>
+</div>
 
-<div class="panel" id="society" role="dialog" aria-modal="true" aria-labelledby="societyTitle"><div class="sheet"><header><h2 id="societyTitle">Societies</h2><button class="x" data-close aria-label="Close">×</button></header><div class="body" id="societyBody"></div></div></div>
-
-<div class="panel" id="online" role="dialog" aria-modal="true" aria-labelledby="onlineTitle"><div class="sheet"><header><h2 id="onlineTitle">Online rooms</h2><button class="x" data-close aria-label="Close">×</button></header><div class="body"><div id="onlineStatus" role="status" style="display:none"></div><div id="onlineBody"></div></div></div></div>
-
-<div class="panel" id="vault" role="dialog" aria-modal="true" aria-labelledby="vaultTitle"><div class="sheet"><header><h2 id="vaultTitle">Memory Vault</h2><button class="x" data-close aria-label="Close">×</button></header><div class="body" id="vaultBody"></div></div></div>
-
-<div class="panel" id="mediaP" role="dialog" aria-modal="true" aria-labelledby="mediaTitle"><div class="sheet"><header><h2 id="mediaTitle">Media Player</h2><button class="x" data-close aria-label="Close">×</button></header><div class="body" id="mediaBody"></div></div></div>
-
-<div class="panel dlgpanel" id="dialogue" role="dialog" aria-modal="true" aria-labelledby="dlgWho"><div class="speechbox"><div id="dlgWho" class="who"></div><button class="x" data-close aria-label="Close dialogue">×</button><p id="dlgText"></p><div id="dlgChoices" class="choices"></div></div></div>
-
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><rect width=%2216%22 height=%2216%22 fill=%22%2312262b%22/><rect x=%225%22 y=%225%22 width=%226%22 height=%226%22 fill=%22%234dfbe8%22/></svg>">
-<noscript>This game needs JavaScript and WebGL.</noscript>
+<noscript>Vesper City needs JavaScript and WebGL.</noscript>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="js/data.js"></script>
-<script src="js/state.js"></script>
-<script src="js/world.js"></script>
-<script src="js/game.js"></script>
-<script src="js/tour.js"></script>
-<script src="js/media.js"></script>
-<script src="js/society.js"></script>
-<script src="js/interact.js"></script>
-<script src="js/net.js"></script>
-<script src="js/loop.js"></script>
-</body></html>
+<script src="js/gta-config.js"></script>
+<script src="js/gta-util.js"></script>
+<script src="js/gta-city.js"></script>
+<script src="js/gta-character.js"></script>
+<script src="js/gta-fx.js"></script>
+<script src="js/gta-audio.js"></script>
+<script src="js/gta-vehicles.js"></script>
+<script src="js/gta-people.js"></script>
+<script src="js/gta-player.js"></script>
+<script src="js/gta-police.js"></script>
+<script src="js/gta-missions.js"></script>
+<script src="js/gta-ui.js"></script>
+<script src="js/gta-main.js"></script>
+</body>
+</html>

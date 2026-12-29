@@ -1,24 +1,18 @@
-# The World Before — web edition
+# The World Before — web edition: VESPER CITY
 
-The single-file Three.js expedition was folded into this repository as a modular browser game and expanded.
-It shares the Godot edition's societies, citizen roster and ambient audio, and adds online rooms, in-world
-save objects, building media players, a rebuilt auto tour and living NPC societies.
+A browser **open-world crime sandbox** in the spirit of classic GTA games, built with vanilla Three.js (r128) and
+zero build steps. `index.html` is Vesper City; the earlier voxel expedition ("Codex of the Old World") is kept at
+`expedition.html` and still runs with its online rooms, vaults, media players and societies.
 
 ```
 web/
-  index.html        page shell, styles, panels (Codex, Build, Societies, Online, Vault, Media Player, Dialogue)
-  js/data.js        research fragments, ruins, timeline, quiz (from the original HTML game)
-  js/state.js       save file (schema v3, still loads v1/v2)
-  js/world.js       deterministic terrain, capital, ruins, chunks
-  js/game.js        renderer, meshing, movement, editing, codex/quiz UI, map, effects
-  js/tour.js        auto tour (rebuilt)
-  js/media.js       Memory Vaults + Media Players (files, channels, playback)
-  js/society.js     ten societies, named residents, dialogue, standing, projects
-  js/interact.js    E / Use contextual interaction + prompt
-  js/net.js         online rooms client (long-poll sync, chat, uploads, shared objects)
-  js/loop.js        frame loop, HUD, aim highlight, debug hooks (window.WB)
-  assets/audio/     the Godot edition's ambient tracks (served as building channels)
-  server.mjs        zero-dependency Node host: static files + relay + uploads + room persistence
+  index.html        Vesper City shell, HUD, panels, title screen, touch controls
+  expedition.html   classic Codex of the Old World expedition
+  js/gta-*.js       Vesper City game modules (see below)
+  js/data.js …      classic expedition modules (unchanged)
+  assets/img/       title art
+  assets/audio/     ambient tracks used as in-car radio stations
+  server.mjs        zero-dependency static host (+ the classic expedition relay API)
 ```
 
 ## Run
@@ -28,72 +22,79 @@ cd web
 node server.mjs            # http://localhost:3000  (PORT env respected)
 ```
 
-Node 20+ only; no packages to install. Runtime data (rooms, uploads, `state.json`) lives in `web/data/` and is gitignored.
+Node 20+; no packages to install. As a static export (`vercel.json` points Vercel at `web/`) the whole game,
+including saves, works without the Node server.
 
 ## Controls
 
 | Action | Desktop | Touch |
 | --- | --- | --- |
-| Move / look | WASD or arrows, drag or pointer-lock mouse, Shift sprint, Space jump | left half drag moves, right half looks |
-| Mine / place block | left click / right click (or pointer lock buttons) | Mine / Place buttons |
-| Use (talk, open vault or player) | E | Use |
-| Build menu (place objects) | B or the Build button | Object |
-| Societies panel | K | Societies button |
-| Online panel | P | Online button |
-| Music player | P opens rooms; players themselves are opened with E | same |
-| Auto tour | T start/stop, N next stop, or move to take over | Auto / Next stop |
-| Map travel | M | Map |
-| Fly | F (Space up, X or Down down) | Fly / Down |
-| Codex / Quiz | C / J | Codex / Quiz |
+| Move / drive | WASD or arrows (W throttle, S brake/reverse, A/D steer) | left stick |
+| Look / aim | Mouse (click the view to capture the pointer, or drag) · hold right button to aim | drag on the view |
+| Fire / punch | Left click | Fire |
+| Sprint / jump (foot) · handbrake (car) | Shift / Space | Run / Jump |
+| Steal or exit a vehicle | F | Car |
+| Interact (Mara, shops, safehouse, hospital, respray) | E | Use |
+| Reload (foot) · next radio station (car) | R | — |
+| Weapons | 1–4 or Q / mouse wheel | — |
+| Horn | H | — |
+| City map | M or Tab | — |
+| Pause | Esc | II |
 
-## What was added on top of the attached HTML game
+## What is in the game
 
-- **Auto explore fixed.** The tour now computes a safe altitude from terrain and structures around each stop,
-  climbs before cruising, looks ahead for rising ground, never teleports into the ground, fast-travels only on
-  planet-scale legs (arriving high above the capital), lists every stop on the HUD, supports N / Next stop, and
-  hands control back the moment you press a movement key. Stops: 6 capital landmarks, the 8 ring ruins, 9 regional capitals.
-- **Online multiplayer.** A small relay in `server.mjs` runs rooms: presence with avatars and name tags, live
-  block edits, shared placed objects, shared media channels, room chat, room list, invite links (`?room=code`),
-  "Jump to" a peer, up to 24 explorers per room. Rooms persist their world seed, edits and objects to
-  `web/data/state.json`. The client is offline-first: solo play never connects until you join a room.
-- **Save files in objects.** Place a **Memory Vault** (or a Media Player) and press E: upload notes, images,
-  audio, video, PDFs — up to 12 MB each, 24 files per object. Solo files are stored in this browser's IndexedDB;
-  in a room they upload to the relay (`/api/upload`) so everyone in the room can open them. Objects, files,
-  standing and settings are saved in schema v3.
-- **Multimedia players in buildings.** Six players are installed in the capital's great buildings (Enclosure,
-  Council Ring, Great Library, Sacred Waterworks, Sacred Gardens, Southern Gate) and one in every society hall.
-  They play the Godot edition's ambient tracks as "building channels", any audio/video saved in a vault or on the
-  player, or an http(s) audio/video address. Video renders on the player's screen in the world; sound is heard by
-  proximity (quieter as you walk away) and a channel chosen online is heard by everyone in the room.
-- **NPCs and societies.** Ten societies are seated at the ten great places (aligned with the Godot edition's
-  territories), with 30 named residents carried over from `godot/data/named_npcs.json` plus local folk, walking and
-  idling around their halls. E opens a dialogue: Old World lore and topics, society values and trades, a hint to the
-  nearest uncollected relic, and "share news" for standing. Each society runs a daily project (visible as
-  monuments around its hall), grows in population, and its standing appears in the Societies panel and the Codex.
-- **Interface.** Aim highlight, contextual prompt, top-bar Build / Societies / Online buttons, mobile pad gains Use
-  and Object, societies tab in the Codex, and the HUD shows the room you are in.
+- **City** — 7×7 block grid (520 m²), five districts, merged vertex-coloured geometry for buildings, neon signs,
+  streetlights, traffic lights, crosswalks, parks, parking lots, docks containers, landmark buildings and a skyline.
+  Day/night cycle with lit windows, streetlight pools and neon.
+- **Player** — third-person articulated character; walk, sprint, jump, aim (over-the-shoulder), melee and four
+  weapons (fists, 9mm pistol, SMG, shotgun) with spread, tracers, hit markers, reload, recoil shake, health/armour.
+- **Vehicles** — sedan, taxi, Vesper GT, van, VCPD cruiser; arcade physics with grip/drift/handbrake, OBB-vs-AABB
+  collisions, damage, smoke, explosions and wreck removal. Parked cars, kerbside cars and traffic can all be stolen
+  (`F`); carjacking spawns a fleeing driver and is a crime if witnessed.
+- **Traffic AI** — lane-following cars on a spline-free rail with turn curves, gap sensing, braking and horn.
+- **Pedestrians** — sidewalk loops around every block, idle pauses, panic/flee from gunfire and explosions.
+- **Police and wanted** — 1–5 stars from witnessed crimes (gunfire, assault, murder, carjacking, ramming or hurting
+  officers) with a per-crime cooldown; road-aware cruiser pathfinding, crew deployment, gunfire at 2+ stars,
+  helicopter with searchlight at 3+, evasion countdown once you break line of sight, arrest (BUSTED) and death
+  (WASTED) respawns with fines/bail; respray at Dockside Customs clears heat.
+- **Missions (6)** — Fresh Off the Bus, Hot Cargo, Bad Debts, Repo Man, Heat Wave, The Old World Score: markers,
+  dialogue with Mara, staged spawns (vans, thugs, crates, guards), scripted heat, objective list on the HUD.
+- **Economy** — cash pickups, Ironworks Arms shop (SMG, shotgun, ammo, armour, medkits), Vesper General healing,
+  safehouse rest & save, Dockside Customs respray/repair.
+- **HUD/UI** — cash, wanted stars, rotating radar with POIs/police/mission blips/health & armour arcs, mission box,
+  notifications, crosshair & hitmarker, damage vignette, vehicle speed/radio readout, full city map, pause menu with
+  stats/controls, dialogue and shop panels, title screen with Continue/New Game, WASTED/BUSTED overlays, touch UI.
+- **Audio** — WebAudio synth effects (guns, impacts, explosions, engine, skid, siren, horn, pickups, mission
+  jingles) and seven in-car radio stations using the Godot edition's ambient tracks.
+- **Saving** — `localStorage` (`twb_vesper_city_save_v1`): cash, armour, health, weapons, stats, mission progress,
+  position/heading, time of day, radio station.
 
-## Server API (used by `js/net.js`)
+## Modules (`js/gta-*.js`)
 
-| Endpoint | Purpose |
+| File | Role |
 | --- | --- |
-| `GET /api/health` | uptime, room/player/upload counts |
-| `GET /api/rooms` | open rooms with player counts and seeds |
-| `POST /api/room/join` | `{room,id,name,seed,pos,color}` → room seed, `sameWorld`, peers, objects, shared edits |
-| `POST /api/room/sync` | `{room,id,pos,color,since,ev:[...]}` → `{seq,events,peers}`; events: `edit`, `obj`, `objdel`, `chat` |
-| `POST /api/room/leave` | drop presence (also sent with `sendBeacon`) |
-| `POST /api/upload?room=&name=` | raw file body (≤12 MB) → `{id,url}`; served at `GET /uploads/<id>` with range support |
-| `GET /uploads/<id>` | inline for image/audio/video/text/pdf, attachment otherwise, sandboxed CSP |
+| `gta-config.js` | grid constants, districts, special blocks, weapon/vehicle tables, radio list, palettes |
+| `gta-util.js` | math/RNG helpers, vertex-colour geometry merger, canvas textures, sign maker |
+| `gta-city.js` | procedural city, colliders + spatial hash, 2D ray casts, landmark builders, map bitmap |
+| `gta-character.js` | human rig (merged parts per palette) and procedural walk/run/aim/punch/dead animation |
+| `gta-fx.js` | pooled glow sprites, tracers, explosions, smoke |
+| `gta-audio.js` | synth SFX, engine/skid/siren loops, HTMLAudio radio |
+| `gta-vehicles.js` | car meshes, arcade physics, OBB-vs-AABB SAT, traffic rail, manager |
+| `gta-people.js` | Person class (ped/thug/cop/mara), pickups, car-hit handling |
+| `gta-player.js` | controller, cameras, weapons/hitscan, enter/exit vehicles, health, interactions |
+| `gta-police.js` | wanted level, crime reporting, cruiser/foot/heli AI, busted logic |
+| `gta-missions.js` | mission chain, markers, dialogue flow, cleanup |
+| `gta-ui.js` | HUD, radar, map, panels, notifications, shop, dialogue |
+| `gta-main.js` | renderer, day/night, input (keyboard/mouse/touch), loop, save/load, debug hooks (`window.VC`) |
 
-The relay validates every packet: room codes, ids, coordinates, block ids, object ownership (only the owner can
-modify or delete a shared object), file ids and room scope, media channel kinds (builtin / uploaded file / http(s)
-URL), chat length (240 characters) and upload size. Edits from other players are applied as session overlays and
-never overwrite your saved world.
+## Debug hooks
 
-## Deploy notes
+`window.VC` exposes helpers used for automated checks: `VC.state()`, `VC.tpTo('bar'|'gun'|'plaza'|…)`,
+`VC.teleport(x,z,h)`, `VC.wanted(n)`, `VC.startMission(i)`, `VC.skipStep()`, `VC.cash(n)`, `VC.giveAll()`,
+`VC.spawnCar(type,x,z,h)`, `VC.setDay(t)`.
 
-- For full functionality (rooms, uploads) deploy `web/` to any host that runs a long-lived Node process
-  (Render, Fly, Railway, a VPS): start command `node server.mjs`, working directory `web`, persistent disk for `web/data`.
-- As a static export (`vercel.json` at the repo root points Vercel at `web/`) the game, saves, IndexedDB files and
-  media still work; the Online panel reports that the relay is unreachable and solo play continues.
-- The Godot edition under `godot/` is untouched.
+## Classic expedition
+
+`expedition.html` loads the original modular voxel game and its modules (`js/data.js`, `state.js`, `world.js`,
+`game.js`, `tour.js`, `media.js`, `society.js`, `interact.js`, `net.js`, `loop.js`). Its relay API in `server.mjs`
+(`/api/room/*`, `/api/upload`, `/uploads/<id>`) is unchanged.
