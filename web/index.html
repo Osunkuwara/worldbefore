@@ -1,0 +1,223 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12262b">
+<title>The World Before — Codex of the Old World</title>
+<meta name="description" content="A voxel exploration game with research fragments, living societies, in-world save objects, media players and optional online rooms. Wander an endless block world, mine glowing relics, talk to residents of ten societies and explore together.">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--stone:#e9e2cf;--deep:#12262b;--relic:#4dfbe8;--gold:#e2b95a;--claim:#f0a36b;--record:#8fc7ff;--question:#d9b8ff;
+ --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--deep);color:var(--stone);font:15px system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+canvas{display:block;touch-action:none}
+.o{position:fixed;text-shadow:0 1px 3px #000;pointer-events:none}
+#hud{margin-top:52px;display:none;top:calc(10px + var(--sat));left:calc(12px + var(--sal));right:calc(12px + var(--sar));line-height:1.45;max-width:62vw}
+#hudTitle{font:400 17px Marcellus,serif;color:var(--gold);letter-spacing:.04em}
+#signal{color:var(--relic);font-weight:600}
+#near{color:var(--gold);font-weight:600;min-height:1.2em}
+#status{font-size:13px;opacity:.92}
+#cross{top:50%;left:50%;transform:translate(-50%,-50%);font-size:22px}
+button{font:inherit;color:var(--stone);background:#12262bcc;border:1px solid #e9e2cf66;border-radius:6px;touch-action:manipulation;cursor:pointer}
+button:focus-visible{outline:2px solid var(--relic);outline-offset:2px}
+#menu{flex-wrap:wrap;justify-content:flex-end;max-width:62vw;position:fixed;top:calc(10px + var(--sat));right:calc(12px + var(--sar));display:none;gap:8px;z-index:5}
+#menu button{padding:8px 12px;min-height:40px}
+#menu .badge{display:inline-block;min-width:1.4em;padding:0 4px;border-radius:8px;background:var(--relic);color:var(--deep);font-size:12px;margin-left:4px}
+#pad{position:fixed;right:calc(12px + var(--sar));bottom:calc(14px + var(--sab));display:none;grid-template-columns:76px 76px;gap:10px;z-index:4}
+#pad button{height:58px}
+#toast{left:50%;bottom:calc(90px + var(--sab));transform:translateX(-50%);background:#12262bd9;border:1px solid #e2b95a88;border-radius:8px;padding:6px 12px;font-size:13px;opacity:0;transition:opacity .3s;max-width:90vw;text-align:center}
+#toast.on{opacity:1}
+@media (pointer:coarse){#toast{bottom:calc(230px + var(--sab))}}
+#start{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:safe flex-end;padding:6vh calc(7vw + var(--sar)) calc(6vh + var(--sab)) calc(7vw + var(--sal));background:linear-gradient(transparent 15%,#12262bee 55%);overflow:auto;z-index:6}
+h1{font:400 clamp(38px,10vw,84px)/1 Marcellus,serif;margin:0 0 6px}
+.sub{font:400 clamp(16px,3.6vw,24px) Marcellus,serif;color:var(--gold);margin:0 0 10px}
+#start p{max-width:40em;line-height:1.5;margin:6px 0}
+#start .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;padding:0;margin:6px 0;list-style:none}
+#start .legend li::before{content:"◆ ";color:var(--relic)}
+#help{font-size:14px;opacity:.9}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+#start button{padding:13px 26px}
+#go{background:var(--stone);color:var(--deep);font-weight:600}
+#notice{color:var(--gold);font-size:13px}
+a{color:var(--relic)}
+.panel{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#06141aaa;z-index:10;padding:calc(10px + var(--sat)) calc(10px + var(--sar)) calc(10px + var(--sab)) calc(10px + var(--sal))}
+.panel.on{display:flex}
+.sheet{background:#12262bf5;border:1px solid #e9e2cf55;border-radius:12px;max-width:860px;width:100%;max-height:100%;display:flex;flex-direction:column;box-shadow:0 10px 40px #000a}
+.sheet header{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #e9e2cf33}
+.sheet header h2{font:400 24px Marcellus,serif;margin:0;flex:1;color:var(--gold)}
+.sheet .body{overflow:auto;padding:12px 16px 16px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.x{min-width:40px;min-height:40px}
+.kick{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.meta{font-size:13px;opacity:.85;margin:2px 0 10px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cmp section,.oq{border-radius:8px;padding:8px 10px;background:#ffffff0a}
+.cmp h3,.oq h3{margin:0 0 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.cmp p,.oq p{margin:0;line-height:1.45;font-size:14px}
+.claim{border-left:3px solid var(--claim)}.claim h3{color:var(--claim)}
+.record{border-left:3px solid var(--record)}.record h3{color:var(--record)}
+.oq{border-left:3px solid var(--question);margin-top:10px}.oq h3{color:var(--question)}
+.srcs{font-size:12px;opacity:.85;margin:8px 0 0;padding-left:18px;line-height:1.5}
+.note{font-size:12px;opacity:.75;margin-top:10px;line-height:1.4}
+#card h2{font:400 22px Marcellus,serif;margin:2px 0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{padding:6px 10px;font-size:13px}
+.tabs button[aria-pressed=true]{background:var(--stone);color:var(--deep)}
+details.entry{border:1px solid #e9e2cf33;border-radius:8px;margin:6px 0;background:#ffffff06}
+details.entry summary{padding:10px 12px;cursor:pointer;list-style:none;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+details.entry summary::-webkit-details-marker{display:none}
+details.entry summary b{font-weight:600}
+details.entry .in{padding:0 12px 12px}
+details.locked summary{opacity:.55}
+.pill{font-size:11px;border:1px solid #e9e2cf55;border-radius:10px;padding:1px 7px;opacity:.9}
+.bar{height:6px;background:#ffffff1a;border-radius:3px;overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;background:var(--relic)}
+.tl{margin:0;padding-left:18px;line-height:1.45}.tl li{margin:6px 0}.tl .y{color:var(--gold);font-weight:600}
+.quiz-opt{display:block;width:100%;text-align:left;padding:10px 12px;margin:6px 0;min-height:44px}
+.quiz-opt.correct{border-color:#7fe08a;background:#2d6b3a88}.quiz-opt.wrong{border-color:#e08a7f;background:#6b2d2d88}
+.quiz-opt:disabled{opacity:.9;cursor:default}
+#quizBox h3{font:400 20px/1.35 Marcellus,serif;margin:6px 0 10px}
+.score{font:400 40px Marcellus,serif;color:var(--gold)}
+@media (max-width:640px){.cmp{grid-template-columns:1fr}#hud{max-width:58vw}#menu button{padding:7px 9px;font-size:13px}.sheet header h2{font-size:20px}}
+@media (max-height:480px) and (orientation:landscape){#start{justify-content:flex-start;padding-top:calc(8px + var(--sat))}h1{font-size:36px}#pad button{height:48px}}
+
+/* ---------- expanded edition UI ---------- */
+#menu{align-content:flex-start}
+#hud{max-width:66vw}
+#tourText{font-size:13px;color:var(--relic);min-height:1.2em}
+#prompt{left:50%;bottom:calc(150px + var(--sab));transform:translateX(-50%);background:#0d2026ee;border:1px solid var(--relic);border-radius:999px;padding:8px 16px;font-size:14px;opacity:0;display:none;max-width:92vw;text-align:center;z-index:3}
+#prompt.on{display:block;opacity:1}
+@media (pointer:coarse){#prompt{bottom:calc(340px + var(--sab))}}
+input,select{font:inherit;color:var(--stone);background:#0a1a1f;border:1px solid #e9e2cf55;border-radius:6px;padding:8px 10px;min-height:38px;max-width:100%}
+input[type=range]{padding:0;min-height:0;accent-color:var(--relic)}
+input:focus-visible,select:focus-visible{outline:2px solid var(--relic);outline-offset:1px}
+label{font-size:13px;display:flex;flex-direction:column;gap:4px}
+.row.tight{gap:6px;margin-top:6px}
+button.primary{background:var(--stone);color:var(--deep);font-weight:600;border-color:transparent;padding:9px 14px}
+button.mini{padding:5px 11px;font-size:13px;min-height:32px}
+button.mini.danger{border-color:#e08a7f88;color:#ffd4ce}
+a.mini.linkbtn{display:inline-flex;align-items:center;text-decoration:none;border:1px solid #e9e2cf66;border-radius:6px;padding:5px 11px;font-size:13px;color:var(--stone);min-height:32px}
+a.mini.linkbtn:hover{border-color:var(--relic)}
+.btnlike{display:inline-flex;align-items:center;gap:6px;border:1px solid #e9e2cf66;border-radius:6px;padding:7px 12px;cursor:pointer;font-size:14px;background:#12262bcc}
+.btnlike:hover{border-color:var(--relic)}
+h3.sub{font:400 12px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:14px 0 6px}
+.sheet .body h2{font:400 22px Marcellus,serif;margin:2px 0 4px;color:var(--stone)}
+.tdot{display:inline-block;width:11px;height:11px;border-radius:50%;flex:none;box-shadow:0 0 8px currentColor}
+.pill.live{background:var(--relic);color:var(--deep);border-color:transparent;font-weight:600}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 4px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.nowplay{display:flex;align-items:center;gap:10px;border:1px solid #e9e2cf33;border-radius:10px;padding:10px 12px;background:#ffffff08;margin:8px 0 4px}
+.nowplay.on{border-color:var(--relic);background:#4dfbe814}
+.nowplay .dot{width:10px;height:10px;border-radius:50%;background:#63707a;flex:none}
+.nowplay.on .dot{background:var(--relic);box-shadow:0 0 12px var(--relic);animation:pulse 1.4s infinite}
+.nowplay>div{flex:1;min-width:0}
+@keyframes pulse{50%{opacity:.35}}
+.chanlist{display:flex;flex-direction:column;gap:6px}
+.chan{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:1px;padding:8px 10px;min-height:44px;width:100%}
+.chan b{font-weight:600;font-size:13px}
+.chan span{font-size:12px;opacity:.72}
+.chan.on{border-color:var(--relic);background:#4dfbe81f}
+.chan:hover{border-color:#e9e2cf88}
+.filelist,.objlist,.soclist,.peerlist,.roomlist{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.filecard{border:1px solid #e9e2cf33;border-radius:10px;padding:9px 11px;background:#ffffff06}
+.filecard .fmeta,.objrow .fmeta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.filecard .fmeta b{font-weight:600;word-break:break-word}
+.filecard audio,.filecard video{width:100%;margin-top:8px;border-radius:6px;max-height:240px;background:#000}
+.thumb{display:block;max-width:100%;max-height:190px;border-radius:6px;margin-top:8px;object-fit:contain;background:#0006}
+.filelink{display:inline-block;margin-top:6px;font-size:13px}
+.objrow,.peerrow,.roomrow,.socrow{display:flex;align-items:center;gap:8px;border:1px solid #e9e2cf26;border-radius:10px;padding:8px 10px;background:#ffffff05;flex-wrap:wrap}
+.objrow .fmeta,.peerrow b{flex:1;min-width:0}
+.soccard{border:1px solid #e9e2cf33;border-left:3px solid var(--soc);border-radius:10px;padding:10px 12px;background:#ffffff06}
+.soccard header{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.soccard header>div{flex:1;min-width:0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.soccard header b{font-family:Marcellus,serif;font-weight:400;font-size:18px;color:var(--soc)}
+.soccard p{font-size:13.5px;line-height:1.5;margin:8px 0}
+.socmeta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;opacity:.85}
+.proj{margin-top:8px}
+.projrow{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.proj .bar{margin:4px 0}
+.socentry{margin-top:8px;font-size:13px}
+.socentry summary{cursor:pointer;color:var(--gold)}
+.socentry .in p{margin:6px 0;line-height:1.5}
+.chatlog{height:150px;overflow:auto;border:1px solid #e9e2cf26;border-radius:8px;padding:8px 10px;background:#0a181d;font-size:13px;line-height:1.5}
+.chatline{margin:2px 0;word-break:break-word}
+.chatline b{color:var(--gold);font-weight:600}
+.chatline.mine b{color:var(--relic)}
+#chatForm{margin-top:6px;flex-wrap:nowrap}
+#chatForm input{flex:1;min-width:0}
+#onlineStatus{color:var(--gold);font-size:13px;margin:6px 0}
+.vol{flex-direction:row;align-items:center;gap:8px;font-size:13px}
+.vol input{width:150px}
+.hero-extra{max-width:42em}
+#start .legend li{font-size:13px}
+.dlgpanel{align-items:flex-end;padding-bottom:calc(22px + var(--sab))}
+.speechbox{position:relative;background:#0f242af7;border:1px solid #e9e2cf55;border-radius:14px;max-width:720px;width:100%;padding:14px 16px 12px;box-shadow:0 12px 40px #000c}
+.speechbox .who{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 36px 8px 0}
+.speechbox .who b{font-family:Marcellus,serif;font-weight:400;font-size:19px;color:var(--gold)}
+.speechbox p{margin:0 0 10px;line-height:1.55;white-space:pre-line}
+.speechbox .x{position:absolute;top:10px;right:10px}
+.choices{display:flex;flex-direction:column;gap:6px}
+button.choice{text-align:left;padding:9px 12px;min-height:42px;font-size:14px}
+button.choice:hover{border-color:var(--relic)}
+@media (max-width:640px){.cols,.formgrid{grid-template-columns:1fr}#hud{max-width:60vw}}
+</style></head><body>
+<div class="o" id="hud"><div id="hudTitle">The World Before</div><div id="signal"></div><div id="near"></div><div id="status"></div><div id="tourText"></div></div>
+<div class="o" id="cross">+</div>
+<div class="o" id="prompt" role="status" aria-live="polite"></div>
+<div class="o" id="toast" role="status" aria-live="polite"></div>
+<div id="menu">
+ <button id="codexBtn" aria-haspopup="dialog">Codex <span class="badge" id="codexCount">0</span></button>
+ <button id="quizBtn" aria-haspopup="dialog">Quiz</button>
+ <button id="mapb">Map</button>
+ <button id="objectsBtn" aria-haspopup="dialog">Build</button>
+ <button id="societyBtn" aria-haspopup="dialog">Societies</button>
+ <button id="friends" aria-haspopup="dialog">Online</button>
+ <button id="fly">Fly</button>
+ <button id="auto">Auto</button>
+ <button id="tourNext" style="display:none">Next stop</button>
+</div>
+<div id="pad"><button data-a="view">View</button><button data-a="block">Block</button><button data-a="place">Place</button><button data-a="mine">Mine</button><button data-a="use">Use</button><button data-a="object">Object</button><button id="down">Down</button><button data-a="jump">Jump</button></div>
+
+<div id="start"><h1>The World Before</h1>
+<p class="sub">Codex of the Old World · an evidence expedition</p>
+<p>Wake the great tower of the Ancestral Capital by finding its five relics, then travel the planet. Someone built here long ago, or so the ruins suggest. Follow the relic signal to themed ruins, mine the glowing relics, and recover research fragments about Tartaria, the Old World and alternative histories. Each fragment sets the <b style="color:var(--claim)">claim</b> beside the <b style="color:var(--record)">record</b>, then leaves an <b style="color:var(--question)">open question</b>. Nothing here decides the answer for you.</p>
+<p class="hero-extra">Beyond the ruins the world is lived in: ten <b>societies</b> keep the ten great places with named residents, daily projects and standing you can earn. Save notes, pictures, audio and video inside in-world <b>Memory Vaults</b>, and let <b>Media Players</b> installed in the great buildings — or placed by you — fill the halls with sound. Open an <b>online room</b> to share a world, its edits, objects, channels and chat with other explorers.</p>
+<ul class="legend"><li>World's-fair white halls: exposition claims</li><li>Domed rotundas: grand architecture</li><li>Star forts: fortification claims</li><li>Odd Fellows Temple ruin, Ferry Building clock tower, Hibernia Bank domed corner, Palace of Fine Arts rotunda, Sutro Baths glass halls: Old World San Francisco</li><li>Richmond 1865, Charleston, Columbia: burned masonry shells and chimneys</li><li>Map terraces: California as an island (1625), Quivira &amp; Cíbola</li><li>Colonnades: photographs</li><li>Spires: energy claims</li><li>Memory Vaults: save files inside objects</li><li>Media Players: building channels, audio &amp; video</li><li>Societies: ten peoples, named residents, living projects</li></ul>
+<p id="help"></p>
+<p id="notice"></p>
+<div class="row"><button id="go">Enter the world</button><button id="newWorld">New world</button>
+<span class="note">Research companion: <a href="https://github.com/Osunkuwara/tartaria-investigation-atlas" target="_blank" rel="noopener noreferrer">The Forbidden Atlas</a></span></div></div>
+
+<div class="panel" id="reveal" role="dialog" aria-modal="true" aria-labelledby="cardTitle"><div class="sheet" id="card"><header><h2 id="cardTitle">Relic recovered</h2><button class="x" data-close aria-label="Close">×</button></header><div class="body" id="cardBody"></div></div></div>
+
+<div class="panel" id="codex" role="dialog" aria-modal="true" aria-labelledby="codexTitle"><div class="sheet"><header><h2 id="codexTitle">Codex</h2><button class="x" data-close aria-label="Close">×</button></header><div class="body">
+<div class="tabs" role="tablist"><button data-t="relics" aria-pressed="true">Relics</button><button data-t="timeline" aria-pressed="false">Timeline</button><button data-t="societies" aria-pressed="false">Societies</button><button data-t="about" aria-pressed="false">About</button></div>
+<div id="codexBody"></div></div></div></div>
+
+<div class="panel" id="quiz" role="dialog" aria-modal="true" aria-labelledby="quizTitle"><div class="sheet"><header><h2 id="quizTitle">Evidence Detective</h2><button class="x" data-close aria-label="Close">×</button></header><div class="body" id="quizBox"></div></div></div>
+
+<div class="panel" id="atlas" role="dialog" aria-modal="true" aria-labelledby="atlasTitle"><div class="sheet" style="width:auto"><header><h2 id="atlasTitle">Tap to travel</h2><button class="x" data-close aria-label="Close">×</button></header><div class="body"><canvas id="map" width="640" height="640" style="width:min(86vw,70vh);height:min(86vw,70vh)"></canvas></div></div></div>
+
+<div class="panel" id="objects" role="dialog" aria-modal="true" aria-labelledby="objectsTitle"><div class="sheet"><header><h2 id="objectsTitle">Build &amp; objects</h2><button class="x" data-close aria-label="Close">×</button></header><div class="body" id="objectsBody"></div></div></div>
+
+<div class="panel" id="society" role="dialog" aria-modal="true" aria-labelledby="societyTitle"><div class="sheet"><header><h2 id="societyTitle">Societies</h2><button class="x" data-close aria-label="Close">×</button></header><div class="body" id="societyBody"></div></div></div>
+
+<div class="panel" id="online" role="dialog" aria-modal="true" aria-labelledby="onlineTitle"><div class="sheet"><header><h2 id="onlineTitle">Online rooms</h2><button class="x" data-close aria-label="Close">×</button></header><div class="body"><div id="onlineStatus" role="status" style="display:none"></div><div id="onlineBody"></div></div></div></div>
+
+<div class="panel" id="vault" role="dialog" aria-modal="true" aria-labelledby="vaultTitle"><div class="sheet"><header><h2 id="vaultTitle">Memory Vault</h2><button class="x" data-close aria-label="Close">×</button></header><div class="body" id="vaultBody"></div></div></div>
+
+<div class="panel" id="mediaP" role="dialog" aria-modal="true" aria-labelledby="mediaTitle"><div class="sheet"><header><h2 id="mediaTitle">Media Player</h2><button class="x" data-close aria-label="Close">×</button></header><div class="body" id="mediaBody"></div></div></div>
+
+<div class="panel dlgpanel" id="dialogue" role="dialog" aria-modal="true" aria-labelledby="dlgWho"><div class="speechbox"><div id="dlgWho" class="who"></div><button class="x" data-close aria-label="Close dialogue">×</button><p id="dlgText"></p><div id="dlgChoices" class="choices"></div></div></div>
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><rect width=%2216%22 height=%2216%22 fill=%22%2312262b%22/><rect x=%225%22 y=%225%22 width=%226%22 height=%226%22 fill=%22%234dfbe8%22/></svg>">
+<noscript>This game needs JavaScript and WebGL.</noscript>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/state.js"></script>
+<script src="js/world.js"></script>
+<script src="js/game.js"></script>
+<script src="js/tour.js"></script>
+<script src="js/media.js"></script>
+<script src="js/society.js"></script>
+<script src="js/interact.js"></script>
+<script src="js/net.js"></script>
+<script src="js/loop.js"></script>
+</body></html>
